@@ -364,7 +364,44 @@ def main():
         gl.returncode == 0,
         (tmp / "gl.json").read_text()[:200] if gl.returncode else "",
     )
-    rf = run(["ruff", "check", str(HERE / "re_layers.py"), str(Path(__file__))])
+    # ---- I. crypto / watchlist re-derivations (pure Python, against recorded VM data)
+    vc = run([sys.executable, "-B", str(HERE / "verify_crypto.py")])
+    check(
+        "I1 padKey/tag formulas reproduce recorded + fresh VM runs",
+        vc.returncode == 0 and vc.stdout.count("[PASS]") >= 2,
+        vc.stdout[-300:] + vc.stderr[-200:],
+    )
+    vc2 = run([sys.executable, "-B", str(HERE / "verify_crypto.py"), str(tmp / "vmU1")])
+    check(
+        "I2 padKey/tag formulas also re-derive an unstubbed random-crypto run",
+        vc2.returncode == 0,
+        vc2.stdout[-200:],
+    )
+    wl = run([sys.executable, "-B", str(HERE / "watchlist.py"), "--self-test"])
+    check("I3 watchlist hash format + shapes gate + cracked preimages", wl.returncode == 0,
+          wl.stdout[-300:])
+    wr = run(
+        [
+            sys.executable,
+            "-B",
+            str(HERE / "watchlist.py"),
+            "--check-rows",
+            str(tmp / "vmA/mem-after-run.bin"),
+        ]
+    )
+    check("I4 watchlist config re-extracts from a fresh VM memory dump", wr.returncode == 0,
+          wr.stdout[-200:])
+
+    rf = run(
+        [
+            "ruff",
+            "check",
+            str(HERE / "re_layers.py"),
+            str(HERE / "verify_crypto.py"),
+            str(HERE / "watchlist.py"),
+            str(Path(__file__)),
+        ]
+    )
     check("H2 ruff clean on python files", rf.returncode == 0, rf.stdout[-300:])
     nc = run(["node", "--check", str(HERE / "hackthropic_vm.mjs")])
     check("H3 node --check on VM host", nc.returncode == 0, nc.stderr[-200:])

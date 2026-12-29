@@ -6,30 +6,30 @@ one is a script you can re-run.
 
 ---
 
-## 1. Hackthropic VM — 40/40 checks pass
+## 1. Hackthropic VM — 44/44 checks pass
 
 Command: `PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py`  → exit code `0`
 
 ```text
 [PASS] A1 exit code 0
-[PASS] A2 output byte-identical to original harness  -- 8a91ca6100d40961 vs 8a91ca6100d40961, 8291 B
-[PASS] A3 output is 8,291 bytes with 0x04 header  -- 8291 B header 0401
-[PASS] A4 ask list identical (pid argument normalised)  -- 146 vs 146 asks
+[PASS] A2 output byte-identical to original harness
+[PASS] A3 output is 8,291 bytes with 0x04 header
+[PASS] A4 ask list identical (pid argument normalised)
 [PASS] A5 decrypted report identical
-[PASS] A6 hostCalls identical  -- 439 vs 439
+[PASS] A6 hostCalls identical
 [PASS] A7 hostActCounts identical
 [PASS] A8 no wrap calls
-[PASS] A9 report v=50 e=78  -- {'v': 50, 'e': 78}
+[PASS] A9 report v=50 e=78
 [PASS] B1 stubbed runs fully deterministic
 [PASS] B2 unstubbed runs: same size, crypto differs
 [PASS] B3 unstubbed runs: ciphertext differs (fresh ECDH/IV)
 [PASS] B4 unstubbed runs: decrypted report identical
-[PASS] B5 no synthetic grant generated when --grant given (marker 1 preserved)  -- marker 1
-[PASS] C1 --ask-mode null -> 128 asks, v=19, e=116  -- {'v': 19, 'e': 116}
+[PASS] B5 no synthetic grant generated when --grant given (marker 1 preserved)
+[PASS] C1 --ask-mode null -> 128 asks, v=19, e=116
 [PASS] C2 --mutate 5 runs and changes report
 [PASS] C3 --zero runs (zeroed crypto) and still yields 8,291 B
 [PASS] C4 unknown ask-mode falls back to null-like behaviour without crash
-[PASS] D1 trace lines == hostCalls  -- 439 vs 439
+[PASS] D1 trace lines == hostCalls
 [PASS] D2 trace only contains known X_* opcodes
 [PASS] E1 runs from an unrelated cwd with identical output
 [PASS] E2 nothing written next to the payload
@@ -43,16 +43,23 @@ Command: `PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py`  → exit code `0`
 [PASS] G5 L3 wasm memory min bytes == dumped memory size
 [PASS] G6 L3 wasm sha256 matches L1
 [PASS] G7 L4 string object count matches committed decode
-[PASS] G8 L4 +8 token set identical to committed shift8-decoded.tsv  -- 97 vs 97
+[PASS] G8 L4 +8 token set identical to committed shift8-decoded.tsv
 [PASS] G9 L5 Windows spec count 153 and observed 146
 [PASS] G10 L5 every observed ask has a parsed spec or single-letter prefix
 [PASS] G11 index run summary == VM baseline
 [PASS] G12 layer JSON contains no absolute temp paths
 [PASS] H1 gitleaks on vm/ finds no secrets
-[PASS] H2 ruff clean on python files  -- All checks passed!
+[PASS] I1 padKey/tag formulas reproduce recorded + fresh VM runs
+[PASS] run: padKey and tag re-derived (marker=2, 8192 B ciphertext)
+[PASS] I2 padKey/tag formulas also re-derive an unstubbed random-crypto run
+[PASS] vmU1: padKey and tag re-derived (marker=1, 8192 B ciphertext)
+[PASS] I3 watchlist hash format + shapes gate + cracked preimages
+[PASS] shapes gate matches 8 traced ports
+[PASS] 7 cracked preimages reproduce their rows
+[PASS] I4 watchlist config re-extracts from a fresh VM memory dump
+[PASS] H2 ruff clean on python files
 [PASS] H3 node --check on VM host
-
-40/40 checks passed
+44/44 checks passed
 ```
 
 What the groups cover:
@@ -67,6 +74,7 @@ What the groups cover:
 | F1–F3 | Missing payload fails loudly and names the file; default output path respected |
 | G1–G12 | Layer dumps match the payload manifest, the committed decode (97 tokens), the 153 Windows / 146 observed ask counts, and contain no absolute temp paths |
 | H1–H3 | gitleaks clean in `vm/`, ruff clean, `node --check` clean |
+| I1–I4 | Pure-Python re-derivation: `padKey`/tag on the published vector and fresh runs (stubbed + random crypto); watchlist hash format, shapes gate, 7 cracked preimages; watchlist table re-extracted from a fresh VM memory dump |
 
 ## 2. Proxy toolkit — 59 passed, 1 skipped
 

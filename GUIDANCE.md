@@ -68,12 +68,13 @@ the current payload.
 ## 5. QA the VM build
 
 ```sh
-python3 -B vm/qa_vm.py            # 40 checks, prints PASS/FAIL per check, exits non-zero on failure
+python3 -B vm/qa_vm.py            # 44 checks, prints PASS/FAIL per check, exits non-zero on failure
 ```
 
 Covers differential equivalence with `tools/harness.mjs`, determinism, every ask mode,
-trace completeness, cwd independence, failure handling, layer cross-checks, plus gitleaks
-and ruff. See `QA.md` for the recorded receipt.
+trace completeness, cwd independence, failure handling, layer cross-checks, the pure-Python
+`padKey`/tag re-derivation (`vm/verify_crypto.py`), the watchlist format/gate/rows
+(`vm/watchlist.py`), plus gitleaks and ruff. See `QA.md` for the recorded receipt.
 
 ## 6. Proxy tests (the bundled capture toolkit)
 
@@ -134,5 +135,7 @@ dump, using `tools/decrypt.mjs` with your own `key.hex`), see **§9 of `README.m
 - **No research key or real grant.** `key.hex` is never stored; offline runs use synthetic
   P-256 grants.
 - **No personal data.** No usernames, local paths, tokens, captures or keychain state.
-- **Still open:** the 16-byte tag algorithm, the `padKey` KDF, and the 182 watchlist
-  preimages — see §6.6 of `README.md`.
+- **Solved:** the `padKey` KDF and 16-byte tag (`vm/verify_crypto.py`), the watchlist
+  hash format and shapes gate, and 7 of 183 watchlist preimages (`data/watchlist-cracked.tsv`).
+- **Still open:** the remaining 176 watchlist preimages, and the non-crypto open items
+  listed in §8 of `README.md`.

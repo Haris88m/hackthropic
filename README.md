@@ -22,7 +22,7 @@ Here is what is **true**, without hype in either direction:
 3. **A different device check *is* active on our machine.** Claude also signs requests to `/v1/code/sessions/watch` with a device key. We independently verified its P-256 signature. Don't confuse that with `umber-finch` — they are two separate things.
 4. **We decrypted and ran the real payload offline.** It produced the same fixed 8,291-byte encrypted output as the published Windows run. On our Mac we had to fake the OS's answers (we don't have Anthropic's native helper library), so we got **146 questions and 50 answered fields** versus the **153 questions and 136 fields** reported on real Windows.
 5. **We decoded far more of it than had been public** — most importantly a hidden **+8 character cipher** over sensitive strings and a second, **macOS/Linux version of the question battery** that was sitting inside the same program unexecuted.
-6. **Two things are still unsolved**, and we say so openly: the exact algorithm of the final 16-byte integrity tag and its key derivation, and what text the 182 stored SHA-256 hashes were made from.
+6. **We also recovered the sealing math — and most of the watchlist.** The `padKey` key derivation and the 16-byte integrity tag turned out to be short chains of HMAC-SHA256 over the domain labels `ds4-seal`, `ds4-root`, `pad` and `mac`; we re-derive both from any run's recorded inputs (`vm/verify_crypto.py`). For the watchlist we found how the VM checks the stored hashes (`sha256(salt + "^name$")` with the name XOR-ed into the digest bytes) and cracked **7 of the 183** preimages (frida, clash, surge, charles, parsec, todesk, adb); the other 176 are still open, and we say so openly.
 
 ---
 
@@ -101,7 +101,7 @@ You should see JSON ending in `"pass": true` with:
 - `blob_is_8291_bytes: true` and `blob_header_0x04: true`;
 - `asks_executed_146: true` (VM executed 146 native asks);
 - `report_fields_v: 50`, `report_errors_e: 78` (50 fields filled in, 78 fields that hit errors because of stub answers);
-- `decoder_rows: 3099` (strings found and classified), `shift8_decoded: 99` (+8-encoded strings decoded), `watchlist_182_in_memory: 182`.
+- `decoder_rows: 3099` (strings found and classified), `shift8_decoded: 99` (+8-encoded strings decoded), `watchlist_182_in_memory: 182` (the string scan finds 182 of the 183 configured watchlist rows; the bytecode table itself holds 183 — see §6.5).
 
 If you want to run each piece by hand and inspect the intermediate files yourself, follow the exact shell commands in **§9** below.
 
@@ -125,7 +125,7 @@ node vm/hackthropic_vm.mjs --grant "$(node tools/make_grant.mjs 0101…01 1 <tai
 python3 -B vm/re_layers.py                      # run the VM, then decode EVERY layer into vm/layers/*.json
 ```
 
-A 40-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, secret scanning and lint — currently **40/40 passing**.
+A 44-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **44/44 passing**.
 
 ![Hackthropic layers](figures/10-hackthropic-layers.png)
 
@@ -271,7 +271,7 @@ Deduplicating gives **3,099 distinct texts**. Grouped by category (plain meaning
 | `host_api` | 27 | Host function and variable names (`random`, `agree`, `pad`, `ds4-seal`, `ds4-root`, `salt`, `shapes`, `given`, `pid`) |
 | plus smaller buckets | — | `detection_signature` (58), `status_value` (42), `hex8_token` (19), `hosts_watchlist` (4), `report_cache_key` (4), `report_key` (2), `windows_path` (1), and `shift8_encoded` (99 runs) |
 
-**Note on `ds4-seal` and `ds4-root`:** these appear near `random` and `agree` in memory. Along with `salt` (and a hex string `6f29f3f738a28469`) and `shapes`, they look like domain labels for internal derivation functions — we report their presence, but we did not recover the exact routine that uses them.
+**Note on `ds4-seal` and `ds4-root`:** these appear near `random` and `agree` in memory because they are the HMAC domain labels of the sealing KDF — solved in §6.6. `salt` and `shapes` are per-category parameters of the watchlist (three categories: `tools`, `ports`, `agents`) — see §6.5.
 
 ### 6.2 The +8 hidden cipher (the biggest new decode)
 
@@ -376,25 +376,51 @@ The report that comes out looks like this JSON:
 
 ![String categories](figures/04-string-categories.png)
 
-### 6.5 The 182 SHA-256 watchlist hashes
+### 6.5 The watchlist: 183 salted hashes, how they are checked, 7 preimages cracked
 
-Alongside the plain strings, memory holds a sorted list of **182 hexadecimal SHA-256 hashes** (`data/decoded-sha256.txt`). Why store hashes instead of strings? So a program inspecting memory doesn't see the plain names of what it's comparing against — you hash what you found on the user's machine and check membership in the 182 hashes. That "why" is our reasoned interpretation; the hashes themselves are fact.
+Memory holds a sorted list of SHA-256-looking hex strings (`data/decoded-sha256.txt`, 182 found by the string scan). They are not one list: the bytecode builds a table of three categories — `tools` (146 rows), `ports` (27 rows) and `agents` (10 rows) = **183 rows** (one of them, `1801d692…7cc9`, was missed by the memory string scan and only shows up when reading the constant table directly; `data/watchlist-config.json` has all 183 with their category, salt and shapes).
 
-What we verified:
-- All **182** are real strings present in VM memory (verified 0 missing).
-- We tried hashing **thousands of candidate preimages**: every decoded string and known tool name (with lowercase/uppercase, trailing NUL, separators), salts (`salt`, `6f29f3f738a28469`, `s3:`), integers `0–999` in three formats, internal field names, `app-report-id/v1:<name>` keys, and +8 tokens (**14,024+ candidates** in the final pass). Result: **0 matches**.
-- Because SHA-256 is preimage-resistant, this simply means the hashed text is **not** one of those obvious strings — it could be longer strings (paths, DLL version strings, certificate subjects), formatted binary blobs, or salted values we didn't reproduce.
+**Why hashes?** So the program does not carry the plain names it compares against. That reading was a guess until we found the comparison code; now we can show exactly what it does:
 
-### 6.6 Crypto: what we solved and the two things we didn't
+1. A field turns what it found into a candidate string and wraps it as a regex: `^<candidate>$`.
+2. A per-category **`shapes` gate** decides whether the candidate is worth hashing: the triples `[a, b, true/false]` are a coarse fingerprint of the real watchlist names. A candidate passes when, for some active shape, the running sum of the character codes of the wrapped string after `a` characters, modulo 64, equals `b`.
+3. A passing candidate is hashed as `sha256(salt + "^" + candidate + "$")`. The three salts are `6f29f3f738a28469` (tools), `01002652dfa8fb6d` (ports) and `aaa342ea7e22b0f5` (agents).
+4. **The stored row is not the plain digest.** The candidate's own bytes are XOR-ed into digest bytes 8..8+len(candidate):
+   `row = hex(digest[:8] || (digest[8:8+len(c)] XOR c) || digest[8+len(c):])`
+   (That is why earlier "hash the name and compare" attempts matched nothing: the stored hex is deliberately not the plain digest.)
+5. The runtime then looks the (transformed) digest up in a 256-bucket table built from `rows` (bucket = digest[0]).
 
-**Proven facts (from controlled runs where we change exactly one input):**
-- The report's 8,192 bytes are **AES-256-CTR** encrypted with a key the VM computes itself (`padKey`) and the `random(16)` IV. Our harness decrypts it using the `padKey` the VM passed into `pad` — and it comes out as clean JSON.
-- **`padKey` depends on:** the marker byte, the server's peer public key, the VM's fresh ephemeral public key, and the ECDH shared secret. It does **not** depend on the challenge string, the 32-byte random draw, or `grant[0:32]`.
-- The trailing 16-byte **tag** changes when you change the marker byte even if the ciphertext bytes are identical — so the tag includes something tied to the header/key state, not just the ciphertext.
+**How this was verified** (evidence, not assumption):
+- We ran the real payload with a hand-made TCP table entry for port 8080 and patched the wasm SHA-256 primitive to report its input: the VM hashed exactly `01002652dfa8fb6d^8080$`, giving `8baffc26…89d3`, then indexed the row buckets with `0x8b` — matching `hashlib.sha256` byte for byte.
+- The shapes gate reproduces every traced port decision (8080/8001/4444/12345/53764 pass, 1234/8000/8081/9999 fail) and all seven cracked names pass the `tools` gate.
+- **7 of 183 preimages are cracked** (`data/watchlist-cracked.tsv`): `frida`, `clash`, `surge`, `charles`, `parsec`, `todesk`, `adb` (all in `tools`). Each reproduces its stored row exactly through the formula above.
+- Candidates that match nothing: every port number `0–65535` and `0x`/hex/padded forms, 2M integers, ~250k dictionary/Homebrew/Chocolatey names with case and extension variants, and ~370 curated proxy/remote-access/RE tool names — none of them hit the remaining `ports` (27) or `agents` (10) rows or the other 139 `tools` rows.
 
-**Unsolved:**
-- **Exact `padKey` derivation formula (KDF)** and **the 16-byte tag algorithm**. We tested **35,000+ combinations** of standard algorithms: SHA-256/SHA-512/SHA-3/BLAKE2b/BLAKE2s/SHAKE over permutations of 1–4 inputs, HMACs with candidate keys, keyed BLAKE2, key-prepend and key-append forms. **Zero matches.** There are no SHA-256 or BLAKE2 constants inside `program.wasm` either — pointing to a **custom hash/MAC written directly in the VM's own bytecode**. Confirming it would mean tracing the bytecode's arithmetic loops instruction by instruction.
-- **Watchlist preimages** (above).
+**Still open:** the remaining **176 preimages**. Our best explanation for the naming so far is that `tools` holds interception/remote-access/instrumentation tools (the cracked seven fit that theme), and the `agents` field body calls the macOS ask `D|/Library/LaunchDaemons`, so it likely watches launch daemons/agents. We report the mechanism as solved and the preimage list as partial — nothing in this repo claims more than that.
+
+Tools for anyone who wants to continue: `python3 -B vm/watchlist.py --self-test` (checks the format, gate, cracked rows) and `python3 -B vm/watchlist.py tools NAME` (or `--stdin tools`) to test candidates; `--check-rows MEM.bin` re-extracts the table from a fresh VM memory dump.
+
+### 6.6 Crypto: the seal is a four-step HMAC-SHA256 chain (solved)
+
+**Proven facts (controlled runs that change exactly one input):**
+- The report's 8,192 bytes are **AES-256-CTR** encrypted with a key the VM computes itself (`padKey`) and the `random(16)` IV.
+- **`padKey` depends on** the marker byte, the server's peer public key, the VM's ephemeral public key and the ECDH shared secret — not on the challenge, the 32-byte random draw or `grant[0:32]`.
+
+**The formulas (reproduced bit-for-bit on 38 recorded runs plus every fresh run):**
+
+```
+shared32 = agree[65:97]                     (ECDH P-256 shared secret)
+epk65    = agree[0:65]                      (VM's ephemeral public key)
+h2       = HMAC-SHA256(key=b"ds4-seal", msg=shared32)
+h4       = HMAC-SHA256(key=h2, msg=b"ds4-root" + bytes([marker]) + epk65 + peer65 + b"\x01")
+padKey   = HMAC-SHA256(key=h4, msg=b"pad")  -> the AES-256-CTR key handed to the host `pad`
+Kmac     = HMAC-SHA256(key=h4, msg=b"mac")
+tag      = HMAC-SHA256(key=Kmac, msg=iv16 + ciphertext8192)[:16]
+```
+
+The domain labels are the `ds4-seal` / `ds4-root` strings we had already seen in memory (§6.1). `vm/verify_crypto.py` re-derives `padKey` and `tag` in pure Python from a run's `crypto.json` (published test vector included), and the QA suite runs it on fresh stubbed and unstubbed runs.
+
+**Why it looked "custom" at first:** earlier approaches only tested flat concatenations and one-shot HKDF/HMAC guesses; the real construction is two-level (the marker, ephemeral key and peer key are hashed *inside* `h4`, not combined as separate KDF inputs). Once we traced the bytecode's `HMAC` inner/outer pad loops (`0x36`/`0x5c`) and patched the wasm SHA-256 primitive to log its inputs, all intermediate values (`h2`, `h4`, `padKey`, `Kmac`) matched the formula exactly.
 
 ### 6.7 Why this matters — the rationale
 
@@ -433,7 +459,7 @@ Why one run of the VM takes ~55 ms while raw AES-CTR is 5 GB/s: almost all of th
 - **We never touched real secrets.** No real `grant` or account token is in this repository, no prompt contents or API tokens are printed, and `key.hex` (the container decryption key from the published research's grant) is intentionally **not** included. Offline reproduction uses our own synthetic grants.
 - **Local research only:** nothing was pushed, deployed or sent to Anthropic with modified data. The Windows native addon was never faked or disassembled by us; macOS runs used explicit stubs.
 - **Our evidence is the code and our own runs.** It comes from the published packages and analysis by LiteLoaderCC plus everything we executed ourselves. Where our results match theirs (8,291 B output, 153-ask shape on Windows), we cite their published Windows figures separately from our 146/50 macOS-stub figures.
-- **Known unsolved items (summary):** 16-byte tag algorithm; padKey KDF; 182 watchlist preimages; exact 136-field ↔ 153-ask correspondence on Windows (we causally mapped 86 fields on Mac stubs); semantics of the single-letter asks beyond return types; exact string-derivation formula for the 8-hex field IDs.
+- **Known unsolved items (summary):** 176 of the 183 watchlist preimages (7 cracked — §6.5); exact 136-field ↔ 153-ask correspondence on Windows (we causally mapped 86 fields on Mac stubs); semantics of the single-letter asks beyond return types; exact string-derivation formula for the 8-hex field IDs. Solved this round: `padKey` KDF, 16-byte tag, watchlist hash format and shapes gate.
 - **Proxy cleanup:** the proxy setup in this repo cleans itself up with `proxy/proxy_ctl.sh teardown` (stops the proxy and any Claude process launched with our `--proxy-server` flag, and removes the `mitmproxy` CA from your login keychain). If you ran a capture yourself, see `GUIDANCE.md` for the short teardown checklist.
 
 ---
@@ -486,12 +512,14 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 ```
 README.md                      <- this report (the only doc you need to read)
 GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
-QA.md                          <- QA record: 40/40 VM checks, 59 proxy tests, reproduction receipts
+QA.md                          <- QA record: 44/44 VM checks, 59 proxy tests, reproduction receipts
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
 figs.py                        <- regenerates figures/*.png (incl. the Hackthropic banner and layer diagram)
 vm/
   hackthropic_vm.mjs            <- open-source Hackthropic VM host (runs program.wasm offline, pluggable ask stub)
   re_layers.py                  <- runs the VM and decodes every layer L0–L6 into vm/layers/*.json
+  verify_crypto.py              <- pure-Python re-derivation of padKey / Kmac / 16-byte tag (test vector + any run)
+  watchlist.py                  <- watchlist config extractor, shapes gate, salted-hash/row format, candidate tester
   layers/                       <- committed layer dumps (container, plaintext, descriptor, wasm, memory, asks, index)
   run/                          <- created when you run the VM (git-ignored): 8,291 B output, report, crypto, memory
 BENCHMARKS.json                <- raw measured benchmark numbers
@@ -505,4 +533,5 @@ tools/                         <- harness.mjs, decrypt.mjs, make_grant.mjs, deco
 payload/                       <- fetch_payload.py (downloads the upstream payload, verifies pinned hashes, decrypts locally)
                                   git-ignored generated files: 20.3155.1/, out-20/, SHA256SUMS, field-ids.txt
 data/                          <- all decoded tables (TSV/JSON), mapping results, baseline report JSON, watchlist
+                                  (watchlist-config.json = all 183 rows + salts + shapes; watchlist-cracked.tsv = 7 cracked preimages)
 ```
