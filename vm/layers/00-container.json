@@ -1,0 +1,63 @@
+{
+ "layer": "L0 container",
+ "file": "payload/20.3155.1/umber-finch.bin",
+ "bytes": 255597,
+ "sha256": "9f95cf5235891c154b92b2ab55afce0bc15e7ec924621aa1d5cce6fa2f3a3a08",
+ "format": "repeat { u32be(L) || nonce[12] || ciphertext[L-28] || tag[16] }  AES-256-GCM, key = grant[0:32], no AAD",
+ "blocks": [
+  {
+   "index_1based": 1,
+   "header_offset": 0,
+   "length_prefix": 53730,
+   "nonce_offset": 4,
+   "nonce_hex": "48ecb95ac6445c917c5b7c2d",
+   "ciphertext_offset": 16,
+   "ciphertext_bytes": 53702,
+   "tag_offset": 53718,
+   "tag_hex": "763eff486542450126e0840917bea00d",
+   "plaintext_bytes_if_opened": 53702,
+   "is_the_bundled_plaintext_block": false
+  },
+  {
+   "index_1based": 2,
+   "header_offset": 53734,
+   "length_prefix": 62558,
+   "nonce_offset": 53738,
+   "nonce_hex": "1fb37478e9a31b3f2fdd55e0",
+   "ciphertext_offset": 53750,
+   "ciphertext_bytes": 62530,
+   "tag_offset": 116280,
+   "tag_hex": "0c839f6869c757315c6e6e3bee3fd9e0",
+   "plaintext_bytes_if_opened": 62530,
+   "is_the_bundled_plaintext_block": true
+  },
+  {
+   "index_1based": 3,
+   "header_offset": 116296,
+   "length_prefix": 63440,
+   "nonce_offset": 116300,
+   "nonce_hex": "17be5d04a17af3213079e255",
+   "ciphertext_offset": 116312,
+   "ciphertext_bytes": 63412,
+   "tag_offset": 179724,
+   "tag_hex": "e7172b36cace4266e3a64fe73c0b92e8",
+   "plaintext_bytes_if_opened": 63412,
+   "is_the_bundled_plaintext_block": false
+  },
+  {
+   "index_1based": 4,
+   "header_offset": 179740,
+   "length_prefix": 75853,
+   "nonce_offset": 179744,
+   "nonce_hex": "6980518a0aa2a0edfd4cd3f8",
+   "ciphertext_offset": 179756,
+   "ciphertext_bytes": 75825,
+   "tag_offset": 255581,
+   "tag_hex": "c9209edeb5321d1d11493331171e54b5",
+   "plaintext_bytes_if_opened": 75825,
+   "is_the_bundled_plaintext_block": false
+  }
+ ],
+ "blocks_end_exactly_at_eof": true,
+ "note": "Exactly one block authenticates for a given grant key; the bundled plaintext came from that block. The key is not included."
+}

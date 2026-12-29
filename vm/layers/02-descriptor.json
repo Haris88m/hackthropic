@@ -1,0 +1,266 @@
+{
+ "layer": "L2 descriptor / ABI table",
+ "file": "payload/20.3155.1/descriptor.json",
+ "kind": "wasm",
+ "type_tags_T": [
+  {
+   "name": "T_UNDEFINED",
+   "value": 65529
+  },
+  {
+   "name": "T_NULL",
+   "value": 65530
+  },
+  {
+   "name": "T_OBJECT",
+   "value": 65531
+  },
+  {
+   "name": "T_LONG",
+   "value": 65532
+  },
+  {
+   "name": "T_HOST",
+   "value": 65533
+  },
+  {
+   "name": "T_STRING",
+   "value": 65534
+  },
+  {
+   "name": "T_BOOL",
+   "value": 65535
+  }
+ ],
+ "handle_subtypes_H": [
+  {
+   "name": "H_ALL",
+   "value": 1
+  },
+  {
+   "name": "H_FUNCTION",
+   "value": 2
+  },
+  {
+   "name": "H_BYTES",
+   "value": 3
+  },
+  {
+   "name": "H_OBJECT",
+   "value": 4
+  },
+  {
+   "name": "H_BIGINT",
+   "value": 5
+  },
+  {
+   "name": "H_SYMBOL",
+   "value": 6
+  },
+  {
+   "name": "H_ARRAY",
+   "value": 7
+  },
+  {
+   "name": "H_ZERO",
+   "value": 8
+  }
+ ],
+ "opcodes_X": [
+  {
+   "name": "X_KEYS",
+   "value": 38
+  },
+  {
+   "name": "X_BYTES",
+   "value": 39
+  },
+  {
+   "name": "X_LOOSE",
+   "value": 40
+  },
+  {
+   "name": "X_IN",
+   "value": 41
+  },
+  {
+   "name": "X_GET_B",
+   "value": 42
+  },
+  {
+   "name": "X_POW",
+   "value": 43
+  },
+  {
+   "name": "X_NULL",
+   "value": 44
+  },
+  {
+   "name": "X_NEW",
+   "value": 45
+  },
+  {
+   "name": "X_MOD",
+   "value": 46
+  },
+  {
+   "name": "X_METHOD",
+   "value": 47
+  },
+  {
+   "name": "X_WRAP",
+   "value": 48
+  },
+  {
+   "name": "X_STRING",
+   "value": 49
+  },
+  {
+   "name": "X_BIND",
+   "value": 50
+  },
+  {
+   "name": "X_LIST",
+   "value": 51
+  },
+  {
+   "name": "X_CALL",
+   "value": 52
+  },
+  {
+   "name": "X_NUMBER",
+   "value": 53
+  },
+  {
+   "name": "X_COPY",
+   "value": 54
+  },
+  {
+   "name": "X_TEXT",
+   "value": 55
+  },
+  {
+   "name": "X_GET",
+   "value": 56
+  },
+  {
+   "name": "X_OBJECT",
+   "value": 57
+  },
+  {
+   "name": "X_FULL",
+   "value": 58
+  },
+  {
+   "name": "X_TRY",
+   "value": 59
+  },
+  {
+   "name": "X_GLOBAL",
+   "value": 60
+  },
+  {
+   "name": "X_DELETE",
+   "value": 61
+  },
+  {
+   "name": "X_SET",
+   "value": 62
+  },
+  {
+   "name": "X_INSTANCE",
+   "value": 63
+  },
+  {
+   "name": "X_METHOD_B",
+   "value": 64
+  },
+  {
+   "name": "X_BACK",
+   "value": 65
+  },
+  {
+   "name": "X_ARRAY",
+   "value": 66
+  }
+ ],
+ "memory_slots": [
+  {
+   "name": "BYTES",
+   "value": 1
+  },
+  {
+   "name": "ARRAY",
+   "value": 4
+  },
+  {
+   "name": "TEXT",
+   "value": 10
+  },
+  {
+   "name": "OUT",
+   "value": 288
+  },
+  {
+   "name": "A",
+   "value": 304
+  },
+  {
+   "name": "C",
+   "value": 672
+  },
+  {
+   "name": "B",
+   "value": 1096
+  },
+  {
+   "name": "STAGE",
+   "value": 1304
+  }
+ ],
+ "names_n": {
+  "module": "ok",
+  "memory": "Ay",
+  "hostAct": "KS",
+  "hostGrew": "Ef",
+  "hostRaise": "el",
+  "receive": "Le",
+  "enter": "vl",
+  "attempt": "q",
+  "unpack": "xp"
+ },
+ "opcodes_seen_in_offline_run": [
+  "X_BACK",
+  "X_BIND",
+  "X_BYTES",
+  "X_COPY",
+  "X_GET",
+  "X_GET_B",
+  "X_GLOBAL",
+  "X_LIST",
+  "X_METHOD",
+  "X_METHOD_B",
+  "X_SET",
+  "X_STRING",
+  "X_TRY",
+  "X_WRAP"
+ ],
+ "opcodes_never_called_by_this_program": [
+  "X_ARRAY",
+  "X_CALL",
+  "X_DELETE",
+  "X_FULL",
+  "X_IN",
+  "X_INSTANCE",
+  "X_KEYS",
+  "X_LOOSE",
+  "X_MOD",
+  "X_NEW",
+  "X_NULL",
+  "X_NUMBER",
+  "X_OBJECT",
+  "X_POW",
+  "X_TEXT"
+ ],
+ "note": "n maps logical names to the wasm import/export names the host must provide: hostAct(actionId, rawA, rawB) is the single bridge the bytecode uses to reach the JS host."
+}

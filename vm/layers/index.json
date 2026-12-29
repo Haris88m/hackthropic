@@ -1,0 +1,52 @@
+{
+ "project": "Hackthropic \u2014 the undercover VM working without approvals",
+ "vm_run": {
+  "unpackAddr": 444984,
+  "unpackIters": 2,
+  "hostCalls": 439,
+  "wraps": 0,
+  "outputBytes": 8291,
+  "asks": 146
+ },
+ "vm_run_report": {
+  "v": 50,
+  "e": 78
+ },
+ "layers": [
+  {
+   "file": "00-container.json",
+   "layer": "L0",
+   "explains": "AES-256-GCM candidate blocks; key = grant[0:32]; one block opens"
+  },
+  {
+   "file": "01-plaintext.json",
+   "layer": "L1",
+   "explains": "descriptor + program.wasm split with SHA-256 proofs"
+  },
+  {
+   "file": "02-descriptor.json",
+   "layer": "L2",
+   "explains": "ABI table: opcode ids, type tags, slots, import/export names"
+  },
+  {
+   "file": "03-wasm.json",
+   "layer": "L3",
+   "explains": "wasm sections, the 3 host imports, exports, memory limits, data segments"
+  },
+  {
+   "file": "04-memory-strings.json",
+   "layer": "L4",
+   "explains": "T_STRING objects, categories and the +8 cipher decoded from a fresh run"
+  },
+  {
+   "file": "05-asks.json",
+   "layer": "L5",
+   "explains": "every native query, parsed: prefix, operation, target, args (Windows + macOS/Linux)"
+  },
+  {
+   "file": "../run/",
+   "layer": "L6",
+   "explains": "the run itself: return-run.bin (8,291 B), report.json, crypto.json, trace.jsonl"
+  }
+ ]
+}

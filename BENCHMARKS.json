@@ -1,0 +1,165 @@
+{
+ "environment": {
+  "date": "2026-12-29 14:07:38 CET",
+  "platform": "Darwin 27.3.0",
+  "machine": "arm64",
+  "node": "v24.22.1",
+  "python": "3.9.6"
+ },
+ "vm_offline_run": {
+  "vm_full_tail_fixed_grant": [
+   {
+    "wall_ms": 57.08,
+    "rss_bytes": 68960256,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 54.9,
+    "rss_bytes": 69140480,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 54.82,
+    "rss_bytes": 69124096,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 54.18,
+    "rss_bytes": 69042176,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 53.74,
+    "rss_bytes": 69189632,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 56.03,
+    "rss_bytes": 69189632,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   },
+   {
+    "wall_ms": 54.82,
+    "rss_bytes": 68960256,
+    "hostCalls": 439,
+    "asks": 146,
+    "out_bytes": 8291,
+    "header": "0401"
+   }
+  ],
+  "vm_full_tail_summary": {
+   "wall_ms": {
+    "n": 7,
+    "mean": 55.08,
+    "stdev": 1.13,
+    "min": 53.74,
+    "max": 57.08,
+    "median": 54.82
+   },
+   "peak_rss_bytes_max": 69189632,
+   "asks": 146,
+   "out_bytes": 8291,
+   "hostCalls": 439
+  },
+  "vm_default_tail_summary": {
+   "label": "ASK_MODE comparison (fixed grant g1 embeds full 158-ID tail)",
+   "ASK_MODE_null": "128 asks, 437 host calls, report v=19, e=116 (wall mean warm = 50.65 ms)",
+   "ASK_MODE_null_runs_note": "5 measured runs: cold 159.68 ms, warm 51.20/50.94/51.24/49.78 ms; asks 128, hostCalls 437, v 19, e 116 in all runs",
+   "ASK_MODE_auto_runs_note": "5 measured runs: 50.98/50.88/51.18/50.97/51.22 ms; asks 146, hostCalls 439, v 50, e 78 in all runs",
+   "ASK_MODE_auto": "146 asks, 439 host calls, report v=50, e=78 (wall mean warm = 51.06 ms)"
+  },
+  "mapping_campaign": {
+   "per_run_mean_ms": 55.08,
+   "asks_in_run": 146,
+   "measured_parallel8_wall_s": 0.073,
+   "measured_throughput_runs_per_s_parallel8": 110.1,
+   "estimated_sequential_146_s": 8.04,
+   "estimated_parallel8_146_s": 1.33,
+   "note": "146-run estimates extrapolate from measured single-run and measured parallel-8 throughput"
+  }
+ },
+ "decode_all": {
+  "runs_ms": [
+   234.87,
+   239.95,
+   242.51,
+   238.5,
+   242.25
+  ],
+  "wall_ms": {
+   "n": 5,
+   "mean": 239.62,
+   "stdev": 3.13,
+   "min": 234.87,
+   "max": 242.51,
+   "median": 239.95
+  },
+  "peak_rss_bytes_max": 23707648,
+  "tstring_objects": 1485,
+  "raw_runs": 6266,
+  "rows": 3099,
+  "shift8_runs": 99,
+  "throughput_strings_per_s": 12933,
+  "throughput_memory_MBps": 8.09
+ },
+ "extraction_stage": {
+  "extract_strings_ms": {
+   "n": 7,
+   "mean": 175.26,
+   "stdev": 1.39,
+   "min": 173.73,
+   "max": 177.12,
+   "median": 174.58
+  },
+  "tstring_objects": 1485,
+  "raw_runs": 6266,
+  "scan_size_bytes": 2031616
+ },
+ "hash_and_crypto": {
+  "python_sha256_short_input": {
+   "n": 200000,
+   "method": "timeit.repeat best of 5",
+   "wall_s": 0.0331,
+   "per_sec": 6035033,
+   "sec_per_1e6": 0.1657,
+   "hours_per_1e9": 0.05
+  },
+  "node_crypto": {
+   "ecdh_p256": {
+    "iters": 2000,
+    "ms": 113.755916,
+    "per_sec": 17581.503189689054
+   },
+   "aes256ctr_8192B": {
+    "iters": 20000,
+    "ms": 31.252625,
+    "per_sec": 639946.2445154607,
+    "MBps": 4999.58
+   },
+   "sha256_8182B": {
+    "iters": 50000,
+    "ms": 154.543625,
+    "per_sec": 323533.24182734813
+   }
+  },
+  "search_cost_note": "Extrapolations only: time for 1e6 candidates (seconds) and 1e9 candidates (hours) at the measured Python sha256 rate (32-byte input, best of 5x200,000 digests via timeit). Watchlist: 182 SHA-256 constants, preimages unknown."
+ }
+}

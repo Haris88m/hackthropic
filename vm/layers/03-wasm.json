@@ -1,0 +1,117 @@
+{
+ "layer": "L3 wasm module (the bytecode interpreter)",
+ "file": "payload/out-20/program.wasm",
+ "bytes": 61712,
+ "sha256": "1efe5bdff8112c22eb6af7cbac356b2c5585b07c06afbed8757a876b9c7ae896",
+ "sections": [
+  {
+   "id": 1,
+   "offset": 11,
+   "bytes": 194,
+   "name": "type"
+  },
+  {
+   "id": 2,
+   "offset": 207,
+   "bytes": 25,
+   "name": "import"
+  },
+  {
+   "id": 3,
+   "offset": 235,
+   "bytes": 142,
+   "name": "function"
+  },
+  {
+   "id": 4,
+   "offset": 379,
+   "bytes": 4,
+   "name": "table"
+  },
+  {
+   "id": 5,
+   "offset": 385,
+   "bytes": 5,
+   "name": "memory"
+  },
+  {
+   "id": 6,
+   "offset": 392,
+   "bytes": 115,
+   "name": "global"
+  },
+  {
+   "id": 7,
+   "offset": 509,
+   "bytes": 25,
+   "name": "export"
+  },
+  {
+   "id": 9,
+   "offset": 536,
+   "bytes": 57,
+   "name": "element"
+  },
+  {
+   "id": 10,
+   "offset": 597,
+   "bytes": 27749,
+   "name": "code"
+  },
+  {
+   "id": 11,
+   "offset": 28350,
+   "bytes": 33362,
+   "name": "data"
+  }
+ ],
+ "imports": [
+  {
+   "module": "ok",
+   "field": "Ef",
+   "kind": "function"
+  },
+  {
+   "module": "ok",
+   "field": "el",
+   "kind": "function"
+  },
+  {
+   "module": "ok",
+   "field": "KS",
+   "kind": "function"
+  }
+ ],
+ "exports": [
+  {
+   "name": "vl",
+   "kind": "function"
+  },
+  {
+   "name": "Le",
+   "kind": "function"
+  },
+  {
+   "name": "Ay",
+   "kind": "memory"
+  },
+  {
+   "name": "q",
+   "kind": "function"
+  },
+  {
+   "name": "xp",
+   "kind": "function"
+  }
+ ],
+ "memory": {
+  "min_pages": 31,
+  "max_pages": 1024,
+  "page_bytes": 65536,
+  "min_bytes": 2031616
+ },
+ "function_bodies": 140,
+ "data_segments": 2,
+ "disassembly": "payload/20.3155.1/program.wat (full wasm2wat text of this module)",
+ "note": "The module imports exactly three host functions (hostAct, hostGrew, hostRaise) and exports the unpack/enter/receive/attempt/memory surface described by descriptor.n. Its own code interprets the encrypted bytecode that unpack() materialises in linear memory."
+}

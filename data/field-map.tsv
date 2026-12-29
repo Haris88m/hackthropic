@@ -1,0 +1,159 @@
+field_id	in_baseline_v	baseline_value	ask_indices	dependent_asks
+0171a521	True	true		
+02f7efb5	False	"<absent>"	3	a|(/tmp)
+054a4e62	False	"<absent>"		
+05b20732	False	"<absent>"		
+06376ba9	True	[null, null]	51,52	f|wscapi|WscGetSecurityProviderHealth|4,b0|4|() ; f|wscapi|WscGetSecurityProviderHealth|1,b0|4|()
+07070707	False	"<absent>"		
+07216db7	False	"<absent>"	15	f|kernel32|GlobalMemoryStatusEx|b0|64|64()
+0738869a	True	"other"		
+08b4de53	True	0	79	f|winmm|waveOutGetNumDevs||0|()
+0ac409d4	False	"<absent>"	22	d|2954240()
+0b9559ed	True	[]	126	U|Control Panel\International\User Profile|Languages()
+0bdefda7	False	"<absent>"		
+0e5e2770	False	"<absent>"		
+0f62b19b	False	"<absent>"	132	y()
+0f8c09dc	False	"<absent>"	137	i()
+0ffc4a72	False	"<absent>"	4	E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES()
+1143c762	False	"<absent>"		
+11bd1fcb	True	true		
+13b1c991	False	"<absent>"		
+14a842bb	False	"<absent>"		
+176f9a08	True	[]	58,60,62,64,66,68,70,72	k|SOFTWARE\Microsoft\Virtual Machine\Guest\Parameters() ; k|SYSTEM\CurrentControlSet\Services\vm3dmp() ; k|SYSTEM\CurrentControlSet\Services\QEMU-GA() ; k|SYSTEM\CurrentControlSet\Services\netkvm() ; k|SYSTEM\CurrentControlSet\Services\prl_fs() ; k|SYSTEM\CurrentControlSet\Services\xenevtchn() ; k|SYSTEM\CurrentControlSet\Services\ena() ; k|SYSTEM\CurrentControlSet\Services\WindowsAzureGuestAgent()
+17e684f0	True	true	27	v|SYSTEM\CurrentControlSet\Control\SecureBoot\State|UEFISecureBootEnabled()
+1d7b5c00	True	["running", "passive", "unwatched"]	90,91,92	v|SOFTWARE\Microsoft\Windows Defender|IsServiceRunning() ; v|SOFTWARE\Microsoft\Windows Defender|PassiveMode() ; v|SOFTWARE\Microsoft\Windows Defender\Real-Time Protection|DisableRealtimeMonitoring()
+1e336a91	False	"<absent>"		
+1fd57406	False	"<absent>"	108	f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128()
+1fdf89e7	False	"<absent>"		
+20e1e207	True	false		
+22972ea1	True	"none"		
+256358e3	False	"<absent>"		
+275f79c4	False	"<absent>"	25	m()
+28ffb772	False	"<absent>"	39	w|Windows.System.Profile.SystemIdentification()
+2a73b002	False	"<absent>"	137	i()
+2adc2418	False	"<absent>"		
+2b7b59d6	False	"<absent>"	81	v|HARDWARE\DESCRIPTION\System\CentralProcessor\0|Update Revision()
+2c12cf90	False	"<absent>"	2	a|(~)
+2c4ff32f	False	"<absent>"	22	d|2954240()
+2d647c9f	False	"<absent>"	131	o()
+300d5d89	True	"8ecae0cce55ad55a149ae211f7d8171201f22514914d61807248acf0185c6e7c"	136	l|SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts()
+31833f7b	False	"<absent>"		
+31e20a92	False	"<absent>"	1	c|1()
+344b78d4	True	false	44	f|user32|GetSystemMetrics|8193|0|()
+385a8c30	False	"<absent>"	1	c|1()
+3d98f06c	True	1		
+47bb2f76	False	"<absent>"	25	m()
+4c296129	False	"<absent>"		
+4c7189cd	False	"<absent>"		
+4cb07c43	False	"<absent>"	53	v|SYSTEM\CurrentControlSet\Control\CI\Policy|VerifiedAndReputablePolicyState()
+5237b699	False	"<absent>"		
+52898117	False	"<absent>"	37	p|PCP_PLATFORM_TYPE()
+52a900a7	False	"<absent>"		
+54c9f9a2	False	"<absent>"	127	f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|()
+560e9e1c	True	0	50	f|powrprof|PowerDeterminePlatformRoleEx|2|0|()
+567aff19	False	"<absent>"		
+589cae71	True	"none"		
+5964e910	False	"<absent>"		
+596cae42	True	"null/null"		
+5971dbec	False	"<absent>"	1,133	c|1() ; f|kernel32|IsProcessorFeaturePresent|21|0|()
+5c7fe50c	False	"<absent>"		
+5d54908e	True	[]	9,10	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352() ; f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048()
+5e833d80	True	[]	9,10	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352() ; f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048()
+62f1c5de	False	"<absent>"	123	g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,25,b0,b8|WTSFreeMemory|20|0()
+632aa6de	False	"<absent>"	24	f|powrprof|GetPwrCapabilities|b0|128|()
+639c0510	True	"NaN.NaN.?"	11,12,13	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentMajorVersionNumber() ; v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentMinorVersionNumber() ; v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentBuildNumber()
+65ae4620	False	"<absent>"	1	c|1()
+65f85c4d	False	"<absent>"	122	f|user32|GetLastInputInfo|b0|8|8()
+66be07c5	False	"<absent>"	1	c|1()
+68a9fb7f	False	"<absent>"	35	f|kernel32|GetFirmwareType|b0|4|()
+68e8ee73	False	"<absent>"		
+6b215adc	False	"<absent>"		
+6bb10416	True	[]	9,10	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352() ; f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048()
+7011024a	False	"<absent>"		
+703e0296	False	"<absent>"		
+708b142c	False	"<absent>"		
+70bad6a0	False	"<absent>"	4	E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES()
+71c9a5ba	False	"<absent>"		
+779f68f5	False	"<absent>"		
+7b00de5c	False	"<absent>"	130	r()
+7de68095	True	0	14	f|kernel32|GetActiveProcessorCount|65535|0|()
+7ea8b77a	True	false	28	f|user32|GetSystemMetrics|4096|0|()
+7ed5d8bf	True	"?+NaN"	109,110	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|BuildLabEx() ; v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|UBR()
+7fcff9e8	False	"<absent>"		
+80763f2d	True	["shared", "portable"]	103,104	v|SOFTWARE\Microsoft\Windows\CurrentVersion\SharedPC|SharedPCMode() ; v|SYSTEM\CurrentControlSet\Control|PortableOperatingSystem()
+85c2b3a4	False	"<absent>"		
+85f41fd3	False	"<absent>"	141,142	f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528() ; f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528()
+8683b9d0	False	"<absent>"		
+8a2bba4f	False	"<absent>"		
+8bf3ef1c	True	false		
+8e391068	False	"<absent>"		
+8fa6928a	False	"<absent>"	144	K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com()
+8fea3b41	False	"<absent>"		
+90eaa483	False	"<absent>"		
+9137d05d	False	"<absent>"	128	f|kernel32|GetSystemPowerStatus|b0|12|()
+92af5a68	False	"<absent>"		
+932830b3	False	"<absent>"	26	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|InstallDate()
+9717e2b2	False	"<absent>"	38	p|PCP_EKPUB()
+987d948a	False	"<absent>"	1	c|1()
+99a80c5c	True	true	54	v|SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock|AllowDevelopmentWithoutDevLicense()
+99b70ae5	True	false	9	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352()
+9b13ec55	True	0	9	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352()
+9bcfb38e	False	"<absent>"	125	f|kernel32|GetLocaleInfoEx|0,90,b0,9|18|()
+9ed07b09	True	[]		
+a0a6a84b	False	"<absent>"	57	v|SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters|BootId()
+a1ed83e5	False	"<absent>"		
+a3a62e3e	True	"other"		
+a41716b4	False	"<absent>"		
+a5bf6a7c	False	"<absent>"		
+a5e0a44f	False	"<absent>"		
+ac03ec89	False	"<absent>"	23	s()
+aeeb59e7	False	"<absent>"		
+b0b3de8d	True	[]	5	f|iphlpapi|GetNetworkParams|b8,b0|2056|2048()
+b1f9b890	False	"<absent>"	25	m()
+b2b07fcd	True	"other"		
+b2b7db89	False	"<absent>"		
+b77bc7b5	True	"msix"	108	f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128()
+b7bce29e	True	false		
+b82b010d	True	[]	9,10	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352() ; f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048()
+b8e471cf	False	"<absent>"		
+baa0854c	False	"<absent>"	124	f|kernel32|GetUserDefaultLocaleName|b0,85|170|()
+baaacdcb	False	"<absent>"		
+beab5e80	False	"<absent>"		
+c03bc5fb	False	"<absent>"	37	p|PCP_PLATFORM_TYPE()
+c0c40f2d	False	"<absent>"		
+c5e65da8	False	"<absent>"	1	c|1()
+c8437475	True	[]	74,76	k|SYSTEM\CurrentControlSet\Services\BrokerAgent() ; k|SYSTEM\CurrentControlSet\Services\WSNM()
+ca48d4d6	True	0	121	f|kernel32|GetTickCount64||0|()
+cc47b9ac	True	"host_name"		
+cd4181e3	False	"<absent>"		
+d0c98dcf	False	"<absent>"	140	M(89168)
+d1da266b	True	true	95	v|SYSTEM\CurrentControlSet\Control\BitlockerStatus|BootStatus()
+d41c150b	False	"<absent>"	22	d|2954240()
+d4d39952	False	"<absent>"	82	p|PCP_SRKPUB()
+d5ed5809	False	"<absent>"		
+da45651c	False	"<absent>"	24	f|powrprof|GetPwrCapabilities|b0|128|()
+de6219b6	False	"<absent>"	40	u()
+e037bc28	True	0	86	f|slc|SLGetWindowsInformationDWORD|b8,b0|128|x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400()
+e1187106	True	"other"	5	f|iphlpapi|GetNetworkParams|b8,b0|2056|2048()
+e1367d21	False	"<absent>"		
+e18e6625	False	"<absent>"	39	w|Windows.System.Profile.SystemIdentification()
+e37e64ab	True	false		
+e498bca9	False	"<absent>"		
+e895e027	False	"<absent>"	129	f|advapi32|GetTokenInformation|-4,20,b0,4,b8|16|()
+e9a9114d	False	"<absent>"	6	A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0(89168)
+ec32c31b	True	[]	138	v|SYSTEM\CurrentControlSet\Control\Terminal Server|fDenyTSConnections()
+ec9a049b	True	false	46	g|netapi32|NetGetJoinInformation|0,b0,b8|NetApiBufferFree|0|0()
+ed1a7db2	False	"<absent>"		
+ed2379c8	True	false		
+f4313b5a	True	true	102	v|SOFTWARE\Microsoft\WindowsSelfHost\Applicability|BranchName()
+f6c061a4	True	0	85	f|slwga|SLIsGenuineLocal|b8,b0,0|128|x00000000000000003427c95582d6714d983ed6ec3f16059f()
+f74b125b	False	"<absent>"		
+f81067fd	False	"<absent>"		
+f8bec57a	False	"<absent>"		
+f9fca09c	False	"<absent>"		
+fa65fe59	False	"<absent>"		
+fa8592e5	False	"<absent>"	143	P()
+fc150904	False	"<absent>"	21	f|kernel32|GetLogicalProcessorInformationEx|0,b8,b0|65536|65528()
+fc9abe1d	False	"<absent>"		
+fd20a411	True	0	36	f|tbs|Tbsi_GetDeviceInfo|16,b0|16|()
+fdcac51e	True	[]	145	f|iphlpapi|GetExtendedTcpTable|b8,b0,0,2,0,0|16392|16384()

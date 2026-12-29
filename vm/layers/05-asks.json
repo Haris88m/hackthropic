@@ -1,0 +1,3018 @@
+{
+ "layer": "L5 native ask battery",
+ "format": "ask(spec, arg) -> native addon; spec = prefix|operation|args...",
+ "windows_spec_count": 153,
+ "executed_in_offline_run": 146,
+ "windows_prefix_counts": {
+  "f": 52,
+  "v": 36,
+  "k": 25,
+  "single": 12,
+  "c": 7,
+  "g": 5,
+  "p": 3,
+  "a": 2,
+  "h": 2,
+  "d": 1,
+  "E": 1,
+  "w": 1,
+  "l": 1,
+  "V": 1,
+  "K": 1,
+  "t": 1,
+  "A": 1,
+  "e": 1
+ },
+ "windows_specs": [
+  {
+   "spec": "f|mdmregistration|IsDeviceRegisteredWithManagement|b0,0,0|4|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "mdmregistration",
+   "args": [
+    "IsDeviceRegisteredWithManagement",
+    "b0,0,0",
+    "4",
+    ""
+   ]
+  },
+  {
+   "spec": "a|",
+   "prefix": "a",
+   "family": "windows",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\SQMClient|MachineId",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\SQMClient",
+   "args": [
+    "MachineId"
+   ]
+  },
+  {
+   "spec": "h|kernel32|CheckRemoteDebuggerPresent|g,b0|4",
+   "prefix": "h",
+   "family": "windows",
+   "operation": "Win32 API call with process handle + out buffer (status/bool result)",
+   "target": "kernel32",
+   "args": [
+    "CheckRemoteDebuggerPresent",
+    "g,b0",
+    "4"
+   ]
+  },
+  {
+   "spec": "f|wscapi|WscGetSecurityProviderHealth|4,b0|4|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "wscapi",
+   "args": [
+    "WscGetSecurityProviderHealth",
+    "4,b0",
+    "4",
+    ""
+   ]
+  },
+  {
+   "spec": "f|wscapi|WscGetSecurityProviderHealth|1,b0|4|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "wscapi",
+   "args": [
+    "WscGetSecurityProviderHealth",
+    "1,b0",
+    "4",
+    ""
+   ]
+  },
+  {
+   "spec": "f|kernel32|GlobalMemoryStatusEx|b0|64|64",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GlobalMemoryStatusEx",
+    "b0",
+    "64",
+    "64"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallationType",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "InstallationType"
+   ]
+  },
+  {
+   "spec": "f|winmm|waveOutGetNumDevs||0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "winmm",
+   "args": [
+    "waveOutGetNumDevs",
+    "",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "d|2954240",
+   "prefix": "d",
+   "family": "windows",
+   "operation": "Numeric constant / version query (`d|2954240`) / disk property chain on macOS",
+   "target": "2954240",
+   "args": []
+  },
+  {
+   "spec": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,16,b0,b8|WTSFreeMemory|2|0",
+   "prefix": "g",
+   "family": "windows",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "wtsapi32",
+   "args": [
+    "WTSQuerySessionInformationW",
+    "0,4294967295,16,b0,b8",
+    "WTSFreeMemory",
+    "2",
+    "0"
+   ]
+  },
+  {
+   "spec": "y",
+   "prefix": "y",
+   "family": "windows",
+   "operation": "macOS: function call + key extraction (`y|SecAssessmentControl|g,b0,0|ui-status`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "i",
+   "prefix": "i",
+   "family": "windows",
+   "operation": "macOS: IOKit registry property (`i|IOPlatformExpertDevice|IOPlatformUUID`, `i|AppleSmartBattery|CycleCount`, `i|IOHIDSystem|HIDIdleTime`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES",
+   "prefix": "E",
+   "family": "windows",
+   "operation": "Environment variable list `E|VAR1,VAR2,...`",
+   "target": "XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES",
+   "args": []
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|103,b0,8,0|8|8",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "103,b0,8,0",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\Setup|CloneTag",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\Setup",
+   "args": [
+    "CloneTag"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetSystemFirmwareTable|1381190978,0,b0,65536|65536|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetSystemFirmwareTable",
+    "1381190978,0,b0,65536",
+    "65536",
+    ""
+   ]
+  },
+  {
+   "spec": "k|SOFTWARE\\Microsoft\\Virtual Machine\\Guest\\Parameters",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SOFTWARE\\Microsoft\\Virtual Machine\\Guest\\Parameters",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\VMTools",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\VMTools",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\vm3dmp",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\vm3dmp",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\VBoxGuest",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\VBoxGuest",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\QEMU-GA",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\QEMU-GA",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\viostor",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\viostor",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\netkvm",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\netkvm",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\prl_tg",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\prl_tg",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\prl_fs",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\prl_fs",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\xenbus",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\xenbus",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\xenevtchn",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\xenevtchn",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\AWSNVMe",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\AWSNVMe",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\ena",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\ena",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\GCEAgent",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\GCEAgent",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\WindowsAzureGuestAgent",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\WindowsAzureGuestAgent",
+   "args": []
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State|UEFISecureBootEnabled",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State",
+   "args": [
+    "UEFISecureBootEnabled"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows Defender|IsServiceRunning",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows Defender",
+   "args": [
+    "IsServiceRunning"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows Defender|PassiveMode",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows Defender",
+   "args": [
+    "PassiveMode"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows Defender\\Real-Time Protection|DisableRealtimeMonitoring",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows Defender\\Real-Time Protection",
+   "args": [
+    "DisableRealtimeMonitoring"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows Defender\\Features|TamperProtection",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows Defender\\Features",
+   "args": [
+    "TamperProtection"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Services\\WinDefend|Start",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\WinDefend",
+   "args": [
+    "Start"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetCurrentPackageFamilyName",
+    "b0,b8",
+    "300",
+    "128"
+   ]
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|165,b0,16,0|16|16",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "165,b0,16,0",
+    "16",
+    "16"
+   ]
+  },
+  {
+   "spec": "n",
+   "prefix": "n",
+   "family": "windows",
+   "operation": "macOS: call returning CFArray, index (`n|Security/SecTrustSettingsCopyCertificates|0`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\HardwareConfig",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\HardwareConfig",
+   "args": []
+  },
+  {
+   "spec": "m",
+   "prefix": "m",
+   "family": "windows",
+   "operation": null,
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "w|Windows.System.Profile.SystemIdentification",
+   "prefix": "w",
+   "family": "windows",
+   "operation": "WinRT namespace query (`w|Windows.System.Profile.SystemIdentification`)",
+   "target": "Windows.System.Profile.SystemIdentification",
+   "args": []
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|3,b0,48,0|48|48",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "3,b0,48,0",
+    "48",
+    "48"
+   ]
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|35,b0,2,0|2|2",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "35,b0,2,0",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "spec": "v|HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0|Update Revision",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",
+   "args": [
+    "Update Revision"
+   ]
+  },
+  {
+   "spec": "a|",
+   "prefix": "a",
+   "family": "windows",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "o",
+   "prefix": "o",
+   "family": "windows",
+   "operation": "macOS: IODeviceTree property (`o|IODeviceTree:/chosen|secure-boot|...`) - secure boot / production / SEP status",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "l|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "prefix": "l",
+   "family": "windows",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Control\\CloudDomainJoin\\TenantInfo",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\CloudDomainJoin\\TenantInfo",
+   "args": []
+  },
+  {
+   "spec": "c|1",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "1",
+   "args": []
+  },
+  {
+   "spec": "h|kernel32|IsWow64Process2|g,b0,b4|8",
+   "prefix": "h",
+   "family": "windows",
+   "operation": "Win32 API call with process handle + out buffer (status/bool result)",
+   "target": "kernel32",
+   "args": [
+    "IsWow64Process2",
+    "g,b0,b4",
+    "8"
+   ]
+  },
+  {
+   "spec": "f|user32|GetSystemMetrics|8193|0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "GetSystemMetrics",
+    "8193",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "c|2147483650",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "2147483650",
+   "args": []
+  },
+  {
+   "spec": "c|2147483651",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "2147483651",
+   "args": []
+  },
+  {
+   "spec": "c|2147483652",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "2147483652",
+   "args": []
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\CI\\Policy|VerifiedAndReputablePolicyState",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\CI\\Policy",
+   "args": [
+    "VerifiedAndReputablePolicyState"
+   ]
+  },
+  {
+   "spec": "p|PCP_PLATFORM_TYPE",
+   "prefix": "p",
+   "family": "windows",
+   "operation": "TPM / platform attestation structure (`p|PCP_PLATFORM_TYPE|PCP_EKPUB|PCP_SRKPUB`)",
+   "target": "PCP_PLATFORM_TYPE",
+   "args": []
+  },
+  {
+   "spec": "f|kernel32|GetPhysicallyInstalledSystemMemory|b0|8|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetPhysicallyInstalledSystemMemory",
+    "b0",
+    "8",
+    ""
+   ]
+  },
+  {
+   "spec": "f|powrprof|PowerDeterminePlatformRoleEx|2|0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "powrprof",
+   "args": [
+    "PowerDeterminePlatformRoleEx",
+    "2",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "g|netapi32|NetGetAadJoinInformation|0,b0|NetFreeAadJoinInformation|4|0",
+   "prefix": "g",
+   "family": "windows",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "netapi32",
+   "args": [
+    "NetGetAadJoinInformation",
+    "0,b0",
+    "NetFreeAadJoinInformation",
+    "4",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|kernel32|IsProcessorFeaturePresent|21|0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "IsProcessorFeaturePresent",
+    "21",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352",
+   "prefix": "g",
+   "family": "windows",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "iphlpapi",
+   "args": [
+    "GetIfTable2",
+    "b0",
+    "FreeMibTable",
+    "8",
+    "1352"
+   ]
+  },
+  {
+   "spec": "f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "iphlpapi",
+   "args": [
+    "GetIpAddrTable",
+    "b8,b0,0",
+    "2056",
+    "2048"
+   ]
+  },
+  {
+   "spec": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,25,b0,b8|WTSFreeMemory|20|0",
+   "prefix": "g",
+   "family": "windows",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "wtsapi32",
+   "args": [
+    "WTSQuerySessionInformationW",
+    "0,4294967295,25,b0,b8",
+    "WTSFreeMemory",
+    "20",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|powrprof|GetPwrCapabilities|b0|128|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "powrprof",
+   "args": [
+    "GetPwrCapabilities",
+    "b0",
+    "128",
+    ""
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMajorVersionNumber",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "CurrentMajorVersionNumber"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMinorVersionNumber",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "CurrentMinorVersionNumber"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentBuildNumber",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "CurrentBuildNumber"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetFirmwareType|b0|4|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetFirmwareType",
+    "b0",
+    "4",
+    ""
+   ]
+  },
+  {
+   "spec": "k|SYSTEM\\Setup",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\Setup",
+   "args": []
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,0,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,0,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,1,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,1,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,2,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,2,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,3,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,3,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,4,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,4,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,5,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,5,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,6,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,6,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,7,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,7,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,8,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,8,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "f|user32|EnumDisplayDevicesW|0,9,b0,0|840|840",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "EnumDisplayDevicesW",
+    "0,9,b0,0",
+    "840",
+    "840"
+   ]
+  },
+  {
+   "spec": "V|SYSTEM\\CurrentControlSet\\Control\\Video\\|DriverVersion",
+   "prefix": "V",
+   "family": "windows",
+   "operation": "Registry value with enumerated subkey prefix (`V|...\\Video\\|DriverVersion`)",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\Video\\",
+   "args": [
+    "DriverVersion"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Cryptography|MachineGuid",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Cryptography",
+   "args": [
+    "MachineGuid"
+   ]
+  },
+  {
+   "spec": "k|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+   "args": []
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|201,b0,8,0|8|8",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "201,b0,8,0",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "spec": "f|ntdll|NtQuerySystemInformation|196,b0,4,0|4|4",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ntdll",
+   "args": [
+    "NtQuerySystemInformation",
+    "196,b0,4,0",
+    "4",
+    "4"
+   ]
+  },
+  {
+   "spec": "r",
+   "prefix": "r",
+   "family": "windows",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "f|kernel32|GetActiveProcessorCount|65535|0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetActiveProcessorCount",
+    "65535",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "f|user32|GetSystemMetrics|4096|0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "GetSystemMetrics",
+    "4096",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|BuildLabEx",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "BuildLabEx"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|UBR",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "UBR"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|EditionID",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "EditionID"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SharedPC|SharedPCMode",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SharedPC",
+   "args": [
+    "SharedPCMode"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control|PortableOperatingSystem",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control",
+   "args": [
+    "PortableOperatingSystem"
+   ]
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Enum\\BTH",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Enum\\BTH",
+   "args": []
+  },
+  {
+   "spec": "b",
+   "prefix": "b",
+   "family": "windows",
+   "operation": null,
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com",
+   "prefix": "K",
+   "family": "windows",
+   "operation": "Hosts-file domain lookup `K|hostsPath|csv,of,domains`",
+   "target": "SystemRoot/System32/drivers/etc/hosts",
+   "args": [
+    "claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetSystemPowerStatus|b0|12|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetSystemPowerStatus",
+    "b0",
+    "12",
+    ""
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallDate",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "InstallDate"
+   ]
+  },
+  {
+   "spec": "p|PCP_EKPUB",
+   "prefix": "p",
+   "family": "windows",
+   "operation": "TPM / platform attestation structure (`p|PCP_PLATFORM_TYPE|PCP_EKPUB|PCP_SRKPUB`)",
+   "target": "PCP_EKPUB",
+   "args": []
+  },
+  {
+   "spec": "c|1073741824",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "1073741824",
+   "args": []
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock|AllowDevelopmentWithoutDevLicense",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+   "args": [
+    "AllowDevelopmentWithoutDevLicense"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control|SystemStartOptions",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control",
+   "args": [
+    "SystemStartOptions"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters|BootId",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+   "args": [
+    "BootId"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform|KeyManagementServiceName",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform",
+   "args": [
+    "KeyManagementServiceName"
+   ]
+  },
+  {
+   "spec": "j",
+   "prefix": "j",
+   "family": "windows",
+   "operation": null,
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "t|cfgmgr32|CM_Get_Device_Interface_ListW|x541e6372a478d011bcf700aa00b7b32a|2703424|2703428|0",
+   "prefix": "t",
+   "family": "windows",
+   "operation": "Device interface enumeration (`t|cfgmgr32|CM_Get_Device_Interface_ListW|GUID|...`)",
+   "target": "cfgmgr32",
+   "args": [
+    "CM_Get_Device_Interface_ListW",
+    "x541e6372a478d011bcf700aa00b7b32a",
+    "2703424",
+    "2703428",
+    "0"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows Defender\\Signature Updates|SignaturesLastUpdated",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows Defender\\Signature Updates",
+   "args": [
+    "SignaturesLastUpdated"
+   ]
+  },
+  {
+   "spec": "s",
+   "prefix": "s",
+   "family": "windows",
+   "operation": "macOS: sysctlbyname read (`s|hw.memsize`, `s|kern.hv_vmm_present`, `s|sysctl.proc_translated`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|DigitalProductId4",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "DigitalProductId4"
+   ]
+  },
+  {
+   "spec": "f|iphlpapi|GetNetworkParams|b8,b0|2056|2048",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "iphlpapi",
+   "args": [
+    "GetNetworkParams",
+    "b8,b0",
+    "2056",
+    "2048"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|Type",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters",
+   "args": [
+    "Type"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|NtpServer",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters",
+   "args": [
+    "NtpServer"
+   ]
+  },
+  {
+   "spec": "f|kernel32|EnumSystemFirmwareTables|1094930505,b0,1024|1024|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "EnumSystemFirmwareTables",
+    "1094930505,b0,1024",
+    "1024",
+    ""
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon|AutoAdminLogon",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+   "args": [
+    "AutoAdminLogon"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetSystemFirmwareTable|1094930505,1346584902,b0,1024|1024|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetSystemFirmwareTable",
+    "1094930505,1346584902,b0,1024",
+    "1024",
+    ""
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000502000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000502000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000503000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000503000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000504000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000504000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000506000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000506000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001010000000000050e000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x000000000000000001010000000000050e000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000571000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000571000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000201000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x0000000000000000010100000000000201000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001020000000000054000000020000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x000000000000000001020000000000054000000020000000"
+   ]
+  },
+  {
+   "spec": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001020000000000054000000024000000",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "CheckTokenMembership",
+    "0,b8,b0",
+    "128",
+    "x000000000000000001020000000000054000000024000000"
+   ]
+  },
+  {
+   "spec": "c|1073741825",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "1073741825",
+   "args": []
+  },
+  {
+   "spec": "c|1073741827",
+   "prefix": "c",
+   "family": "windows",
+   "operation": "Constant / flag-level check by numeric ID",
+   "target": "1073741827",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\frxsvc",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\frxsvc",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\BrokerAgent",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\BrokerAgent",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\ctxProfile",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\ctxProfile",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\WSNM",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\WSNM",
+   "args": []
+  },
+  {
+   "spec": "k|SYSTEM\\CurrentControlSet\\Services\\svservice",
+   "prefix": "k",
+   "family": "windows",
+   "operation": "Registry key existence check `k|key`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\svservice",
+   "args": []
+  },
+  {
+   "spec": "f|kernel32|GetTickCount64||0|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetTickCount64",
+    "",
+    "0",
+    ""
+   ]
+  },
+  {
+   "spec": "M",
+   "prefix": "M",
+   "family": "windows",
+   "operation": "macOS: dyld image enumeration (`M|_dyld_get_image_name`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\BitlockerStatus|BootStatus",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\BitlockerStatus",
+   "args": [
+    "BootStatus"
+   ]
+  },
+  {
+   "spec": "p|PCP_SRKPUB",
+   "prefix": "p",
+   "family": "windows",
+   "operation": "TPM / platform attestation structure (`p|PCP_PLATFORM_TYPE|PCP_EKPUB|PCP_SRKPUB`)",
+   "target": "PCP_SRKPUB",
+   "args": []
+  },
+  {
+   "spec": "u",
+   "prefix": "u",
+   "family": "windows",
+   "operation": "macOS: NSURL volume resource key (`u|/System/Volumes/Data|NSURLVolumeIsEncryptedKey;`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "f|slc|SLGetWindowsInformationDWORD|b8,b0|128|x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "slc",
+   "args": [
+    "SLGetWindowsInformationDWORD",
+    "b8,b0",
+    "128",
+    "x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|ProductId",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "args": [
+    "ProductId"
+   ]
+  },
+  {
+   "spec": "f|advapi32|GetTokenInformation|-4,20,b0,4,b8|16|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "advapi32",
+   "args": [
+    "GetTokenInformation",
+    "-4,20,b0,4,b8",
+    "16",
+    ""
+   ]
+  },
+  {
+   "spec": "A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0",
+   "prefix": "A",
+   "family": "windows",
+   "operation": "Process information query (`A|basic|ntdll|NtQueryInformationProcess|...`, class 60 = command line)",
+   "target": "basic",
+   "args": [
+    "ntdll",
+    "NtQueryInformationProcess",
+    "g,60,b0,65536,0"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\Terminal Server|fDenyTSConnections",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
+   "args": [
+    "fDenyTSConnections"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Services\\sshd|Start",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Services\\sshd",
+   "args": [
+    "Start"
+   ]
+  },
+  {
+   "spec": "g|netapi32|NetGetJoinInformation|0,b0,b8|NetApiBufferFree|0|0",
+   "prefix": "g",
+   "family": "windows",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "netapi32",
+   "args": [
+    "NetGetJoinInformation",
+    "0,b0,b8",
+    "NetApiBufferFree",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "spec": "e|ntdll|wine_get_version",
+   "prefix": "e",
+   "family": "windows",
+   "operation": "Export probe / call returning string (`e|ntdll|wine_get_version`)",
+   "target": "ntdll",
+   "args": [
+    "wine_get_version"
+   ]
+  },
+  {
+   "spec": "v|SOFTWARE\\Microsoft\\WindowsSelfHost\\Applicability|BranchName",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SOFTWARE\\Microsoft\\WindowsSelfHost\\Applicability",
+   "args": [
+    "BranchName"
+   ]
+  },
+  {
+   "spec": "f|slwga|SLIsGenuineLocal|b8,b0,0|128|x00000000000000003427c95582d6714d983ed6ec3f16059f",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "slwga",
+   "args": [
+    "SLIsGenuineLocal",
+    "b8,b0,0",
+    "128",
+    "x00000000000000003427c95582d6714d983ed6ec3f16059f"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\IDConfigDB\\Hardware Profiles\\0001|HwProfileGuid",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\IDConfigDB\\Hardware Profiles\\0001",
+   "args": [
+    "HwProfileGuid"
+   ]
+  },
+  {
+   "spec": "P",
+   "prefix": "P",
+   "family": "windows",
+   "operation": null,
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "f|kernel32|GetLogicalProcessorInformationEx|0,b8,b0|65536|65528",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetLogicalProcessorInformationEx",
+    "0,b8,b0",
+    "65536",
+    "65528"
+   ]
+  },
+  {
+   "spec": "f|tbs|Tbsi_GetDeviceInfo|16,b0|16|",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "tbs",
+   "args": [
+    "Tbsi_GetDeviceInfo",
+    "16,b0",
+    "16",
+    ""
+   ]
+  },
+  {
+   "spec": "f|iphlpapi|GetExtendedTcpTable|b8,b0,0,2,0,0|16392|16384",
+   "prefix": "f",
+   "family": "windows",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "iphlpapi",
+   "args": [
+    "GetExtendedTcpTable",
+    "b8,b0,0,2,0,0",
+    "16392",
+    "16384"
+   ]
+  }
+ ],
+ "macos_linux_specs_decoded_from_memory": [
+  {
+   "spec": "C|/dev",
+   "prefix": "C",
+   "family": "macos/linux",
+   "operation": "Unix: directory listing (`C|/dev`, `C|/sys`)",
+   "target": "/dev",
+   "args": []
+  },
+  {
+   "spec": "C|/sys",
+   "prefix": "C",
+   "family": "macos/linux",
+   "operation": "Unix: directory listing (`C|/dev`, `C|/sys`)",
+   "target": "/sys",
+   "args": []
+  },
+  {
+   "spec": "D|/Library/LaunchDaemons",
+   "prefix": "D",
+   "family": "macos/linux",
+   "operation": "macOS: directory listing (`D|/Library/LaunchDaemons`)",
+   "target": "/Library/LaunchDaemons",
+   "args": []
+  },
+  {
+   "spec": "J|AGXAccelerator|vendor-id",
+   "prefix": "J",
+   "family": "macos/linux",
+   "operation": "macOS: IORegistry class-match property (`J|AGXAccelerator|vendor-id`)",
+   "target": "AGXAccelerator",
+   "args": [
+    "vendor-id"
+   ]
+  },
+  {
+   "spec": "J|IOPCIDevice|class-code,vendor-id,device-id",
+   "prefix": "J",
+   "family": "macos/linux",
+   "operation": "macOS: IORegistry class-match property (`J|AGXAccelerator|vendor-id`)",
+   "target": "IOPCIDevice",
+   "args": [
+    "class-code,vendor-id,device-id"
+   ]
+  },
+  {
+   "spec": "K|",
+   "prefix": "K",
+   "family": "macos/linux",
+   "operation": "Hosts-file domain lookup `K|hostsPath|csv,of,domains`",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com",
+   "prefix": "K",
+   "family": "windows",
+   "operation": "Hosts-file domain lookup `K|hostsPath|csv,of,domains`",
+   "target": "SystemRoot/System32/drivers/etc/hosts",
+   "args": [
+    "claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com"
+   ]
+  },
+  {
+   "spec": "M|_dyld_get_image_name",
+   "prefix": "M",
+   "family": "macos/linux",
+   "operation": "macOS: dyld image enumeration (`M|_dyld_get_image_name`)",
+   "target": "_dyld_get_image_name",
+   "args": []
+  },
+  {
+   "spec": "R|",
+   "prefix": "R",
+   "family": "macos/linux",
+   "operation": "Unix: recursive directory walk (`R|/sys`, `R|/proc/driver/nvidia/gpus`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "R|/sys",
+   "prefix": "R",
+   "family": "macos/linux",
+   "operation": "Unix: recursive directory walk (`R|/sys`, `R|/proc/driver/nvidia/gpus`)",
+   "target": "/sys",
+   "args": []
+  },
+  {
+   "spec": "a|",
+   "prefix": "a",
+   "family": "windows",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "a|/Library/Preferences/OpenDirectory/Configurations/Active Directory",
+   "prefix": "a",
+   "family": "macos/linux",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "/Library/Preferences/OpenDirectory/Configurations/Active Directory",
+   "args": []
+  },
+  {
+   "spec": "a|/etc/machine-id",
+   "prefix": "a",
+   "family": "macos/linux",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "/etc/machine-id",
+   "args": []
+  },
+  {
+   "spec": "a|/private/var/db/.AppleSetupDone",
+   "prefix": "a",
+   "family": "macos/linux",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "/private/var/db/.AppleSetupDone",
+   "args": []
+  },
+  {
+   "spec": "a|/private/var/db/ConfigurationProfiles/Settings/.cloudConfig",
+   "prefix": "a",
+   "family": "macos/linux",
+   "operation": "Filesystem path probe; path arrives as the ask's 2nd argument",
+   "target": "/private/var/db/ConfigurationProfiles/Settings/.cloudConfig",
+   "args": []
+  },
+  {
+   "spec": "d|",
+   "prefix": "d",
+   "family": "macos/linux",
+   "operation": "Numeric constant / version query (`d|2954240`) / disk property chain on macOS",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "d|2954240",
+   "prefix": "d",
+   "family": "windows",
+   "operation": "Numeric constant / version query (`d|2954240`) / disk property chain on macOS",
+   "target": "2954240",
+   "args": []
+  },
+  {
+   "spec": "e|",
+   "prefix": "e",
+   "family": "macos/linux",
+   "operation": "Export probe / call returning string (`e|ntdll|wine_get_version`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "e|CoreGraphics/CGSessionCopyCurrentDictionary|",
+   "prefix": "e",
+   "family": "macos/linux",
+   "operation": "Export probe / call returning string (`e|ntdll|wine_get_version`)",
+   "target": "CoreGraphics/CGSessionCopyCurrentDictionary",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "f|",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "f|ApplicationServices/AXIsProcessTrusted||0",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "ApplicationServices/AXIsProcessTrusted",
+   "args": [
+    "",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|CoreGraphics/CGPreflightScreenCaptureAccess||0",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "CoreGraphics/CGPreflightScreenCaptureAccess",
+   "args": [
+    "",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|IOKit/IOHIDCheckAccess|1|0",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "IOKit/IOHIDCheckAccess",
+   "args": [
+    "1",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|VideoToolbox/VTIsHardwareDecodeSupported|",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "VideoToolbox/VTIsHardwareDecodeSupported",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "f|csr_get_active_config|b0|4",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "csr_get_active_config",
+   "args": [
+    "b0",
+    "4"
+   ]
+  },
+  {
+   "spec": "f|getuid||0",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "getuid",
+   "args": [
+    "",
+    "0"
+   ]
+  },
+  {
+   "spec": "f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "icu",
+   "args": [
+    "ucal_getDefaultTimeZone",
+    "b8,64,b0",
+    "140",
+    ""
+   ]
+  },
+  {
+   "spec": "f|mbr_uid_to_uuid|g,b0|16",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "mbr_uid_to_uuid",
+   "args": [
+    "g,b0",
+    "16"
+   ]
+  },
+  {
+   "spec": "f|time|0|0",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "time",
+   "args": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "spec": "g|CFPreferencesCopyAppValue|",
+   "prefix": "g",
+   "family": "macos/linux",
+   "operation": "Win32 API call + cleanup `dll|symbol|args|freeFunc|outLen|inLen`",
+   "target": "CFPreferencesCopyAppValue",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "h|csops|g,0,b0,4|4",
+   "prefix": "h",
+   "family": "macos/linux",
+   "operation": "Win32 API call with process handle + out buffer (status/bool result)",
+   "target": "csops",
+   "args": [
+    "g,0,b0,4",
+    "4"
+   ]
+  },
+  {
+   "spec": "h|csops|g,14,b0,64|64",
+   "prefix": "h",
+   "family": "macos/linux",
+   "operation": "Win32 API call with process handle + out buffer (status/bool result)",
+   "target": "csops",
+   "args": [
+    "g,14,b0,64",
+    "64"
+   ]
+  },
+  {
+   "spec": "h|proc_pidpath|g,b0,4096|4096",
+   "prefix": "h",
+   "family": "macos/linux",
+   "operation": "Win32 API call with process handle + out buffer (status/bool result)",
+   "target": "proc_pidpath",
+   "args": [
+    "g,b0,4096",
+    "4096"
+   ]
+  },
+  {
+   "spec": "i|AppleSmartBattery|",
+   "prefix": "i",
+   "family": "macos/linux",
+   "operation": "macOS: IOKit registry property (`i|IOPlatformExpertDevice|IOPlatformUUID`, `i|AppleSmartBattery|CycleCount`, `i|IOHIDSystem|HIDIdleTime`)",
+   "target": "AppleSmartBattery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "i|IOHIDSystem|HIDIdleTime",
+   "prefix": "i",
+   "family": "macos/linux",
+   "operation": "macOS: IOKit registry property (`i|IOPlatformExpertDevice|IOPlatformUUID`, `i|AppleSmartBattery|CycleCount`, `i|IOHIDSystem|HIDIdleTime`)",
+   "target": "IOHIDSystem",
+   "args": [
+    "HIDIdleTime"
+   ]
+  },
+  {
+   "spec": "i|IOPlatformExpertDevice|",
+   "prefix": "i",
+   "family": "macos/linux",
+   "operation": "macOS: IOKit registry property (`i|IOPlatformExpertDevice|IOPlatformUUID`, `i|AppleSmartBattery|CycleCount`, `i|IOHIDSystem|HIDIdleTime`)",
+   "target": "IOPlatformExpertDevice",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "l|",
+   "prefix": "l",
+   "family": "macos/linux",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "l|/Library/Preferences/com.apple.FindMyMac.plist|FMMEnabled",
+   "prefix": "l",
+   "family": "macos/linux",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "/Library/Preferences/com.apple.FindMyMac.plist",
+   "args": [
+    "FMMEnabled"
+   ]
+  },
+  {
+   "spec": "l|/Library/Preferences/com.apple.loginwindow.plist|autoLoginUser",
+   "prefix": "l",
+   "family": "macos/linux",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "/Library/Preferences/com.apple.loginwindow.plist",
+   "args": [
+    "autoLoginUser"
+   ]
+  },
+  {
+   "spec": "l|/private/var/db/com.apple.xpc.launchd/disabled.plist|",
+   "prefix": "l",
+   "family": "macos/linux",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "/private/var/db/com.apple.xpc.launchd/disabled.plist",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "l|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "prefix": "l",
+   "family": "windows",
+   "operation": "Registry value enumeration (fonts) / plist read on macOS",
+   "target": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "args": []
+  },
+  {
+   "spec": "n|Security/SecTrustSettingsCopyCertificates|",
+   "prefix": "n",
+   "family": "macos/linux",
+   "operation": "macOS: call returning CFArray, index (`n|Security/SecTrustSettingsCopyCertificates|0`)",
+   "target": "Security/SecTrustSettingsCopyCertificates",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "o|IODeviceTree:/chosen|",
+   "prefix": "o",
+   "family": "macos/linux",
+   "operation": "macOS: IODeviceTree property (`o|IODeviceTree:/chosen|secure-boot|...`) - secure boot / production / SEP status",
+   "target": "IODeviceTree:/chosen",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "spec": "q|DeviceCheck/DCDevice|currentDevice|isSupported|",
+   "prefix": "q",
+   "family": "macos/linux",
+   "operation": "macOS: Objective-C message chain (`q|DeviceCheck/DCDevice|currentDevice|isSupported|`, `q|LocalAuthentication/LAContext|new|canEvaluatePolicy:error:|1`)",
+   "target": "DeviceCheck/DCDevice",
+   "args": [
+    "currentDevice",
+    "isSupported",
+    ""
+   ]
+  },
+  {
+   "spec": "q|LocalAuthentication/LAContext|new|canEvaluatePolicy:error:|1",
+   "prefix": "q",
+   "family": "macos/linux",
+   "operation": "macOS: Objective-C message chain (`q|DeviceCheck/DCDevice|currentDevice|isSupported|`, `q|LocalAuthentication/LAContext|new|canEvaluatePolicy:error:|1`)",
+   "target": "LocalAuthentication/LAContext",
+   "args": [
+    "new",
+    "canEvaluatePolicy:error:",
+    "1"
+   ]
+  },
+  {
+   "spec": "r|",
+   "prefix": "r",
+   "family": "macos/linux",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "r|/System/Library/CoreServices/SystemVersion.plist",
+   "prefix": "r",
+   "family": "macos/linux",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "/System/Library/CoreServices/SystemVersion.plist",
+   "args": []
+  },
+  {
+   "spec": "r|/etc/resolv.conf",
+   "prefix": "r",
+   "family": "macos/linux",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "/etc/resolv.conf",
+   "args": []
+  },
+  {
+   "spec": "r|/proc/net/arp",
+   "prefix": "r",
+   "family": "macos/linux",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "/proc/net/arp",
+   "args": []
+  },
+  {
+   "spec": "r|/proc/net/route",
+   "prefix": "r",
+   "family": "macos/linux",
+   "operation": "Unix: read file content (`r|/proc/cpuinfo`, `r|/etc/machine-id`, `r|/System/Library/CoreServices/SystemVersion.plist`)",
+   "target": "/proc/net/route",
+   "args": []
+  },
+  {
+   "spec": "s|",
+   "prefix": "s",
+   "family": "macos/linux",
+   "operation": "macOS: sysctlbyname read (`s|hw.memsize`, `s|kern.hv_vmm_present`, `s|sysctl.proc_translated`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "u|",
+   "prefix": "u",
+   "family": "macos/linux",
+   "operation": "macOS: NSURL volume resource key (`u|/System/Volumes/Data|NSURLVolumeIsEncryptedKey;`)",
+   "target": "",
+   "args": []
+  },
+  {
+   "spec": "x|com.apple.quarantine",
+   "prefix": "x",
+   "family": "macos/linux",
+   "operation": "macOS: extended attribute read (`x|com.apple.quarantine`)",
+   "target": "com.apple.quarantine",
+   "args": []
+  },
+  {
+   "spec": "y|SecAssessmentControl|g,b0,0|ui-status",
+   "prefix": "y",
+   "family": "macos/linux",
+   "operation": "macOS: function call + key extraction (`y|SecAssessmentControl|g,b0,0|ui-status`)",
+   "target": "SecAssessmentControl",
+   "args": [
+    "g,b0,0",
+    "ui-status"
+   ]
+  },
+  {
+   "spec": "z|/etc/localtime",
+   "prefix": "z",
+   "family": "macos/linux",
+   "operation": "Unix: readlink (`z|/etc/localtime`)",
+   "target": "/etc/localtime",
+   "args": []
+  }
+ ],
+ "macos_linux_note": "Selected only when app.system is macOS/Linux; the offline run used system=4 (Windows) so these were not executed.",
+ "observed_not_in_published_list": [
+  {
+   "spec": "U|Control Panel\\International\\User Profile|Languages",
+   "prefix": "U",
+   "family": "windows",
+   "operation": "HKCU (user hive) registry value read",
+   "target": "Control Panel\\International\\User Profile",
+   "args": [
+    "Languages"
+   ]
+  },
+  {
+   "spec": "f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|",
+   "prefix": "f",
+   "family": "macos/linux",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "icu",
+   "args": [
+    "ucal_getDefaultTimeZone",
+    "b8,64,b0",
+    "140",
+    ""
+   ]
+  },
+  {
+   "spec": "f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528",
+   "prefix": "f",
+   "family": "shared-prefix",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "iphlpapi",
+   "args": [
+    "GetIpForwardTable",
+    "b8,b0,0",
+    "65536",
+    "65528"
+   ]
+  },
+  {
+   "spec": "f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528",
+   "prefix": "f",
+   "family": "shared-prefix",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "iphlpapi",
+   "args": [
+    "GetIpNetTable",
+    "b8,b0,0",
+    "65536",
+    "65528"
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetLocaleInfoEx|0,90,b0,9|18|",
+   "prefix": "f",
+   "family": "shared-prefix",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetLocaleInfoEx",
+    "0,90,b0,9",
+    "18",
+    ""
+   ]
+  },
+  {
+   "spec": "f|kernel32|GetUserDefaultLocaleName|b0,85|170|",
+   "prefix": "f",
+   "family": "shared-prefix",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "kernel32",
+   "args": [
+    "GetUserDefaultLocaleName",
+    "b0,85",
+    "170",
+    ""
+   ]
+  },
+  {
+   "spec": "f|user32|GetLastInputInfo|b0|8|8",
+   "prefix": "f",
+   "family": "shared-prefix",
+   "operation": "Win32 API call `dll|symbol|args[|outLen[|inLen]]` (bN = buffer slot, g = handle, xHEX = byte literal)",
+   "target": "user32",
+   "args": [
+    "GetLastInputInfo",
+    "b0",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "spec": "v|SYSTEM\\CurrentControlSet\\Control\\Nls\\Language|InstallLanguage",
+   "prefix": "v",
+   "family": "windows",
+   "operation": "HKLM registry value read `v|key|value`",
+   "target": "SYSTEM\\CurrentControlSet\\Control\\Nls\\Language",
+   "args": [
+    "InstallLanguage"
+   ]
+  }
+ ],
+ "published_not_observed_under_stubs": [
+  "V|SYSTEM\\CurrentControlSet\\Control\\Video\\|DriverVersion",
+  "c|1073741824",
+  "c|1073741825",
+  "c|1073741827",
+  "c|2147483651",
+  "c|2147483652",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000201000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000503000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000504000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000506000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001010000000000050e000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000571000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001020000000000054000000020000000",
+  "f|advapi32|CheckTokenMembership|0,b8,b0|128|x000000000000000001020000000000054000000024000000",
+  "h|kernel32|IsWow64Process2|g,b0,b4|8"
+ ],
+ "observed_in_run": [
+  {
+   "index": 0,
+   "ask": "c|2147483650",
+   "arg": ""
+  },
+  {
+   "index": 1,
+   "ask": "c|1",
+   "arg": ""
+  },
+  {
+   "index": 2,
+   "ask": "a|",
+   "arg": "~"
+  },
+  {
+   "index": 3,
+   "ask": "a|",
+   "arg": "/tmp"
+  },
+  {
+   "index": 4,
+   "ask": "E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES",
+   "arg": ""
+  },
+  {
+   "index": 5,
+   "ask": "f|iphlpapi|GetNetworkParams|b8,b0|2056|2048",
+   "arg": ""
+  },
+  {
+   "index": 6,
+   "ask": "A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0",
+   "arg": "<pid>"
+  },
+  {
+   "index": 7,
+   "ask": "j",
+   "arg": ""
+  },
+  {
+   "index": 8,
+   "ask": "b",
+   "arg": "~"
+  },
+  {
+   "index": 9,
+   "ask": "g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352",
+   "arg": ""
+  },
+  {
+   "index": 10,
+   "ask": "f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048",
+   "arg": ""
+  },
+  {
+   "index": 11,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMajorVersionNumber",
+   "arg": ""
+  },
+  {
+   "index": 12,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMinorVersionNumber",
+   "arg": ""
+  },
+  {
+   "index": 13,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentBuildNumber",
+   "arg": ""
+  },
+  {
+   "index": 14,
+   "ask": "f|kernel32|GetActiveProcessorCount|65535|0|",
+   "arg": ""
+  },
+  {
+   "index": 15,
+   "ask": "f|kernel32|GlobalMemoryStatusEx|b0|64|64",
+   "arg": ""
+  },
+  {
+   "index": 16,
+   "ask": "n",
+   "arg": "<pid>"
+  },
+  {
+   "index": 17,
+   "ask": "h|kernel32|CheckRemoteDebuggerPresent|g,b0|4",
+   "arg": "<pid>"
+  },
+  {
+   "index": 18,
+   "ask": "v|SOFTWARE\\Microsoft\\Cryptography|MachineGuid",
+   "arg": ""
+  },
+  {
+   "index": 19,
+   "ask": "f|ntdll|NtQuerySystemInformation|3,b0,48,0|48|48",
+   "arg": ""
+  },
+  {
+   "index": 20,
+   "ask": "f|kernel32|GetSystemFirmwareTable|1381190978,0,b0,65536|65536|",
+   "arg": ""
+  },
+  {
+   "index": 21,
+   "ask": "f|kernel32|GetLogicalProcessorInformationEx|0,b8,b0|65536|65528",
+   "arg": ""
+  },
+  {
+   "index": 22,
+   "ask": "d|2954240",
+   "arg": ""
+  },
+  {
+   "index": 23,
+   "ask": "s",
+   "arg": ""
+  },
+  {
+   "index": 24,
+   "ask": "f|powrprof|GetPwrCapabilities|b0|128|",
+   "arg": ""
+  },
+  {
+   "index": 25,
+   "ask": "m",
+   "arg": ""
+  },
+  {
+   "index": 26,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallDate",
+   "arg": ""
+  },
+  {
+   "index": 27,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State|UEFISecureBootEnabled",
+   "arg": ""
+  },
+  {
+   "index": 28,
+   "ask": "f|user32|GetSystemMetrics|4096|0|",
+   "arg": ""
+  },
+  {
+   "index": 29,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon|AutoAdminLogon",
+   "arg": ""
+  },
+  {
+   "index": 30,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|EditionID",
+   "arg": ""
+  },
+  {
+   "index": 31,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallationType",
+   "arg": ""
+  },
+  {
+   "index": 32,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|ProductId",
+   "arg": ""
+  },
+  {
+   "index": 33,
+   "ask": "f|kernel32|EnumSystemFirmwareTables|1094930505,b0,1024|1024|",
+   "arg": ""
+  },
+  {
+   "index": 34,
+   "ask": "f|kernel32|GetSystemFirmwareTable|1094930505,1346584902,b0,1024|1024|",
+   "arg": ""
+  },
+  {
+   "index": 35,
+   "ask": "f|kernel32|GetFirmwareType|b0|4|",
+   "arg": ""
+  },
+  {
+   "index": 36,
+   "ask": "f|tbs|Tbsi_GetDeviceInfo|16,b0|16|",
+   "arg": ""
+  },
+  {
+   "index": 37,
+   "ask": "p|PCP_PLATFORM_TYPE",
+   "arg": ""
+  },
+  {
+   "index": 38,
+   "ask": "p|PCP_EKPUB",
+   "arg": ""
+  },
+  {
+   "index": 39,
+   "ask": "w|Windows.System.Profile.SystemIdentification",
+   "arg": ""
+  },
+  {
+   "index": 40,
+   "ask": "u",
+   "arg": ""
+  },
+  {
+   "index": 41,
+   "ask": "f|ntdll|NtQuerySystemInformation|103,b0,8,0|8|8",
+   "arg": ""
+  },
+  {
+   "index": 42,
+   "ask": "f|ntdll|NtQuerySystemInformation|35,b0,2,0|2|2",
+   "arg": ""
+  },
+  {
+   "index": 43,
+   "ask": "f|ntdll|NtQuerySystemInformation|165,b0,16,0|16|16",
+   "arg": ""
+  },
+  {
+   "index": 44,
+   "ask": "f|user32|GetSystemMetrics|8193|0|",
+   "arg": ""
+  },
+  {
+   "index": 45,
+   "ask": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,16,b0,b8|WTSFreeMemory|2|0",
+   "arg": ""
+  },
+  {
+   "index": 46,
+   "ask": "g|netapi32|NetGetJoinInformation|0,b0,b8|NetApiBufferFree|0|0",
+   "arg": ""
+  },
+  {
+   "index": 47,
+   "ask": "g|netapi32|NetGetAadJoinInformation|0,b0|NetFreeAadJoinInformation|4|0",
+   "arg": ""
+  },
+  {
+   "index": 48,
+   "ask": "f|mdmregistration|IsDeviceRegisteredWithManagement|b0,0,0|4|",
+   "arg": ""
+  },
+  {
+   "index": 49,
+   "ask": "f|kernel32|GetPhysicallyInstalledSystemMemory|b0|8|",
+   "arg": ""
+  },
+  {
+   "index": 50,
+   "ask": "f|powrprof|PowerDeterminePlatformRoleEx|2|0|",
+   "arg": ""
+  },
+  {
+   "index": 51,
+   "ask": "f|wscapi|WscGetSecurityProviderHealth|4,b0|4|",
+   "arg": ""
+  },
+  {
+   "index": 52,
+   "ask": "f|wscapi|WscGetSecurityProviderHealth|1,b0|4|",
+   "arg": ""
+  },
+  {
+   "index": 53,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\CI\\Policy|VerifiedAndReputablePolicyState",
+   "arg": ""
+  },
+  {
+   "index": 54,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock|AllowDevelopmentWithoutDevLicense",
+   "arg": ""
+  },
+  {
+   "index": 55,
+   "ask": "k|SYSTEM\\HardwareConfig",
+   "arg": ""
+  },
+  {
+   "index": 56,
+   "ask": "k|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+   "arg": ""
+  },
+  {
+   "index": 57,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters|BootId",
+   "arg": ""
+  },
+  {
+   "index": 58,
+   "ask": "k|SOFTWARE\\Microsoft\\Virtual Machine\\Guest\\Parameters",
+   "arg": ""
+  },
+  {
+   "index": 59,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\VMTools",
+   "arg": ""
+  },
+  {
+   "index": 60,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\vm3dmp",
+   "arg": ""
+  },
+  {
+   "index": 61,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\VBoxGuest",
+   "arg": ""
+  },
+  {
+   "index": 62,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\QEMU-GA",
+   "arg": ""
+  },
+  {
+   "index": 63,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\viostor",
+   "arg": ""
+  },
+  {
+   "index": 64,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\netkvm",
+   "arg": ""
+  },
+  {
+   "index": 65,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\prl_tg",
+   "arg": ""
+  },
+  {
+   "index": 66,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\prl_fs",
+   "arg": ""
+  },
+  {
+   "index": 67,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\xenbus",
+   "arg": ""
+  },
+  {
+   "index": 68,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\xenevtchn",
+   "arg": ""
+  },
+  {
+   "index": 69,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\AWSNVMe",
+   "arg": ""
+  },
+  {
+   "index": 70,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\ena",
+   "arg": ""
+  },
+  {
+   "index": 71,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\GCEAgent",
+   "arg": ""
+  },
+  {
+   "index": 72,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\WindowsAzureGuestAgent",
+   "arg": ""
+  },
+  {
+   "index": 73,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\frxsvc",
+   "arg": ""
+  },
+  {
+   "index": 74,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\BrokerAgent",
+   "arg": ""
+  },
+  {
+   "index": 75,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\ctxProfile",
+   "arg": ""
+  },
+  {
+   "index": 76,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\WSNM",
+   "arg": ""
+  },
+  {
+   "index": 77,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\svservice",
+   "arg": ""
+  },
+  {
+   "index": 78,
+   "ask": "e|ntdll|wine_get_version",
+   "arg": ""
+  },
+  {
+   "index": 79,
+   "ask": "f|winmm|waveOutGetNumDevs||0|",
+   "arg": ""
+  },
+  {
+   "index": 80,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Nls\\Language|InstallLanguage",
+   "arg": ""
+  },
+  {
+   "index": 81,
+   "ask": "v|HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0|Update Revision",
+   "arg": ""
+  },
+  {
+   "index": 82,
+   "ask": "p|PCP_SRKPUB",
+   "arg": ""
+  },
+  {
+   "index": 83,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|DigitalProductId4",
+   "arg": ""
+  },
+  {
+   "index": 84,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform|KeyManagementServiceName",
+   "arg": ""
+  },
+  {
+   "index": 85,
+   "ask": "f|slwga|SLIsGenuineLocal|b8,b0,0|128|x00000000000000003427c95582d6714d983ed6ec3f16059f",
+   "arg": ""
+  },
+  {
+   "index": 86,
+   "ask": "f|slc|SLGetWindowsInformationDWORD|b8,b0|128|x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400",
+   "arg": ""
+  },
+  {
+   "index": 87,
+   "ask": "v|SYSTEM\\Setup|CloneTag",
+   "arg": ""
+  },
+  {
+   "index": 88,
+   "ask": "k|SYSTEM\\Setup",
+   "arg": ""
+  },
+  {
+   "index": 89,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Signature Updates|SignaturesLastUpdated",
+   "arg": ""
+  },
+  {
+   "index": 90,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender|IsServiceRunning",
+   "arg": ""
+  },
+  {
+   "index": 91,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender|PassiveMode",
+   "arg": ""
+  },
+  {
+   "index": 92,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Real-Time Protection|DisableRealtimeMonitoring",
+   "arg": ""
+  },
+  {
+   "index": 93,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Features|TamperProtection",
+   "arg": ""
+  },
+  {
+   "index": 94,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\WinDefend|Start",
+   "arg": ""
+  },
+  {
+   "index": 95,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\BitlockerStatus|BootStatus",
+   "arg": ""
+  },
+  {
+   "index": 96,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|Type",
+   "arg": ""
+  },
+  {
+   "index": 97,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|NtpServer",
+   "arg": ""
+  },
+  {
+   "index": 98,
+   "ask": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000502000000",
+   "arg": ""
+  },
+  {
+   "index": 99,
+   "ask": "v|SOFTWARE\\Microsoft\\SQMClient|MachineId",
+   "arg": ""
+  },
+  {
+   "index": 100,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\IDConfigDB\\Hardware Profiles\\0001|HwProfileGuid",
+   "arg": ""
+  },
+  {
+   "index": 101,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Control\\CloudDomainJoin\\TenantInfo",
+   "arg": ""
+  },
+  {
+   "index": 102,
+   "ask": "v|SOFTWARE\\Microsoft\\WindowsSelfHost\\Applicability|BranchName",
+   "arg": ""
+  },
+  {
+   "index": 103,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SharedPC|SharedPCMode",
+   "arg": ""
+  },
+  {
+   "index": 104,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control|PortableOperatingSystem",
+   "arg": ""
+  },
+  {
+   "index": 105,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control|SystemStartOptions",
+   "arg": ""
+  },
+  {
+   "index": 106,
+   "ask": "f|ntdll|NtQuerySystemInformation|201,b0,8,0|8|8",
+   "arg": ""
+  },
+  {
+   "index": 107,
+   "ask": "f|ntdll|NtQuerySystemInformation|196,b0,4,0|4|4",
+   "arg": ""
+  },
+  {
+   "index": 108,
+   "ask": "f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128",
+   "arg": ""
+  },
+  {
+   "index": 109,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|BuildLabEx",
+   "arg": ""
+  },
+  {
+   "index": 110,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|UBR",
+   "arg": ""
+  },
+  {
+   "index": 111,
+   "ask": "f|user32|EnumDisplayDevicesW|0,0,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 112,
+   "ask": "f|user32|EnumDisplayDevicesW|0,1,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 113,
+   "ask": "f|user32|EnumDisplayDevicesW|0,2,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 114,
+   "ask": "f|user32|EnumDisplayDevicesW|0,3,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 115,
+   "ask": "f|user32|EnumDisplayDevicesW|0,4,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 116,
+   "ask": "f|user32|EnumDisplayDevicesW|0,5,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 117,
+   "ask": "f|user32|EnumDisplayDevicesW|0,6,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 118,
+   "ask": "f|user32|EnumDisplayDevicesW|0,7,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 119,
+   "ask": "f|user32|EnumDisplayDevicesW|0,8,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 120,
+   "ask": "f|user32|EnumDisplayDevicesW|0,9,b0,0|840|840",
+   "arg": ""
+  },
+  {
+   "index": 121,
+   "ask": "f|kernel32|GetTickCount64||0|",
+   "arg": ""
+  },
+  {
+   "index": 122,
+   "ask": "f|user32|GetLastInputInfo|b0|8|8",
+   "arg": ""
+  },
+  {
+   "index": 123,
+   "ask": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,25,b0,b8|WTSFreeMemory|20|0",
+   "arg": ""
+  },
+  {
+   "index": 124,
+   "ask": "f|kernel32|GetUserDefaultLocaleName|b0,85|170|",
+   "arg": ""
+  },
+  {
+   "index": 125,
+   "ask": "f|kernel32|GetLocaleInfoEx|0,90,b0,9|18|",
+   "arg": ""
+  },
+  {
+   "index": 126,
+   "ask": "U|Control Panel\\International\\User Profile|Languages",
+   "arg": ""
+  },
+  {
+   "index": 127,
+   "ask": "f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|",
+   "arg": ""
+  },
+  {
+   "index": 128,
+   "ask": "f|kernel32|GetSystemPowerStatus|b0|12|",
+   "arg": ""
+  },
+  {
+   "index": 129,
+   "ask": "f|advapi32|GetTokenInformation|-4,20,b0,4,b8|16|",
+   "arg": ""
+  },
+  {
+   "index": 130,
+   "ask": "r",
+   "arg": ""
+  },
+  {
+   "index": 131,
+   "ask": "o",
+   "arg": ""
+  },
+  {
+   "index": 132,
+   "ask": "y",
+   "arg": ""
+  },
+  {
+   "index": 133,
+   "ask": "f|kernel32|IsProcessorFeaturePresent|21|0|",
+   "arg": ""
+  },
+  {
+   "index": 134,
+   "ask": "t|cfgmgr32|CM_Get_Device_Interface_ListW|x541e6372a478d011bcf700aa00b7b32a|2703424|2703428|0",
+   "arg": ""
+  },
+  {
+   "index": 135,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Enum\\BTH",
+   "arg": ""
+  },
+  {
+   "index": 136,
+   "ask": "l|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "arg": ""
+  },
+  {
+   "index": 137,
+   "ask": "i",
+   "arg": ""
+  },
+  {
+   "index": 138,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Terminal Server|fDenyTSConnections",
+   "arg": ""
+  },
+  {
+   "index": 139,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\sshd|Start",
+   "arg": ""
+  },
+  {
+   "index": 140,
+   "ask": "M",
+   "arg": "<pid>"
+  },
+  {
+   "index": 141,
+   "ask": "f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528",
+   "arg": ""
+  },
+  {
+   "index": 142,
+   "ask": "f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528",
+   "arg": ""
+  },
+  {
+   "index": 143,
+   "ask": "P",
+   "arg": ""
+  },
+  {
+   "index": 144,
+   "ask": "K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com",
+   "arg": ""
+  },
+  {
+   "index": 145,
+   "ask": "f|iphlpapi|GetExtendedTcpTable|b8,b0,0,2,0,0|16392|16384",
+   "arg": ""
+  }
+ ],
+ "single_letter_asks": [
+  "M",
+  "P",
+  "b",
+  "i",
+  "j",
+  "m",
+  "n",
+  "o",
+  "r",
+  "s",
+  "u",
+  "y"
+ ]
+}

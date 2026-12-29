@@ -1,0 +1,2754 @@
+{
+ "layer": "L4 runtime memory & strings",
+ "source": "mem-after-run.bin from a fresh offline run",
+ "memory_bytes": 2031616,
+ "tstring_objects": 1485,
+ "raw_utf16_runs": 6266,
+ "tstring_layout": "[len:u32][self_ptr:u32][cache_id:u32][hash:u32][UTF-16LE chars at +16]  (self_ptr == object address)",
+ "object_categories": {
+  "ask_single_letter": 12,
+  "ask_spec": 240,
+  "ask_spec_fragment": 8,
+  "binary_u16_table": 10,
+  "darwin_sysctl": 19,
+  "detection_signature": 57,
+  "field_id": 158,
+  "hex8_token": 1,
+  "host_api": 27,
+  "hosts_watchlist": 3,
+  "internal_field_name": 92,
+  "js_builtin": 74,
+  "label": 179,
+  "numeric_literal": 266,
+  "outer_dnn_field": 13,
+  "platform_identifier": 25,
+  "registry_subkey": 15,
+  "report_cache_key": 1,
+  "report_json_fragment": 4,
+  "report_key": 1,
+  "sha256_constant": 183,
+  "short_token": 33,
+  "status_value": 37,
+  "unix_path": 26,
+  "windows_path": 1
+ },
+ "shift8_cipher": {
+  "rule": "each UTF-16 code unit of the plaintext is stored +8 (no wrap); decode = -8",
+  "decoded_runs": 101,
+  "distinct_tokens": 97,
+  "tokens": [
+   ".5.core.windows.net",
+   ".administrator",
+   ".exe",
+   ".internal.cloudapp.net",
+   ".nist.gov",
+   "1z123456789abc",
+   "4ssl_cert_file",
+   ":azure",
+   "Yaws.com",
+   "_proxy",
+   "admin",
+   "administrator",
+   "aliyun",
+   "amazon",
+   "aruntimebroker",
+   "b6bun",
+   "boot",
+   "bridge",
+   "claude",
+   "claude_user_data_dir",
+   "conhost",
+   "container",
+   "cron",
+   "debug",
+   "default",
+   "deno",
+   "desktop-",
+   "dfdumb-init",
+   "disable-gpu",
+   "disable_integrity",
+   "disableelam",
+   "dvdocker-init",
+   "dyld_insert_libraries",
+   "ec2-user",
+   "ec2amaz-",
+   "enable-automation",
+   "explorer",
+   "flightsigning",
+   "gnome-shell",
+   "googlecloud",
+   "headless",
+   "hypervisorlaunchtype=auto",
+   "imac",
+   "instance-",
+   "ipsec",
+   "irmware:",
+   "java",
+   "launchd",
+   "ld_preload",
+   "localhost",
+   "macbook",
+   "mini",
+   "no-sandbox",
+   "node",
+   "node_extra_ca_certs",
+   "node_options",
+   "nordlynx",
+   "owireguard",
+   "password-store=basic",
+   "plasmashell",
+   "powershell",
+   "proxy-server",
+   "pwsh",
+   "python",
+   "rgruby",
+   "root",
+   "runner",
+   "script",
+   "t6taskhostw",
+   "tailscale",
+   "taskeng",
+   "tencentyun",
+   "testsigning",
+   "time",
+   "time.windows.com",
+   "tmux",
+   "ubuntu",
+   "unknown",
+   "update",
+   "use-mock-keychain",
+   "user",
+   "user-data-dir",
+   "utun",
+   "vagrant",
+   "vboxnet",
+   "veth",
+   "vfvpn",
+   "virbr",
+   "vmnet",
+   "w2wg",
+   "wdagutilityaccount",
+   "win-",
+   "windowsterminal",
+   "wsl_distro_name",
+   "xfce4-panel",
+   "xxvfb-run",
+   "zsshd"
+  ],
+  "runs": [
+   {
+    "offset": 460836,
+    "raw": "l)lmni}t|",
+    "decoded": "default",
+    "confidence": "high"
+   },
+   {
+    "offset": 460900,
+    "raw": "}I}vsvwv",
+    "decoded": "unknown",
+    "confidence": "high"
+   },
+   {
+    "offset": 461618,
+    "raw": "iluqvq{|zi|wz",
+    "decoded": "administrator",
+    "confidence": "high"
+   },
+   {
+    "offset": 461938,
+    "raw": "iluqv",
+    "decoded": "admin",
+    "confidence": "med"
+   },
+   {
+    "offset": 462234,
+    "raw": "}{mz",
+    "decoded": "user",
+    "confidence": "high"
+   },
+   {
+    "offset": 462546,
+    "raw": "zww|",
+    "decoded": "root",
+    "confidence": "med"
+   },
+   {
+    "offset": 462842,
+    "raw": "}j}v|}",
+    "decoded": "ubuntu",
+    "confidence": "high"
+   },
+   {
+    "offset": 463146,
+    "raw": "mk:5}{mz",
+    "decoded": "ec2-user",
+    "confidence": "high"
+   },
+   {
+    "offset": 463450,
+    "raw": "~ioziv|",
+    "decoded": "vagrant",
+    "confidence": "high"
+   },
+   {
+    "offset": 463754,
+    "raw": "z}vvmz",
+    "decoded": "runner",
+    "confidence": "high"
+   },
+   {
+    "offset": 463776,
+    "raw": "iluqv",
+    "decoded": "admin",
+    "confidence": "med"
+   },
+   {
+    "offset": 464082,
+    "raw": "lio}|qtq|ikkw}v|",
+    "decoded": "wdagutilityaccount",
+    "confidence": "high"
+   },
+   {
+    "offset": 464418,
+    "raw": "kwv|iqvmz",
+    "decoded": "container",
+    "confidence": "med"
+   },
+   {
+    "offset": 464442,
+    "raw": "})}{mz",
+    "decoded": "user",
+    "confidence": "high"
+   },
+   {
+    "offset": 464456,
+    "raw": "6iluqvq{|zi|wz",
+    "decoded": ".administrator",
+    "confidence": "high"
+   },
+   {
+    "offset": 464922,
+    "raw": "lm{s|wx5",
+    "decoded": "desktop-",
+    "confidence": "high"
+   },
+   {
+    "offset": 465778,
+    "raw": "qv5",
+    "decoded": "win-",
+    "confidence": "high"
+   },
+   {
+    "offset": 466232,
+    "raw": "m$mk:iui5",
+    "decoded": "ec2amaz-",
+    "confidence": "high"
+   },
+   {
+    "offset": 466680,
+    "raw": "qv{|ivkm5",
+    "decoded": "instance-",
+    "confidence": "high"
+   },
+   {
+    "offset": 467054,
+    "raw": "6qv|mzvit6ktw}lixx6vm|",
+    "decoded": ".internal.cloudapp.net",
+    "confidence": "high"
+   },
+   {
+    "offset": 467810,
+    "raw": "twkitpw{|",
+    "decoded": "localhost",
+    "confidence": "high"
+   },
+   {
+    "offset": 468128,
+    "raw": "u#uikjwws",
+    "decoded": "macbook",
+    "confidence": "med"
+   },
+   {
+    "offset": 468152,
+    "raw": "q,quik",
+    "decoded": "imac",
+    "confidence": "med"
+   },
+   {
+    "offset": 468234,
+    "raw": "uUuqvq",
+    "decoded": "mini",
+    "confidence": "med"
+   },
+   {
+    "offset": 471966,
+    "raw": "}#}|}v",
+    "decoded": "utun",
+    "confidence": "high"
+   },
+   {
+    "offset": 472016,
+    "raw": ":o",
+    "decoded": "w2wg",
+    "confidence": "high"
+   },
+   {
+    "offset": 472046,
+    "raw": "qLqx{mk",
+    "decoded": "ipsec",
+    "confidence": "high"
+   },
+   {
+    "offset": 472066,
+    "raw": "|Z|iqt{kitm",
+    "decoded": "tailscale",
+    "confidence": "high"
+   },
+   {
+    "offset": 472090,
+    "raw": "bvwzltv",
+    "decoded": "nordlynx",
+    "confidence": "high"
+   },
+   {
+    "offset": 472118,
+    "raw": "~n~xv",
+    "decoded": "vfvpn",
+    "confidence": "high"
+   },
+   {
+    "offset": 472130,
+    "raw": "wqzmo}izl",
+    "decoded": "owireguard",
+    "confidence": "high"
+   },
+   {
+    "offset": 472440,
+    "raw": "j\"jzqlom",
+    "decoded": "bridge",
+    "confidence": "med"
+   },
+   {
+    "offset": 472478,
+    "raw": "~4~qzjz",
+    "decoded": "virbr",
+    "confidence": "high"
+   },
+   {
+    "offset": 472520,
+    "raw": "~H~m|p",
+    "decoded": "veth",
+    "confidence": "high"
+   },
+   {
+    "offset": 472538,
+    "raw": "~R~uvm|",
+    "decoded": "vmnet",
+    "confidence": "high"
+   },
+   {
+    "offset": 472554,
+    "raw": "Y~jwvm|",
+    "decoded": "vboxnet",
+    "confidence": "high"
+   },
+   {
+    "offset": 476352,
+    "raw": "iZiuiwv",
+    "decoded": "amazon",
+    "confidence": "high"
+   },
+   {
+    "offset": 476370,
+    "raw": "ai{6kwu",
+    "decoded": "Yaws.com",
+    "confidence": "high"
+   },
+   {
+    "offset": 476672,
+    "raw": "6=6kwzm6qvlw{6vm|",
+    "decoded": ".5.core.windows.net",
+    "confidence": "high"
+   },
+   {
+    "offset": 476712,
+    "raw": "Bi}zm",
+    "decoded": ":azure",
+    "confidence": "high"
+   },
+   {
+    "offset": 477048,
+    "raw": "Howwotmktw}l",
+    "decoded": "googlecloud",
+    "confidence": "high"
+   },
+   {
+    "offset": 477408,
+    "raw": "3itq}v",
+    "decoded": "aliyun",
+    "confidence": "high"
+   },
+   {
+    "offset": 477746,
+    "raw": "4|mvkmv|}v",
+    "decoded": "tencentyun",
+    "confidence": "high"
+   },
+   {
+    "offset": 481192,
+    "raw": "m$mxtwzmz",
+    "decoded": "explorer",
+    "confidence": "high"
+   },
+   {
+    "offset": 481218,
+    "raw": "o4ovwum5{pmtt",
+    "decoded": "gnome-shell",
+    "confidence": "high"
+   },
+   {
+    "offset": 481250,
+    "raw": "xDxti{ui{pmtt",
+    "decoded": "plasmashell",
+    "confidence": "high"
+   },
+   {
+    "offset": 481282,
+    "raw": "Tnkm<5xivmt",
+    "decoded": "xfce4-panel",
+    "confidence": "high"
+   },
+   {
+    "offset": 481632,
+    "raw": "t#ti}vkpl",
+    "decoded": "launchd",
+    "confidence": "high"
+   },
+   {
+    "offset": 481726,
+    "raw": "}Q}xli|m",
+    "decoded": "update",
+    "confidence": "high"
+   },
+   {
+    "offset": 481748,
+    "raw": "k\\kti}lm",
+    "decoded": "claude",
+    "confidence": "high"
+   },
+   {
+    "offset": 481766,
+    "raw": "iz}v|qumjzwsmz",
+    "decoded": "aruntimebroker",
+    "confidence": "high"
+   },
+   {
+    "offset": 482112,
+    "raw": "x.xwmz{pmtt",
+    "decoded": "powershell",
+    "confidence": "high"
+   },
+   {
+    "offset": 482142,
+    "raw": "x7x{p",
+    "decoded": "pwsh",
+    "confidence": "high"
+   },
+   {
+    "offset": 482160,
+    "raw": "Kqvlw{|mzuqvit",
+    "decoded": "windowsterminal",
+    "confidence": "high"
+   },
+   {
+    "offset": 482200,
+    "raw": "kWkwvpw{|",
+    "decoded": "conhost",
+    "confidence": "high"
+   },
+   {
+    "offset": 482224,
+    "raw": "|`|u}",
+    "decoded": "tmux",
+    "confidence": "high"
+   },
+   {
+    "offset": 482600,
+    "raw": "x&x|pwv",
+    "decoded": "python",
+    "confidence": "high"
+   },
+   {
+    "offset": 482644,
+    "raw": "v6vwlm",
+    "decoded": "node",
+    "confidence": "med"
+   },
+   {
+    "offset": 482662,
+    "raw": "j>j}v",
+    "decoded": "b6bun",
+    "confidence": "high"
+   },
+   {
+    "offset": 482678,
+    "raw": "lGlmvw",
+    "decoded": "deno",
+    "confidence": "med"
+   },
+   {
+    "offset": 482696,
+    "raw": "rTri~i",
+    "decoded": "java",
+    "confidence": "high"
+   },
+   {
+    "offset": 482732,
+    "raw": "wwcc{kzqx|",
+    "decoded": "script",
+    "confidence": "high"
+   },
+   {
+    "offset": 482758,
+    "raw": "zoz}j",
+    "decoded": "rgruby",
+    "confidence": "high"
+   },
+   {
+    "offset": 482790,
+    "raw": "~nj5z}v",
+    "decoded": "xxvfb-run",
+    "confidence": "high"
+   },
+   {
+    "offset": 483138,
+    "raw": "|0|i{smvo",
+    "decoded": "taskeng",
+    "confidence": "high"
+   },
+   {
+    "offset": 483162,
+    "raw": "|>|i{spw{|",
+    "decoded": "t6taskhostw",
+    "confidence": "high"
+   },
+   {
+    "offset": 483190,
+    "raw": "kGkzwv",
+    "decoded": "cron",
+    "confidence": "med"
+   },
+   {
+    "offset": 483258,
+    "raw": "lnl}uj5qvq|",
+    "decoded": "dfdumb-init",
+    "confidence": "high"
+   },
+   {
+    "offset": 483286,
+    "raw": "l~lwksmz5qvq|",
+    "decoded": "dvdocker-init",
+    "confidence": "high"
+   },
+   {
+    "offset": 483314,
+    "raw": "{{pl",
+    "decoded": "zsshd",
+    "confidence": "high"
+   },
+   {
+    "offset": 483722,
+    "raw": "vw5{ivljw",
+    "decoded": "no-sandbox",
+    "confidence": "high"
+   },
+   {
+    "offset": 484042,
+    "raw": "lq{ijtm5ox}",
+    "decoded": "disable-gpu",
+    "confidence": "high"
+   },
+   {
+    "offset": 484370,
+    "raw": "}{mz5li|i5lqz",
+    "decoded": "user-data-dir",
+    "confidence": "high"
+   },
+   {
+    "offset": 484690,
+    "raw": "xzw5{mz~mz",
+    "decoded": "proxy-server",
+    "confidence": "high"
+   },
+   {
+    "offset": 485018,
+    "raw": "}{m5uwks5smkpiqv",
+    "decoded": "use-mock-keychain",
+    "confidence": "high"
+   },
+   {
+    "offset": 485370,
+    "raw": "xi{{wzl5{|wzmEji{qk",
+    "decoded": "password-store=basic",
+    "confidence": "high"
+   },
+   {
+    "offset": 485698,
+    "raw": "pmiltm{{",
+    "decoded": "headless",
+    "confidence": "high"
+   },
+   {
+    "offset": 486026,
+    "raw": "mvijtm5i}|wui|qwv",
+    "decoded": "enable-automation",
+    "confidence": "high"
+   },
+   {
+    "offset": 487096,
+    "raw": "v/vwlmgm|zigkigkmz|{",
+    "decoded": "node_extra_ca_certs",
+    "confidence": "high"
+   },
+   {
+    "offset": 487140,
+    "raw": "<{{tgkmz|gnqtm",
+    "decoded": "4ssl_cert_file",
+    "confidence": "high"
+   },
+   {
+    "offset": 487500,
+    "raw": "gxzw",
+    "decoded": "_proxy",
+    "confidence": "high"
+   },
+   {
+    "offset": 487802,
+    "raw": "tlgxzmtwil",
+    "decoded": "ld_preload",
+    "confidence": "med"
+   },
+   {
+    "offset": 488122,
+    "raw": "ltlgqv{mz|gtqjzizqm{",
+    "decoded": "dyld_insert_libraries",
+    "confidence": "high"
+   },
+   {
+    "offset": 488466,
+    "raw": "vwlmgwx|qwv{",
+    "decoded": "node_options",
+    "confidence": "med"
+   },
+   {
+    "offset": 488738,
+    "raw": "kti}lmg}{mzgli|iglqz",
+    "decoded": "claude_user_data_dir",
+    "confidence": "high"
+   },
+   {
+    "offset": 489026,
+    "raw": "kwv|iqvmz",
+    "decoded": "container",
+    "confidence": "med"
+   },
+   {
+    "offset": 489330,
+    "raw": "{tglq{|zwgvium",
+    "decoded": "wsl_distro_name",
+    "confidence": "high"
+   },
+   {
+    "offset": 528156,
+    "raw": "99:;<=>?@Aijk",
+    "decoded": "1z123456789abc",
+    "confidence": "high"
+   },
+   {
+    "offset": 688266,
+    "raw": "|qum6qvlw{6kwu",
+    "decoded": "time.windows.com",
+    "confidence": "high"
+   },
+   {
+    "offset": 688578,
+    "raw": "|qum",
+    "decoded": "time",
+    "confidence": "med"
+   },
+   {
+    "offset": 688606,
+    "raw": "6vq{|6ow~",
+    "decoded": ".nist.gov",
+    "confidence": "high"
+   },
+   {
+    "offset": 689218,
+    "raw": "|m{|{qovqvo",
+    "decoded": "testsigning",
+    "confidence": "high"
+   },
+   {
+    "offset": 689540,
+    "raw": "jww|",
+    "decoded": "boot",
+    "confidence": "med"
+   },
+   {
+    "offset": 689552,
+    "raw": "lmj}o",
+    "decoded": "debug",
+    "confidence": "high"
+   },
+   {
+    "offset": 689864,
+    "raw": "l-lq{ijtmgqv|mozq|",
+    "decoded": "disable_integrity",
+    "confidence": "high"
+   },
+   {
+    "offset": 690538,
+    "raw": "pxmz~q{wzti}vkp|xmEi}|w",
+    "decoded": "hypervisorlaunchtype=auto",
+    "confidence": "high"
+   },
+   {
+    "offset": 691506,
+    "raw": "ntqop|{qovqvo",
+    "decoded": "flightsigning",
+    "confidence": "high"
+   },
+   {
+    "offset": 691818,
+    "raw": "lq{ijtmmtiu",
+    "decoded": "disableelam",
+    "confidence": "high"
+   },
+   {
+    "offset": 874016,
+    "raw": "t'twkitpw{|",
+    "decoded": "localhost",
+    "confidence": "high"
+   },
+   {
+    "offset": 938640,
+    "raw": "6&6mm",
+    "decoded": ".exe",
+    "confidence": "high"
+   },
+   {
+    "offset": 992982,
+    "raw": "NqzuizmB",
+    "decoded": "irmware:",
+    "confidence": "high"
+   }
+  ]
+ },
+ "tstring_sample": [
+  {
+   "ptr": 446008,
+   "len": 4,
+   "text": "call"
+  },
+  {
+   "ptr": 446040,
+   "len": 9,
+   "text": "prototype"
+  },
+  {
+   "ptr": 446088,
+   "len": 6,
+   "text": "length"
+  },
+  {
+   "ptr": 446128,
+   "len": 4,
+   "text": "size"
+  },
+  {
+   "ptr": 446272,
+   "len": 4,
+   "text": "name"
+  },
+  {
+   "ptr": 446304,
+   "len": 5,
+   "text": "Error"
+  },
+  {
+   "ptr": 446568,
+   "len": 9,
+   "text": "TypeError"
+  },
+  {
+   "ptr": 447032,
+   "len": 4,
+   "text": "join"
+  },
+  {
+   "ptr": 447112,
+   "len": 5,
+   "text": "slice"
+  },
+  {
+   "ptr": 447200,
+   "len": 9,
+   "text": "findIndex"
+  },
+  {
+   "ptr": 447296,
+   "len": 7,
+   "text": "forEach"
+  },
+  {
+   "ptr": 447384,
+   "len": 4,
+   "text": "some"
+  },
+  {
+   "ptr": 447464,
+   "len": 5,
+   "text": "every"
+  },
+  {
+   "ptr": 447552,
+   "len": 4,
+   "text": "find"
+  },
+  {
+   "ptr": 447632,
+   "len": 7,
+   "text": "indexOf"
+  },
+  {
+   "ptr": 447720,
+   "len": 8,
+   "text": "includes"
+  },
+  {
+   "ptr": 447808,
+   "len": 6,
+   "text": "reduce"
+  },
+  {
+   "ptr": 448280,
+   "len": 4,
+   "text": "push"
+  },
+  {
+   "ptr": 448744,
+   "len": 3,
+   "text": "map"
+  },
+  {
+   "ptr": 448824,
+   "len": 6,
+   "text": "filter"
+  },
+  {
+   "ptr": 448912,
+   "len": 7,
+   "text": "flatMap"
+  },
+  {
+   "ptr": 449000,
+   "len": 6,
+   "text": "concat"
+  },
+  {
+   "ptr": 449088,
+   "len": 7,
+   "text": "entries"
+  },
+  {
+   "ptr": 449176,
+   "len": 7,
+   "text": "reverse"
+  },
+  {
+   "ptr": 449264,
+   "len": 4,
+   "text": "sort"
+  },
+  {
+   "ptr": 449344,
+   "len": 6,
+   "text": "splice"
+  },
+  {
+   "ptr": 449432,
+   "len": 5,
+   "text": "Array"
+  },
+  {
+   "ptr": 449552,
+   "len": 7,
+   "text": "isArray"
+  },
+  {
+   "ptr": 449592,
+   "len": 4,
+   "text": "from"
+  },
+  {
+   "ptr": 449816,
+   "len": 10,
+   "text": "Uint8Array"
+  },
+  {
+   "ptr": 450424,
+   "len": 8,
+   "text": "subarray"
+  },
+  {
+   "ptr": 450896,
+   "len": 3,
+   "text": "set"
+  },
+  {
+   "ptr": 450928,
+   "len": 11,
+   "text": "constructor"
+  },
+  {
+   "ptr": 451456,
+   "len": 3,
+   "text": "get"
+  },
+  {
+   "ptr": 451536,
+   "len": 3,
+   "text": "has"
+  },
+  {
+   "ptr": 451664,
+   "len": 6,
+   "text": "delete"
+  },
+  {
+   "ptr": 451768,
+   "len": 4,
+   "text": "keys"
+  },
+  {
+   "ptr": 451864,
+   "len": 6,
+   "text": "values"
+  },
+  {
+   "ptr": 452096,
+   "len": 3,
+   "text": "add"
+  },
+  {
+   "ptr": 452544,
+   "len": 4,
+   "text": "test"
+  },
+  {
+   "ptr": 452624,
+   "len": 4,
+   "text": "exec"
+  },
+  {
+   "ptr": 452656,
+   "len": 6,
+   "text": "String"
+  },
+  {
+   "ptr": 452936,
+   "len": 10,
+   "text": "charCodeAt"
+  },
+  {
+   "ptr": 453128,
+   "len": 10,
+   "text": "startsWith"
+  },
+  {
+   "ptr": 453272,
+   "len": 8,
+   "text": "endsWith"
+  },
+  {
+   "ptr": 453360,
+   "len": 11,
+   "text": "toLowerCase"
+  },
+  {
+   "ptr": 453456,
+   "len": 5,
+   "text": "split"
+  },
+  {
+   "ptr": 453544,
+   "len": 7,
+   "text": "replace"
+  },
+  {
+   "ptr": 453744,
+   "len": 12,
+   "text": "fromCharCode"
+  },
+  {
+   "ptr": 454032,
+   "len": 6,
+   "text": "Number"
+  },
+  {
+   "ptr": 454168,
+   "len": 16,
+   "text": "MAX_SAFE_INTEGER"
+  },
+  {
+   "ptr": 454272,
+   "len": 5,
+   "text": "isNaN"
+  },
+  {
+   "ptr": 454360,
+   "len": 13,
+   "text": "isSafeInteger"
+  },
+  {
+   "ptr": 454656,
+   "len": 4,
+   "text": "Math"
+  },
+  {
+   "ptr": 454880,
+   "len": 4,
+   "text": "imul"
+  },
+  {
+   "ptr": 454960,
+   "len": 5,
+   "text": "floor"
+  },
+  {
+   "ptr": 455064,
+   "len": 3,
+   "text": "min"
+  },
+  {
+   "ptr": 455160,
+   "len": 3,
+   "text": "max"
+  },
+  {
+   "ptr": 455240,
+   "len": 3,
+   "text": "abs"
+  },
+  {
+   "ptr": 455320,
+   "len": 5,
+   "text": "round"
+  },
+  {
+   "ptr": 455792,
+   "len": 6,
+   "text": "Object"
+  },
+  {
+   "ptr": 456120,
+   "len": 19,
+   "text": "getOwnPropertyNames"
+  },
+  {
+   "ptr": 456328,
+   "len": 6,
+   "text": "assign"
+  },
+  {
+   "ptr": 456416,
+   "len": 11,
+   "text": "fromEntries"
+  },
+  {
+   "ptr": 456944,
+   "len": 7,
+   "text": "Reflect"
+  },
+  {
+   "ptr": 457160,
+   "len": 5,
+   "text": "apply"
+  },
+  {
+   "ptr": 457344,
+   "len": 14,
+   "text": "queueMicrotask"
+  },
+  {
+   "ptr": 457528,
+   "len": 4,
+   "text": "then"
+  },
+  {
+   "ptr": 457608,
+   "len": 5,
+   "text": "catch"
+  },
+  {
+   "ptr": 457696,
+   "len": 7,
+   "text": "resolve"
+  },
+  {
+   "ptr": 457800,
+   "len": 6,
+   "text": "reject"
+  },
+  {
+   "ptr": 457888,
+   "len": 4,
+   "text": "race"
+  },
+  {
+   "ptr": 457968,
+   "len": 3,
+   "text": "all"
+  },
+  {
+   "ptr": 458048,
+   "len": 10,
+   "text": "allSettled"
+  },
+  {
+   "ptr": 458336,
+   "len": 7,
+   "text": "Promise"
+  },
+  {
+   "ptr": 460040,
+   "len": 6,
+   "text": "encode"
+  },
+  {
+   "ptr": 460080,
+   "len": 16,
+   "text": "0123456789abcdef"
+  },
+  {
+   "ptr": 461008,
+   "len": 5,
+   "text": "steps"
+  },
+  {
+   "ptr": 461112,
+   "len": 6,
+   "text": "global"
+  },
+  {
+   "ptr": 461152,
+   "len": 10,
+   "text": "0123456789"
+  },
+  {
+   "ptr": 461200,
+   "len": 9,
+   "text": "123456789"
+  },
+  {
+   "ptr": 461248,
+   "len": 32,
+   "text": "00020003000400050006000700080009"
+  },
+  {
+   "ptr": 461504,
+   "len": 13,
+   "text": "administrator"
+  },
+  {
+   "ptr": 461840,
+   "len": 5,
+   "text": "admin"
+  },
+  {
+   "ptr": 462144,
+   "len": 4,
+   "text": "user"
+  },
+  {
+   "ptr": 462456,
+   "len": 4,
+   "text": "root"
+  },
+  {
+   "ptr": 462744,
+   "len": 6,
+   "text": "ubuntu"
+  },
+  {
+   "ptr": 463048,
+   "len": 8,
+   "text": "ec2_user"
+  },
+  {
+   "ptr": 463352,
+   "len": 7,
+   "text": "vagrant"
+  },
+  {
+   "ptr": 463656,
+   "len": 6,
+   "text": "runner"
+  },
+  {
+   "ptr": 463984,
+   "len": 7,
+   "text": "sandbox"
+  },
+  {
+   "ptr": 464312,
+   "len": 9,
+   "text": "container"
+  },
+  {
+   "ptr": 464808,
+   "len": 15,
+   "text": "desktop_default"
+  },
+  {
+   "ptr": 465232,
+   "len": 14,
+   "text": "laptop_default"
+  },
+  {
+   "ptr": 465664,
+   "len": 14,
+   "text": "server_default"
+  },
+  {
+   "ptr": 466136,
+   "len": 3,
+   "text": "aws"
+  },
+  {
+   "ptr": 466584,
+   "len": 3,
+   "text": "gcp"
+  },
+  {
+   "ptr": 466960,
+   "len": 5,
+   "text": "azure"
+  },
+  {
+   "ptr": 467704,
+   "len": 9,
+   "text": "localhost"
+  },
+  {
+   "ptr": 468016,
+   "len": 11,
+   "text": "mac_default"
+  },
+  {
+   "ptr": 468896,
+   "len": 6,
+   "text": "vmware"
+  },
+  {
+   "ptr": 469256,
+   "len": 10,
+   "text": "virtualbox"
+  },
+  {
+   "ptr": 469560,
+   "len": 4,
+   "text": "qemu"
+  },
+  {
+   "ptr": 469848,
+   "len": 6,
+   "text": "hyperv"
+  },
+  {
+   "ptr": 470144,
+   "len": 3,
+   "text": "xen"
+  },
+  {
+   "ptr": 470432,
+   "len": 9,
+   "text": "parallels"
+  },
+  {
+   "ptr": 470736,
+   "len": 6,
+   "text": "docker"
+  },
+  {
+   "ptr": 471624,
+   "len": 5,
+   "text": "local"
+  },
+  {
+   "ptr": 471856,
+   "len": 6,
+   "text": "tunnel"
+  },
+  {
+   "ptr": 472336,
+   "len": 6,
+   "text": "bridge"
+  },
+  {
+   "ptr": 472760,
+   "len": 4,
+   "text": "wifi"
+  },
+  {
+   "ptr": 473040,
+   "len": 8,
+   "text": "cellular"
+  },
+  {
+   "ptr": 473360,
+   "len": 3,
+   "text": "lan"
+  },
+  {
+   "ptr": 473680,
+   "len": 8,
+   "text": "ethernet"
+  },
+  {
+   "ptr": 474088,
+   "len": 3,
+   "text": "ten"
+  },
+  {
+   "ptr": 474376,
+   "len": 13,
+   "text": "one_seven_two"
+  },
+  {
+   "ptr": 474760,
+   "len": 12,
+   "text": "one_nine_two"
+  },
+  {
+   "ptr": 475072,
+   "len": 5,
+   "text": "cgnat"
+  },
+  {
+   "ptr": 475480,
+   "len": 10,
+   "text": "link_local"
+  },
+  {
+   "ptr": 475792,
+   "len": 6,
+   "text": "public"
+  },
+  {
+   "ptr": 477264,
+   "len": 7,
+   "text": "alibaba"
+  },
+  {
+   "ptr": 477608,
+   "len": 7,
+   "text": "tencent"
+  },
+  {
+   "ptr": 478224,
+   "len": 6,
+   "text": "vm_nat"
+  },
+  {
+   "ptr": 478632,
+   "len": 9,
+   "text": "tailscale"
+  },
+  {
+   "ptr": 478960,
+   "len": 7,
+   "text": "fake_ip"
+  },
+  {
+   "ptr": 479272,
+   "len": 6,
+   "text": "google"
+  },
+  {
+   "ptr": 479648,
+   "len": 10,
+   "text": "cloudflare"
+  },
+  {
+   "ptr": 480040,
+   "len": 8,
+   "text": "loopback"
+  },
+  {
+   "ptr": 480360,
+   "len": 7,
+   "text": "private"
+  },
+  {
+   "ptr": 480808,
+   "len": 4,
+   "text": "none"
+  },
+  {
+   "ptr": 481088,
+   "len": 5,
+   "text": "shell"
+  },
+  {
+   "ptr": 481528,
+   "len": 8,
+   "text": "launcher"
+  },
+  {
+   "ptr": 481992,
+   "len": 8,
+   "text": "terminal"
+  },
+  {
+   "ptr": 482496,
+   "len": 6,
+   "text": "script"
+  },
+  {
+   "ptr": 483008,
+   "len": 7,
+   "text": "service"
+  },
+  {
+   "ptr": 483616,
+   "len": 10,
+   "text": "no_sandbox"
+  },
+  {
+   "ptr": 483936,
+   "len": 11,
+   "text": "disable_gpu"
+  },
+  {
+   "ptr": 484256,
+   "len": 13,
+   "text": "user_data_dir"
+  },
+  {
+   "ptr": 484584,
+   "len": 12,
+   "text": "proxy_server"
+  },
+  {
+   "ptr": 484904,
+   "len": 13,
+   "text": "mock_keychain"
+  },
+  {
+   "ptr": 485248,
+   "len": 20,
+   "text": "password_store_basic"
+  },
+  {
+   "ptr": 485600,
+   "len": 8,
+   "text": "headless"
+  },
+  {
+   "ptr": 485904,
+   "len": 17,
+   "text": "enable_automation"
+  },
+  {
+   "ptr": 486656,
+   "len": 3,
+   "text": "ssh"
+  },
+  {
+   "ptr": 486992,
+   "len": 8,
+   "text": "extra_ca"
+  },
+  {
+   "ptr": 487368,
+   "len": 5,
+   "text": "proxy"
+  },
+  {
+   "ptr": 487704,
+   "len": 7,
+   "text": "preload"
+  },
+  {
+   "ptr": 488016,
+   "len": 11,
+   "text": "dyld_insert"
+  },
+  {
+   "ptr": 488360,
+   "len": 12,
+   "text": "node_options"
+  },
+  {
+   "ptr": 489240,
+   "len": 3,
+   "text": "wsl"
+  },
+  {
+   "ptr": 490400,
+   "len": 55,
+   "text": "A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0"
+  },
+  {
+   "ptr": 493024,
+   "len": 36,
+   "text": "frida-agent|frida-gadget|fridagadget"
+  },
+  {
+   "ptr": 493120,
+   "len": 5,
+   "text": "frida"
+  },
+  {
+   "ptr": 493160,
+   "len": 8,
+   "text": "^sbiedll"
+  },
+  {
+   "ptr": 493200,
+   "len": 9,
+   "text": "sandboxie"
+  },
+  {
+   "ptr": 493248,
+   "len": 11,
+   "text": "proxychains"
+  },
+  {
+   "ptr": 493296,
+   "len": 6,
+   "text": "^prxer"
+  },
+  {
+   "ptr": 493336,
+   "len": 9,
+   "text": "proxifier"
+  },
+  {
+   "ptr": 493384,
+   "len": 8,
+   "text": "faketime"
+  },
+  {
+   "ptr": 493424,
+   "len": 55,
+   "text": "minhook|easyhook|^detours|libsubstrate|ellekit|libdobby"
+  },
+  {
+   "ptr": 493560,
+   "len": 12,
+   "text": "hook_library"
+  },
+  {
+   "ptr": 493608,
+   "len": 22,
+   "text": "M|_dyld_get_image_name"
+  },
+  {
+   "ptr": 493936,
+   "len": 6,
+   "text": "R|/sys"
+  },
+  {
+   "ptr": 493976,
+   "len": 6,
+   "text": "L|/sys"
+  },
+  {
+   "ptr": 494016,
+   "len": 6,
+   "text": "C|/sys"
+  },
+  {
+   "ptr": 494200,
+   "len": 6,
+   "text": "C|/dev"
+  },
+  {
+   "ptr": 494688,
+   "len": 25,
+   "text": "/proc/sys/kernel/hostname"
+  },
+  {
+   "ptr": 494944,
+   "len": 4,
+   "text": "host"
+  },
+  {
+   "ptr": 494976,
+   "len": 16,
+   "text": "/etc/resolv.conf"
+  },
+  {
+   "ptr": 495144,
+   "len": 9,
+   "text": "resolvers"
+  },
+  {
+   "ptr": 495192,
+   "len": 12,
+   "text": "/proc/uptime"
+  },
+  {
+   "ptr": 495336,
+   "len": 6,
+   "text": "uptime"
+  },
+  {
+   "ptr": 495376,
+   "len": 13,
+   "text": "/proc/{}/comm"
+  },
+  {
+   "ptr": 495528,
+   "len": 15,
+   "text": "/proc/{}/status"
+  },
+  {
+   "ptr": 495696,
+   "len": 6,
+   "text": "status"
+  },
+  {
+   "ptr": 495736,
+   "len": 24,
+   "text": "/run/systemd/sessions/{}"
+  },
+  {
+   "ptr": 495952,
+   "len": 7,
+   "text": "session"
+  },
+  {
+   "ptr": 495992,
+   "len": 31,
+   "text": "/proc/sys/kernel/random/boot_id"
+  },
+  {
+   "ptr": 496256,
+   "len": 4,
+   "text": "boot"
+  },
+  {
+   "ptr": 496288,
+   "len": 15,
+   "text": "/etc/machine-id"
+  },
+  {
+   "ptr": 496456,
+   "len": 7,
+   "text": "machine"
+  },
+  {
+   "ptr": 496496,
+   "len": 26,
+   "text": "/proc/sys/kernel/osrelease"
+  },
+  {
+   "ptr": 497200,
+   "len": 7,
+   "text": "release"
+  },
+  {
+   "ptr": 497240,
+   "len": 15,
+   "text": "/etc/os-release"
+  },
+  {
+   "ptr": 497408,
+   "len": 6,
+   "text": "system"
+  },
+  {
+   "ptr": 497448,
+   "len": 13,
+   "text": "/proc/meminfo"
+  },
+  {
+   "ptr": 497600,
+   "len": 6,
+   "text": "memory"
+  },
+  {
+   "ptr": 497640,
+   "len": 13,
+   "text": "/proc/cpuinfo"
+  },
+  {
+   "ptr": 497792,
+   "len": 9,
+   "text": "processor"
+  },
+  {
+   "ptr": 497840,
+   "len": 17,
+   "text": "/proc/self/mounts"
+  },
+  {
+   "ptr": 498016,
+   "len": 6,
+   "text": "mounts"
+  },
+  {
+   "ptr": 498056,
+   "len": 22,
+   "text": "/run/systemd/container"
+  },
+  {
+   "ptr": 498256,
+   "len": 24,
+   "text": "/proc/sys/kernel/tainted"
+  },
+  {
+   "ptr": 498472,
+   "len": 7,
+   "text": "tainted"
+  },
+  {
+   "ptr": 498512,
+   "len": 17,
+   "text": "a|/etc/machine-id"
+  },
+  {
+   "ptr": 498672,
+   "len": 11,
+   "text": "/.dockerenv"
+  },
+  {
+   "ptr": 498848,
+   "len": 18,
+   "text": "/run/.containerenv"
+  },
+  {
+   "ptr": 499024,
+   "len": 6,
+   "text": "podman"
+  },
+  {
+   "ptr": 499064,
+   "len": 14,
+   "text": "/.flatpak-info"
+  },
+  {
+   "ptr": 499216,
+   "len": 7,
+   "text": "flatpak"
+  },
+  {
+   "ptr": 499256,
+   "len": 16,
+   "text": "z|/etc/localtime"
+  },
+  {
+   "ptr": 499312,
+   "len": 8,
+   "text": "/dev/kvm"
+  },
+  {
+   "ptr": 499624,
+   "len": 8,
+   "text": "internal"
+  },
+  {
+   "ptr": 499664,
+   "len": 3,
+   "text": "eDP"
+  },
+  {
+   "ptr": 499696,
+   "len": 4,
+   "text": "LVDS"
+  },
+  {
+   "ptr": 499728,
+   "len": 3,
+   "text": "DSI"
+  },
+  {
+   "ptr": 499760,
+   "len": 4,
+   "text": "hdmi"
+  },
+  {
+   "ptr": 499792,
+   "len": 4,
+   "text": "HDMI"
+  },
+  {
+   "ptr": 499824,
+   "len": 11,
+   "text": "displayport"
+  },
+  {
+   "ptr": 499904,
+   "len": 3,
+   "text": "dvi"
+  },
+  {
+   "ptr": 499936,
+   "len": 3,
+   "text": "DVI"
+  },
+  {
+   "ptr": 499968,
+   "len": 3,
+   "text": "vga"
+  },
+  {
+   "ptr": 500000,
+   "len": 3,
+   "text": "VGA"
+  },
+  {
+   "ptr": 500032,
+   "len": 3,
+   "text": "usb"
+  },
+  {
+   "ptr": 500064,
+   "len": 3,
+   "text": "USB"
+  },
+  {
+   "ptr": 500096,
+   "len": 7,
+   "text": "virtual"
+  },
+  {
+   "ptr": 500136,
+   "len": 7,
+   "text": "Virtual"
+  },
+  {
+   "ptr": 500352,
+   "len": 24,
+   "text": "/proc/driver/nvidia/gpus"
+  },
+  {
+   "ptr": 500904,
+   "len": 20,
+   "text": "/System/Volumes/Data"
+  },
+  {
+   "ptr": 501512,
+   "len": 22,
+   "text": "sysctl.proc_translated"
+  },
+  {
+   "ptr": 501744,
+   "len": 10,
+   "text": "translated"
+  },
+  {
+   "ptr": 501792,
+   "len": 13,
+   "text": "kern.boottime"
+  },
+  {
+   "ptr": 501944,
+   "len": 7,
+   "text": "started"
+  },
+  {
+   "ptr": 501984,
+   "len": 13,
+   "text": "kern.hostname"
+  },
+  {
+   "ptr": 502136,
+   "len": 13,
+   "text": "kern.bootargs"
+  },
+  {
+   "ptr": 502288,
+   "len": 7,
+   "text": "options"
+  },
+  {
+   "ptr": 502328,
+   "len": 21,
+   "text": "kern.osproductversion"
+  },
+  {
+   "ptr": 502528,
+   "len": 7,
+   "text": "version"
+  },
+  {
+   "ptr": 502568,
+   "len": 24,
+   "text": "machdep.cpu.brand_string"
+  },
+  {
+   "ptr": 502784,
+   "len": 5,
+   "text": "brand"
+  },
+  {
+   "ptr": 502824,
+   "len": 13,
+   "text": "hw.logicalcpu"
+  },
+  {
+   "ptr": 502976,
+   "len": 7,
+   "text": "threads"
+  },
+  {
+   "ptr": 503016,
+   "len": 10,
+   "text": "hw.memsize"
+  },
+  {
+   "ptr": 503144,
+   "len": 20,
+   "text": "kern.bootsessionuuid"
+  },
+  {
+   "ptr": 503336,
+   "len": 8,
+   "text": "hw.model"
+  },
+  {
+   "ptr": 503456,
+   "len": 5,
+   "text": "model"
+  },
+  {
+   "ptr": 503496,
+   "len": 9,
+   "text": "hw.target"
+  },
+  {
+   "ptr": 503624,
+   "len": 6,
+   "text": "target"
+  },
+  {
+   "ptr": 503664,
+   "len": 19,
+   "text": "kern.hv_vmm_present"
+  },
+  {
+   "ptr": 503856,
+   "len": 5,
+   "text": "guest"
+  },
+  {
+   "ptr": 503896,
+   "len": 15,
+   "text": "kern.hv_support"
+  },
+  {
+   "ptr": 504064,
+   "len": 12,
+   "text": "hw.cpufamily"
+  },
+  {
+   "ptr": 504208,
+   "len": 6,
+   "text": "family"
+  },
+  {
+   "ptr": 504248,
+   "len": 14,
+   "text": "hw.physicalcpu"
+  },
+  {
+   "ptr": 504400,
+   "len": 5,
+   "text": "cores"
+  },
+  {
+   "ptr": 504440,
+   "len": 14,
+   "text": "hw.tbfrequency"
+  },
+  {
+   "ptr": 504592,
+   "len": 5,
+   "text": "timer"
+  },
+  {
+   "ptr": 504808,
+   "len": 12,
+   "text": "hw.perflevel"
+  },
+  {
+   "ptr": 504928,
+   "len": 12,
+   "text": ".physicalcpu"
+  },
+  {
+   "ptr": 506472,
+   "len": 14,
+   "text": "IOPlatformUUID"
+  },
+  {
+   "ptr": 506528,
+   "len": 22,
+   "text": "IOPlatformSerialNumber"
+  },
+  {
+   "ptr": 506600,
+   "len": 8,
+   "text": "board-id"
+  },
+  {
+   "ptr": 506640,
+   "len": 17,
+   "text": "mlb-serial-number"
+  },
+  {
+   "ptr": 506704,
+   "len": 11,
+   "text": "region-info"
+  },
+  {
+   "ptr": 506928,
+   "len": 25,
+   "text": "i|IOPlatformExpertDevice|"
+  },
+  {
+   "ptr": 507984,
+   "len": 16,
+   "text": "BatteryInstalled"
+  },
+  {
+   "ptr": 508040,
+   "len": 10,
+   "text": "CycleCount"
+  },
+  {
+   "ptr": 508088,
+   "len": 14,
+   "text": "DesignCapacity"
+  },
+  {
+   "ptr": 508144,
+   "len": 19,
+   "text": "AppleRawMaxCapacity"
+  },
+  {
+   "ptr": 508208,
+   "len": 6,
+   "text": "Serial"
+  },
+  {
+   "ptr": 508424,
+   "len": 20,
+   "text": "i|AppleSmartBattery|"
+  },
+  {
+   "ptr": 509336,
+   "len": 7,
+   "text": "chip-id"
+  },
+  {
+   "ptr": 509376,
+   "len": 14,
+   "text": "unique-chip-id"
+  },
+  {
+   "ptr": 509432,
+   "len": 23,
+   "text": "system-firmware-version"
+  },
+  {
+   "ptr": 509648,
+   "len": 23,
+   "text": "o|IODeviceTree:/chosen|"
+  },
+  {
+   "ptr": 510456,
+   "len": 11,
+   "text": "secure-boot"
+  },
+  {
+   "ptr": 510680,
+   "len": 11,
+   "text": "secure_boot"
+  },
+  {
+   "ptr": 510728,
+   "len": 30,
+   "text": "effective-production-status-ap"
+  },
+  {
+   "ptr": 511072,
+   "len": 10,
+   "text": "production"
+  },
+  {
+   "ptr": 511120,
+   "len": 26,
+   "text": "effective-security-mode-ap"
+  },
+  {
+   "ptr": 511440,
+   "len": 6,
+   "text": "secure"
+  },
+  {
+   "ptr": 511480,
+   "len": 31,
+   "text": "effective-production-status-sep"
+  },
+  {
+   "ptr": 511824,
+   "len": 18,
+   "text": "enclave_production"
+  },
+  {
+   "ptr": 511888,
+   "len": 27,
+   "text": "effective-security-mode-sep"
+  },
+  {
+   "ptr": 512208,
+   "len": 14,
+   "text": "enclave_secure"
+  },
+  {
+   "ptr": 512264,
+   "len": 19,
+   "text": "allow-ecid-mismatch"
+  },
+  {
+   "ptr": 512536,
+   "len": 8,
+   "text": "any_chip"
+  },
+  {
+   "ptr": 512576,
+   "len": 29,
+   "text": "mix-n-match-prevention-status"
+  },
+  {
+   "ptr": 512904,
+   "len": 9,
+   "text": "mix_guard"
+  },
+  {
+   "ptr": 513000,
+   "len": 11,
+   "text": "AppleLocale"
+  },
+  {
+   "ptr": 513048,
+   "len": 14,
+   "text": "AppleLanguages"
+  },
+  {
+   "ptr": 513232,
+   "len": 28,
+   "text": "g|CFPreferencesCopyAppValue|"
+  },
+  {
+   "ptr": 513408,
+   "len": 29,
+   "text": "|kCFPreferencesAnyApplication"
+  },
+  {
+   "ptr": 513960,
+   "len": 24,
+   "text": "CGSSessionScreenIsLocked"
+  },
+  {
+   "ptr": 514032,
+   "len": 23,
+   "text": "kCGSSessionOnConsoleKey"
+  },
+  {
+   "ptr": 514232,
+   "len": 46,
+   "text": "e|CoreGraphics/CGSessionCopyCurrentDictionary|"
+  },
+  {
+   "ptr": 514992,
+   "len": 44,
+   "text": "J|IOPCIDevice|class-code,vendor-id,device-id"
+  },
+  {
+   "ptr": 515104,
+   "len": 26,
+   "text": "J|AGXAccelerator|vendor-id"
+  },
+  {
+   "ptr": 515184,
+   "len": 25,
+   "text": "i|IOHIDSystem|HIDIdleTime"
+  },
+  {
+   "ptr": 515264,
+   "len": 17,
+   "text": "ExternalConnected"
+  },
+  {
+   "ptr": 515520,
+   "len": 10,
+   "text": "f|time|0|0"
+  },
+  {
+   "ptr": 515568,
+   "len": 11,
+   "text": "f|getuid||0"
+  },
+  {
+   "ptr": 515680,
+   "len": 29,
+   "text": "h|proc_pidpath|g,b0,4096|4096"
+  },
+  {
+   "ptr": 515768,
+   "len": 18,
+   "text": "r|/etc/resolv.conf"
+  },
+  {
+   "ptr": 515896,
+   "len": 50,
+   "text": "r|/System/Library/CoreServices/SystemVersion.plist"
+  },
+  {
+   "ptr": 516176,
+   "len": 49,
+   "text": "q|DeviceCheck/DCDevice|currentDevice|isSupported|"
+  },
+  {
+   "ptr": 516400,
+   "len": 26,
+   "text": "|NSURLVolumeIsEncryptedKey"
+  },
+  {
+   "ptr": 516592,
+   "len": 59,
+   "text": "l|/Library/Preferences/com.apple.FindMyMac.plist|FMMEnabled"
+  },
+  {
+   "ptr": 516864,
+   "len": 23,
+   "text": "com.apple.screensharing"
+  },
+  {
+   "ptr": 516936,
+   "len": 55,
+   "text": "l|/private/var/db/com.apple.xpc.launchd/disabled.plist|"
+  },
+  {
+   "ptr": 517424,
+   "len": 7,
+   "text": "desktop"
+  },
+  {
+   "ptr": 517464,
+   "len": 16,
+   "text": "com.openssh.sshd"
+  },
+  {
+   "ptr": 518000,
+   "len": 11,
+   "text": "RecordFound"
+  },
+  {
+   "ptr": 518520,
+   "len": 6,
+   "text": "record"
+  },
+  {
+   "ptr": 518560,
+   "len": 16,
+   "text": "ProfileInstalled"
+  },
+  {
+   "ptr": 518968,
+   "len": 7,
+   "text": "profile"
+  },
+  {
+   "ptr": 519008,
+   "len": 18,
+   "text": "NoActivationRecord"
+  },
+  {
+   "ptr": 519424,
+   "len": 9,
+   "text": "no_record"
+  },
+  {
+   "ptr": 519632,
+   "len": 9,
+   "text": "directory"
+  },
+  {
+   "ptr": 519856,
+   "len": 44,
+   "text": "n|Security/SecTrustSettingsCopyCertificates|"
+  },
+  {
+   "ptr": 520104,
+   "len": 3,
+   "text": ",b0"
+  },
+  {
+   "ptr": 520496,
+   "len": 43,
+   "text": "f|ApplicationServices/AXIsProcessTrusted||0"
+  },
+  {
+   "ptr": 520608,
+   "len": 48,
+   "text": "f|CoreGraphics/CGPreflightScreenCaptureAccess||0"
+  },
+  {
+   "ptr": 520728,
+   "len": 28,
+   "text": "f|IOKit/IOHIDCheckAccess|1|0"
+  },
+  {
+   "ptr": 520880,
+   "len": 18,
+   "text": "h|csops|g,0,b0,4|4"
+  },
+  {
+   "ptr": 520944,
+   "len": 21,
+   "text": "h|csops|g,14,b0,64|64"
+  },
+  {
+   "ptr": 521240,
+   "len": 43,
+   "text": "f|VideoToolbox/VTIsHardwareDecodeSupported|"
+  },
+  {
+   "ptr": 521680,
+   "len": 4,
+   "text": "h264"
+  },
+  {
+   "ptr": 522008,
+   "len": 4,
+   "text": "hevc"
+  },
+  {
+   "ptr": 522336,
+   "len": 3,
+   "text": "av1"
+  },
+  {
+   "ptr": 522664,
+   "len": 6,
+   "text": "prores"
+  },
+  {
+   "ptr": 522704,
+   "len": 6,
+   "text": "Device"
+  },
+  {
+   "ptr": 522744,
+   "len": 12,
+   "text": "Product Name"
+  },
+  {
+   "ptr": 523064,
+   "len": 17,
+   "text": " Characteristics|"
+  },
+  {
+   "ptr": 523512,
+   "len": 13,
+   "text": "Serial Number"
+  },
+  {
+   "ptr": 524160,
+   "len": 8,
+   "text": "Protocol"
+  },
+  {
+   "ptr": 524200,
+   "len": 21,
+   "text": "Physical Interconnect"
+  },
+  {
+   "ptr": 525264,
+   "len": 33,
+   "text": "a|/private/var/db/.AppleSetupDone"
+  },
+  {
+   "ptr": 525360,
+   "len": 28,
+   "text": "f|csr_get_active_config|b0|4"
+  },
+  {
+   "ptr": 525440,
+   "len": 25,
+   "text": "f|mbr_uid_to_uuid|g,b0|16"
+  },
+  {
+   "ptr": 527536,
+   "len": 39,
+   "text": "y|SecAssessmentControl|g,b0,0|ui-status"
+  },
+  {
+   "ptr": 527792,
+   "len": 22,
+   "text": "x|com.apple.quarantine"
+  },
+  {
+   "ptr": 528480,
+   "len": 48,
+   "text": "f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528"
+  },
+  {
+   "ptr": 528600,
+   "len": 6,
+   "text": "routes"
+  },
+  {
+   "ptr": 528640,
+   "len": 44,
+   "text": "f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528"
+  },
+  {
+   "ptr": 528752,
+   "len": 10,
+   "text": "neighbours"
+  },
+  {
+   "ptr": 528880,
+   "len": 17,
+   "text": "r|/proc/net/route"
+  },
+  {
+   "ptr": 528944,
+   "len": 15,
+   "text": "r|/proc/net/arp"
+  },
+  {
+   "ptr": 529000,
+   "len": 44,
+   "text": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+  },
+  {
+   "ptr": 529112,
+   "len": 32,
+   "text": "SYSTEM\\CurrentControlSet\\Control"
+  },
+  {
+   "ptr": 529200,
+   "len": 33,
+   "text": "SYSTEM\\CurrentControlSet\\Services"
+  },
+  {
+   "ptr": 529992,
+   "len": 31,
+   "text": "kernel32|GetSystemFirmwareTable"
+  },
+  {
+   "ptr": 530160,
+   "len": 11,
+   "text": ",0,b0,65536"
+  },
+  {
+   "ptr": 531600,
+   "len": 8,
+   "text": ",b0,1024"
+  },
+  {
+   "ptr": 532840,
+   "len": 33,
+   "text": "kernel32|EnumSystemFirmwareTables"
+  },
+  {
+   "ptr": 534072,
+   "len": 24,
+   "text": "kernel32|GetFirmwareType"
+  },
+  {
+   "ptr": 534824,
+   "len": 43,
+   "text": "kernel32|GetPhysicallyInstalledSystemMemory"
+  },
+  {
+   "ptr": 535896,
+   "len": 29,
+   "text": "kernel32|GlobalMemoryStatusEx"
+  },
+  {
+   "ptr": 536760,
+   "len": 32,
+   "text": "kernel32|GetActiveProcessorCount"
+  },
+  {
+   "ptr": 536848,
+   "len": 5,
+   "text": "65535"
+  },
+  {
+   "ptr": 537704,
+   "len": 41,
+   "text": "kernel32|GetLogicalProcessorInformationEx"
+  },
+  {
+   "ptr": 537816,
+   "len": 7,
+   "text": "0,b8,b0"
+  },
+  {
+   "ptr": 537856,
+   "len": 5,
+   "text": "65528"
+  },
+  {
+   "ptr": 538936,
+   "len": 27,
+   "text": "powrprof|GetPwrCapabilities"
+  },
+  {
+   "ptr": 539744,
+   "len": 37,
+   "text": "powrprof|PowerDeterminePlatformRoleEx"
+  },
+  {
+   "ptr": 540720,
+   "len": 22,
+   "text": "tbs|Tbsi_GetDeviceInfo"
+  },
+  {
+   "ptr": 540792,
+   "len": 5,
+   "text": "16,b0"
+  },
+  {
+   "ptr": 541504,
+   "len": 48,
+   "text": "mdmregistration|IsDeviceRegisteredWithManagement"
+  },
+  {
+   "ptr": 541624,
+   "len": 6,
+   "text": "b0,0,0"
+  },
+  {
+   "ptr": 542744,
+   "len": 23,
+   "text": "winmm|waveOutGetNumDevs"
+  },
+  {
+   "ptr": 543440,
+   "len": 30,
+   "text": "ntdll|NtQuerySystemInformation"
+  },
+  {
+   "ptr": 543576,
+   "len": 4,
+   "text": ",b0,"
+  },
+  {
+   "ptr": 550336,
+   "len": 33,
+   "text": "Security-SPP-ActivationResetCount"
+  },
+  {
+   "ptr": 550432,
+   "len": 32,
+   "text": "slc|SLGetWindowsInformationDWORD"
+  },
+  {
+   "ptr": 550520,
+   "len": 5,
+   "text": "b8,b0"
+  },
+  {
+   "ptr": 553888,
+   "len": 5,
+   "text": "index"
+  },
+  {
+   "ptr": 609112,
+   "len": 17,
+   "text": "x0000000000000000"
+  },
+  {
+   "ptr": 611248,
+   "len": 22,
+   "text": "slwga|SLIsGenuineLocal"
+  },
+  {
+   "ptr": 611320,
+   "len": 7,
+   "text": "b8,b0,0"
+  },
+  {
+   "ptr": 611360,
+   "len": 32,
+   "text": "3427c95582d6714d983ed6ec3f16059f"
+  },
+  {
+   "ptr": 612808,
+   "len": 16,
+   "text": "0101000000000005"
+  },
+  {
+   "ptr": 612920,
+   "len": 6,
+   "text": "000000"
+  },
+  {
+   "ptr": 613024,
+   "len": 29,
+   "text": "advapi32|CheckTokenMembership"
+  },
+  {
+   "ptr": 614288,
+   "len": 7,
+   "text": "network"
+  },
+  {
+   "ptr": 615656,
+   "len": 5,
+   "text": "batch"
+  },
+  {
+   "ptr": 617024,
+   "len": 11,
+   "text": "interactive"
+  },
+  {
+   "ptr": 619728,
+   "len": 6,
+   "text": "remote"
+  },
+  {
+   "ptr": 621096,
+   "len": 13,
+   "text": "local_account"
+  },
+  {
+   "ptr": 621152,
+   "len": 24,
+   "text": "010100000000000201000000"
+  },
+  {
+   "ptr": 622400,
+   "len": 7,
+   "text": "console"
+  },
+  {
+   "ptr": 622472,
+   "len": 24,
+   "text": "010200000000000540000000"
+  },
+  {
+   "ptr": 623936,
+   "len": 17,
+   "text": "microsoft_account"
+  },
+  {
+   "ptr": 625424,
+   "len": 13,
+   "text": "cloud_account"
+  },
+  {
+   "ptr": 625480,
+   "len": 36,
+   "text": "kernel32|GetCurrentPackageFamilyName"
+  },
+  {
+   "ptr": 625576,
+   "len": 5,
+   "text": "b0,b8"
+  },
+  {
+   "ptr": 625616,
+   "len": 3,
+   "text": "128"
+  },
+  {
+   "ptr": 626552,
+   "len": 34,
+   "text": "kernel32|IsProcessorFeaturePresent"
+  },
+  {
+   "ptr": 629408,
+   "len": 36,
+   "text": "h|kernel32|IsWow64Process2|g,b0,b4|8"
+  },
+  {
+   "ptr": 629504,
+   "len": 25,
+   "text": "iphlpapi|GetNetworkParams"
+  },
+  {
+   "ptr": 629584,
+   "len": 4,
+   "text": "2048"
+  },
+  {
+   "ptr": 630360,
+   "len": 23,
+   "text": "iphlpapi|GetIpAddrTable"
+  },
+  {
+   "ptr": 631480,
+   "len": 26,
+   "text": "user32|EnumDisplayDevicesW"
+  },
+  {
+   "ptr": 631640,
+   "len": 5,
+   "text": ",b0,0"
+  },
+  {
+   "ptr": 631712,
+   "len": 3,
+   "text": "840"
+  },
+  {
+   "ptr": 640584,
+   "len": 21,
+   "text": "\\Video\\|DriverVersion"
+  },
+  {
+   "ptr": 640784,
+   "len": 23,
+   "text": "kernel32|GetTickCount64"
+  },
+  {
+   "ptr": 641480,
+   "len": 23,
+   "text": "user32|GetLastInputInfo"
+  },
+  {
+   "ptr": 642224,
+   "len": 33,
+   "text": "kernel32|GetUserDefaultLocaleName"
+  },
+  {
+   "ptr": 642320,
+   "len": 5,
+   "text": "b0,85"
+  },
+  {
+   "ptr": 643216,
+   "len": 24,
+   "text": "kernel32|GetLocaleInfoEx"
+  }
+ ],
+ "full_tables": [
+  "data/strings-classified.tsv",
+  "data/string-objects.json",
+  "data/shift8-decoded.tsv"
+ ]
+}

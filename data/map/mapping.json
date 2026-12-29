@@ -1,0 +1,2199 @@
+{
+ "baseline_v": 50,
+ "baseline_e": 78,
+ "asks": 146,
+ "mapping": [
+  {
+   "ask_index": 0,
+   "ask": "c|2147483650",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 1,
+   "ask": "c|1",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "31e20a92",
+     "base": "<absent>",
+     "mut": false
+    },
+    {
+     "field": "385a8c30",
+     "base": "<absent>",
+     "mut": "arm64"
+    },
+    {
+     "field": "5971dbec",
+     "base": "<absent>",
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "31e20a92",
+     "385a8c30",
+     "5971dbec",
+     "65ae4620",
+     "66be07c5",
+     "987d948a",
+     "c5e65da8"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 2,
+   "ask": "a|",
+   "ask_arg": "~",
+   "dependent_fields": [
+    {
+     "field": "2c12cf90",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "2c12cf90"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 3,
+   "ask": "a|",
+   "ask_arg": "/tmp",
+   "dependent_fields": [
+    {
+     "field": "02f7efb5",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "02f7efb5"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 4,
+   "ask": "E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "0ffc4a72",
+     "base": "<absent>",
+     "mut": []
+    },
+    {
+     "field": "70bad6a0",
+     "base": "<absent>",
+     "mut": "other"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "0ffc4a72",
+     "70bad6a0"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 5,
+   "ask": "f|iphlpapi|GetNetworkParams|b8,b0|2056|2048",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "b0b3de8d",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "e1187106",
+     "base": "other",
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "b0b3de8d",
+     "e1187106"
+    ]
+   }
+  },
+  {
+   "ask_index": 6,
+   "ask": "A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0",
+   "ask_arg": "89168",
+   "dependent_fields": [
+    {
+     "field": "e9a9114d",
+     "base": "<absent>",
+     "mut": []
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "e9a9114d"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 7,
+   "ask": "j",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 8,
+   "ask": "b",
+   "ask_arg": "~",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 9,
+   "ask": "g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "5d54908e",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "5e833d80",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "6bb10416",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "99b70ae5",
+     "base": false,
+     "mut": "<absent>"
+    },
+    {
+     "field": "9b13ec55",
+     "base": 0,
+     "mut": "<absent>"
+    },
+    {
+     "field": "b82b010d",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "5d54908e",
+     "5e833d80",
+     "6bb10416",
+     "99b70ae5",
+     "9b13ec55",
+     "b82b010d"
+    ]
+   }
+  },
+  {
+   "ask_index": 10,
+   "ask": "f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "5d54908e",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "5e833d80",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "6bb10416",
+     "base": [],
+     "mut": "<absent>"
+    },
+    {
+     "field": "b82b010d",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "5d54908e",
+     "5e833d80",
+     "6bb10416",
+     "b82b010d"
+    ]
+   }
+  },
+  {
+   "ask_index": 11,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMajorVersionNumber",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "639c0510",
+     "base": "NaN.NaN.?",
+     "mut": "0.NaN.?"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 12,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentMinorVersionNumber",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "639c0510",
+     "base": "NaN.NaN.?",
+     "mut": "NaN.0.?"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 13,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|CurrentBuildNumber",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "639c0510",
+     "base": "NaN.NaN.?",
+     "mut": "NaN.NaN."
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 14,
+   "ask": "f|kernel32|GetActiveProcessorCount|65535|0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "7de68095",
+     "base": 0,
+     "mut": 1414415699
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 15,
+   "ask": "f|kernel32|GlobalMemoryStatusEx|b0|64|64",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "07216db7",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "07216db7"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 16,
+   "ask": "n",
+   "ask_arg": "89168",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 17,
+   "ask": "h|kernel32|CheckRemoteDebuggerPresent|g,b0|4",
+   "ask_arg": "89168",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 18,
+   "ask": "v|SOFTWARE\\Microsoft\\Cryptography|MachineGuid",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 19,
+   "ask": "f|ntdll|NtQuerySystemInformation|3,b0,48,0|48|48",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 20,
+   "ask": "f|kernel32|GetSystemFirmwareTable|1381190978,0,b0,65536|65536|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 21,
+   "ask": "f|kernel32|GetLogicalProcessorInformationEx|0,b8,b0|65536|65528",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "fc150904",
+     "base": "<absent>",
+     "mut": [
+      9
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "fc150904"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 22,
+   "ask": "d|2954240",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "d41c150b",
+     "base": "<absent>",
+     "mut": "other"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "0ac409d4",
+     "2c4ff32f",
+     "d41c150b"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 23,
+   "ask": "s",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "ac03ec89",
+     "base": "<absent>",
+     "mut": "347af914b4449532a0b564ed7f4c344ebd171a8b7a58aea4a1763d1b1c400b6a"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "ac03ec89"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 24,
+   "ask": "f|powrprof|GetPwrCapabilities|b0|128|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "632aa6de",
+     "base": "<absent>",
+     "mut": [
+      "power_button"
+     ]
+    },
+    {
+     "field": "da45651c",
+     "base": "<absent>",
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "632aa6de",
+     "da45651c"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 25,
+   "ask": "m",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "275f79c4",
+     "base": "<absent>",
+     "mut": []
+    },
+    {
+     "field": "47bb2f76",
+     "base": "<absent>",
+     "mut": []
+    },
+    {
+     "field": "b1f9b890",
+     "base": "<absent>",
+     "mut": []
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "275f79c4",
+     "47bb2f76",
+     "b1f9b890"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 26,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallDate",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "932830b3",
+     "base": "<absent>",
+     "mut": -3234576
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "932830b3"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 27,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State|UEFISecureBootEnabled",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "17e684f0",
+     "base": true,
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 28,
+   "ask": "f|user32|GetSystemMetrics|4096|0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "7ea8b77a",
+     "base": false,
+     "mut": true
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 29,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon|AutoAdminLogon",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 30,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|EditionID",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 31,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|InstallationType",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 32,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|ProductId",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 33,
+   "ask": "f|kernel32|EnumSystemFirmwareTables|1094930505,b0,1024|1024|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 34,
+   "ask": "f|kernel32|GetSystemFirmwareTable|1094930505,1346584902,b0,1024|1024|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 35,
+   "ask": "f|kernel32|GetFirmwareType|b0|4|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "68a9fb7f",
+     "base": "<absent>",
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "68a9fb7f"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 36,
+   "ask": "f|tbs|Tbsi_GetDeviceInfo|16,b0|16|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "fd20a411",
+     "base": 0,
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "fd20a411"
+    ]
+   }
+  },
+  {
+   "ask_index": 37,
+   "ask": "p|PCP_PLATFORM_TYPE",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [
+     "52898117",
+     "c03bc5fb"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 38,
+   "ask": "p|PCP_EKPUB",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "9717e2b2",
+     "base": "<absent>",
+     "mut": "1ef36538232b0a22531faa8b97ab6d621a069e7d7568f325b156733c11d775a2"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "9717e2b2"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 39,
+   "ask": "w|Windows.System.Profile.SystemIdentification",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "28ffb772",
+     "base": "<absent>",
+     "mut": "bb8ebb321a911e479ef7b70594fee1e7df73e3aac161d8cb6e710e87d0fa87d2"
+    },
+    {
+     "field": "e18e6625",
+     "base": "<absent>",
+     "mut": "none"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "28ffb772",
+     "e18e6625"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 40,
+   "ask": "u",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "de6219b6",
+     "base": "<absent>",
+     "mut": "149d70ac29d0d35341e32ba412ba972744022c332623f1d2cab7579e3c414d0f"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "de6219b6"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 41,
+   "ask": "f|ntdll|NtQuerySystemInformation|103,b0,8,0|8|8",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 42,
+   "ask": "f|ntdll|NtQuerySystemInformation|35,b0,2,0|2|2",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 43,
+   "ask": "f|ntdll|NtQuerySystemInformation|165,b0,16,0|16|16",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 44,
+   "ask": "f|user32|GetSystemMetrics|8193|0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "344b78d4",
+     "base": false,
+     "mut": true
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 45,
+   "ask": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,16,b0,b8|WTSFreeMemory|2|0",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 46,
+   "ask": "g|netapi32|NetGetJoinInformation|0,b0,b8|NetApiBufferFree|0|0",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "ec9a049b",
+     "base": false,
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "ec9a049b"
+    ]
+   }
+  },
+  {
+   "ask_index": 47,
+   "ask": "g|netapi32|NetGetAadJoinInformation|0,b0|NetFreeAadJoinInformation|4|0",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 48,
+   "ask": "f|mdmregistration|IsDeviceRegisteredWithManagement|b0,0,0|4|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 49,
+   "ask": "f|kernel32|GetPhysicallyInstalledSystemMemory|b0|8|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 50,
+   "ask": "f|powrprof|PowerDeterminePlatformRoleEx|2|0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "560e9e1c",
+     "base": 0,
+     "mut": 1414415699
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 51,
+   "ask": "f|wscapi|WscGetSecurityProviderHealth|4,b0|4|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "06376ba9",
+     "base": [
+      null,
+      null
+     ],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "06376ba9"
+    ]
+   }
+  },
+  {
+   "ask_index": 52,
+   "ask": "f|wscapi|WscGetSecurityProviderHealth|1,b0|4|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "06376ba9",
+     "base": [
+      null,
+      null
+     ],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "06376ba9"
+    ]
+   }
+  },
+  {
+   "ask_index": 53,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\CI\\Policy|VerifiedAndReputablePolicyState",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "4cb07c43",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "4cb07c43"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 54,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock|AllowDevelopmentWithoutDevLicense",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "99a80c5c",
+     "base": true,
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 55,
+   "ask": "k|SYSTEM\\HardwareConfig",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 56,
+   "ask": "k|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 57,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters|BootId",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "a0a6a84b",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "a0a6a84b"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 58,
+   "ask": "k|SOFTWARE\\Microsoft\\Virtual Machine\\Guest\\Parameters",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 59,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\VMTools",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 60,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\vm3dmp",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 61,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\VBoxGuest",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 62,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\QEMU-GA",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 63,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\viostor",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 64,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\netkvm",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 65,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\prl_tg",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 66,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\prl_fs",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 67,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\xenbus",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 68,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\xenevtchn",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 69,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\AWSNVMe",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 70,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\ena",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 71,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\GCEAgent",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 72,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\WindowsAzureGuestAgent",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "176f9a08",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "176f9a08"
+    ]
+   }
+  },
+  {
+   "ask_index": 73,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\frxsvc",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 74,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\BrokerAgent",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "c8437475",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "c8437475"
+    ]
+   }
+  },
+  {
+   "ask_index": 75,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\ctxProfile",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 76,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\WSNM",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "c8437475",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "c8437475"
+    ]
+   }
+  },
+  {
+   "ask_index": 77,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Services\\svservice",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 78,
+   "ask": "e|ntdll|wine_get_version",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 79,
+   "ask": "f|winmm|waveOutGetNumDevs||0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "08b4de53",
+     "base": 0,
+     "mut": 1414415699
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 80,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Nls\\Language|InstallLanguage",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 81,
+   "ask": "v|HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0|Update Revision",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "2b7b59d6",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "2b7b59d6"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 82,
+   "ask": "p|PCP_SRKPUB",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "d4d39952",
+     "base": "<absent>",
+     "mut": "e7d552c10974a1e4f8fed3dde132666280d8e32db7bffcc45c87d9fae858e197"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "d4d39952"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 83,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|DigitalProductId4",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 84,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform|KeyManagementServiceName",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 85,
+   "ask": "f|slwga|SLIsGenuineLocal|b8,b0,0|128|x00000000000000003427c95582d6714d983ed6ec3f16059f",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "f6c061a4",
+     "base": 0,
+     "mut": 88
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 86,
+   "ask": "f|slc|SLGetWindowsInformationDWORD|b8,b0|128|x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "e037bc28",
+     "base": 0,
+     "mut": 88
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 87,
+   "ask": "v|SYSTEM\\Setup|CloneTag",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 88,
+   "ask": "k|SYSTEM\\Setup",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 89,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Signature Updates|SignaturesLastUpdated",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 90,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender|IsServiceRunning",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "1d7b5c00",
+     "base": [
+      "running",
+      "passive",
+      "unwatched"
+     ],
+     "mut": [
+      "passive",
+      "unwatched"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 91,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender|PassiveMode",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "1d7b5c00",
+     "base": [
+      "running",
+      "passive",
+      "unwatched"
+     ],
+     "mut": [
+      "running",
+      "unwatched"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 92,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Real-Time Protection|DisableRealtimeMonitoring",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "1d7b5c00",
+     "base": [
+      "running",
+      "passive",
+      "unwatched"
+     ],
+     "mut": [
+      "running",
+      "passive"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 93,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows Defender\\Features|TamperProtection",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 94,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\WinDefend|Start",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 95,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\BitlockerStatus|BootStatus",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "d1da266b",
+     "base": true,
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 96,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|Type",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 97,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters|NtpServer",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 98,
+   "ask": "f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000502000000",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 99,
+   "ask": "v|SOFTWARE\\Microsoft\\SQMClient|MachineId",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 100,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\IDConfigDB\\Hardware Profiles\\0001|HwProfileGuid",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 101,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Control\\CloudDomainJoin\\TenantInfo",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 102,
+   "ask": "v|SOFTWARE\\Microsoft\\WindowsSelfHost\\Applicability|BranchName",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "f4313b5a",
+     "base": true,
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 103,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SharedPC|SharedPCMode",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "80763f2d",
+     "base": [
+      "shared",
+      "portable"
+     ],
+     "mut": [
+      "portable"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 104,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control|PortableOperatingSystem",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "80763f2d",
+     "base": [
+      "shared",
+      "portable"
+     ],
+     "mut": [
+      "shared"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 105,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control|SystemStartOptions",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 106,
+   "ask": "f|ntdll|NtQuerySystemInformation|201,b0,8,0|8|8",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 107,
+   "ask": "f|ntdll|NtQuerySystemInformation|196,b0,4,0|4|4",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 108,
+   "ask": "f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "b77bc7b5",
+     "base": "msix",
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "1fd57406",
+     "b77bc7b5"
+    ]
+   }
+  },
+  {
+   "ask_index": 109,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|BuildLabEx",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "7ed5d8bf",
+     "base": "?+NaN",
+     "mut": "+NaN"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 110,
+   "ask": "v|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion|UBR",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "7ed5d8bf",
+     "base": "?+NaN",
+     "mut": "?+0"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 111,
+   "ask": "f|user32|EnumDisplayDevicesW|0,0,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 112,
+   "ask": "f|user32|EnumDisplayDevicesW|0,1,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 113,
+   "ask": "f|user32|EnumDisplayDevicesW|0,2,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 114,
+   "ask": "f|user32|EnumDisplayDevicesW|0,3,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 115,
+   "ask": "f|user32|EnumDisplayDevicesW|0,4,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 116,
+   "ask": "f|user32|EnumDisplayDevicesW|0,5,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 117,
+   "ask": "f|user32|EnumDisplayDevicesW|0,6,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 118,
+   "ask": "f|user32|EnumDisplayDevicesW|0,7,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 119,
+   "ask": "f|user32|EnumDisplayDevicesW|0,8,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 120,
+   "ask": "f|user32|EnumDisplayDevicesW|0,9,b0,0|840|840",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 121,
+   "ask": "f|kernel32|GetTickCount64||0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "ca48d4d6",
+     "base": 0,
+     "mut": 105915262277428
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 122,
+   "ask": "f|user32|GetLastInputInfo|b0|8|8",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "65f85c4d",
+     "base": "<absent>",
+     "mut": 60
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "65f85c4d"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 123,
+   "ask": "g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,25,b0,b8|WTSFreeMemory|20|0",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "62f1c5de",
+     "base": "<absent>",
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "62f1c5de"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 124,
+   "ask": "f|kernel32|GetUserDefaultLocaleName|b0,85|170|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "baa0854c",
+     "base": "<absent>",
+     "mut": "X"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "baa0854c"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 125,
+   "ask": "f|kernel32|GetLocaleInfoEx|0,90,b0,9|18|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "9bcfb38e",
+     "base": "<absent>",
+     "mut": "X"
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "9bcfb38e"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 126,
+   "ask": "U|Control Panel\\International\\User Profile|Languages",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "0b9559ed",
+     "base": [],
+     "mut": [
+      "SN16X"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 127,
+   "ask": "f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [
+     "54c9f9a2"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 128,
+   "ask": "f|kernel32|GetSystemPowerStatus|b0|12|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "9137d05d",
+     "base": "<absent>",
+     "mut": false
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "9137d05d"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 129,
+   "ask": "f|advapi32|GetTokenInformation|-4,20,b0,4,b8|16|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "e895e027",
+     "base": "<absent>",
+     "mut": true
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "e895e027"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 130,
+   "ask": "r",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "7b00de5c",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "7b00de5c"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 131,
+   "ask": "o",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "2d647c9f",
+     "base": "<absent>",
+     "mut": true
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "2d647c9f"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 132,
+   "ask": "y",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "0f62b19b",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "0f62b19b"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 133,
+   "ask": "f|kernel32|IsProcessorFeaturePresent|21|0|",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "5971dbec",
+     "base": "<absent>",
+     "mut": true
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "5971dbec"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 134,
+   "ask": "t|cfgmgr32|CM_Get_Device_Interface_ListW|x541e6372a478d011bcf700aa00b7b32a|2703424|2703428|0",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 135,
+   "ask": "k|SYSTEM\\CurrentControlSet\\Enum\\BTH",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 136,
+   "ask": "l|SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "300d5d89",
+     "base": "8ecae0cce55ad55a149ae211f7d8171201f22514914d61807248acf0185c6e7c",
+     "mut": "c1192b9903cd11ce92c186de397de1c2719da03d850d1c046fb3f6552d846727"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 137,
+   "ask": "i",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "0f8c09dc",
+     "base": "<absent>",
+     "mut": 0
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "0f8c09dc",
+     "2a73b002"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 138,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Control\\Terminal Server|fDenyTSConnections",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "ec32c31b",
+     "base": [],
+     "mut": [
+      "desktop"
+     ]
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 139,
+   "ask": "v|SYSTEM\\CurrentControlSet\\Services\\sshd|Start",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 140,
+   "ask": "M",
+   "ask_arg": "89168",
+   "dependent_fields": [
+    {
+     "field": "d0c98dcf",
+     "base": "<absent>",
+     "mut": []
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "d0c98dcf"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 141,
+   "ask": "f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "85f41fd3"
+    ]
+   }
+  },
+  {
+   "ask_index": 142,
+   "ask": "f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528",
+   "ask_arg": "",
+   "dependent_fields": [],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "85f41fd3"
+    ]
+   }
+  },
+  {
+   "ask_index": 143,
+   "ask": "P",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "fa8592e5",
+     "base": "<absent>",
+     "mut": []
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "fa8592e5"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 144,
+   "ask": "K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "8fa6928a",
+     "base": "<absent>",
+     "mut": []
+    }
+   ],
+   "error_change": {
+    "cleared": [
+     "8fa6928a"
+    ],
+    "added": []
+   }
+  },
+  {
+   "ask_index": 145,
+   "ask": "f|iphlpapi|GetExtendedTcpTable|b8,b0,0,2,0,0|16392|16384",
+   "ask_arg": "",
+   "dependent_fields": [
+    {
+     "field": "fdcac51e",
+     "base": [],
+     "mut": "<absent>"
+    }
+   ],
+   "error_change": {
+    "cleared": [],
+    "added": [
+     "fdcac51e"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "layer": "L1 plaintext container",
+ "file": "payload/out-20/container.plain.bin",
+ "bytes": 62530,
+ "sha256": "b2629268f9f6020e747c985399cb8ec662d0473ce78454867650da09c4692f35",
+ "descriptor_length_field": 814,
+ "descriptor_bytes": 814,
+ "descriptor_sha256": "382ddf097937deeb97b53c0b6e95d3b89ae5b074ae52e35845d3b0ad389dd554",
+ "wasm_offset": 818,
+ "wasm_bytes": 61712,
+ "wasm_sha256": "1efe5bdff8112c22eb6af7cbac356b2c5585b07c06afbed8757a876b9c7ae896",
+ "wasm_magic_ok": true,
+ "wasm_version": 1,
+ "layout": "u32be(H) || descriptor JSON (H bytes) || program.wasm (rest)"
+}
