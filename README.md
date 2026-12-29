@@ -513,6 +513,7 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 README.md                      <- this report (the only doc you need to read)
 GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
 QA.md                          <- QA record: 44/44 VM checks, 59 proxy tests, reproduction receipts
+docs/                          <- technique map: how it was done (payload, tracing, seal, watchlist, cracking log, QA)
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
 figs.py                        <- regenerates figures/*.png (incl. the Hackthropic banner and layer diagram)
 vm/
