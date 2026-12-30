@@ -33,3 +33,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py
 ./proxy/proxy_ctl.sh test
 shasum -a 256 -c SHA256SUMS
 ```
+
+
+Note: `vm/re_layers.py` (run by the QA layer checks) regenerates `vm/layers/*.json` from a fresh VM run; the memory offsets in `04-memory-strings.json` follow the Node build's heap layout, so on another platform/Node version the regenerated file can show small offset deltas. `verify_all.sh` therefore checks `SHA256SUMS` on the pristine checkout **before** any regeneration.
