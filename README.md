@@ -125,7 +125,7 @@ node vm/hackthropic_vm.mjs --grant "$(node tools/make_grant.mjs 0101…01 1 <tai
 python3 -B vm/re_layers.py                      # run the VM, then decode EVERY layer into vm/layers/*.json
 ```
 
-A 46-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **46/46 passing**.
+A 47-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **47/47 passing**.
 
 ![Hackthropic layers](figures/10-hackthropic-layers.png)
 
@@ -425,7 +425,7 @@ The domain labels are the `ds4-seal` / `ds4-root` strings we had already seen in
 
 ### 6.7 The last step (`device_check_token` + X-Wing HPKE), both payload versions, and the full collection dump
 
-**The network step** (`docs/09-finch-request/`): the wrapper `POST`s to `/api/organizations/{org}/device_check_token` with `sync` bodies (`a:1` request, optional `a:3` interaction, `a:2` final submission; `p:4`, `f:3010`, mode codes `sign_in:2 / launch:4 / grant:5`), parses a `{c,v,u,m,g,k}` response, and the worker seals the VM's wrapped output with **HPKE Base using X-Wing (`0x647a`) · HKDF-SHA256 · AES-256-GCM**, returning `base64url(c[0:2] || enc || ct || c[2:])`. `vm/finch_wrap.py` implements ML-KEM-768 + X-Wing + HKDF/AES-GCM wrap/unwrap in pure Python; `python3 -B vm/finch_wrap.py --self-test` passes 10/10 (reproduces the shipped X-Wing wasm vector, deterministic HPKE vector, tamper/wrong-info rejects). No requests were sent to Anthropic; everything is from the extracted wrapper/worker code (E1) and inference (E2) — exact tables and open items are in `docs/09-finch-request/`.
+**The network step** (`docs/09-finch-request/`): the wrapper `POST`s to `/api/organizations/{org}/device_check_token` with `sync` bodies (`a:1` request, optional `a:3` interaction, `a:2` final submission; `p:4`, `f:3010`, mode codes `sign_in:2 / launch:4 / grant:5`), parses a `{c,v,u,m,g,k}` response, and the worker seals the VM's wrapped output with **HPKE Base using X-Wing (`0x647a`) · HKDF-SHA256 · AES-256-GCM**, returning `base64url(c[0:2] || enc || ct || c[2:])`. `vm/finch_wrap.py` implements ML-KEM-768 + X-Wing + HKDF/AES-GCM wrap/unwrap in pure Python; `python3 -B vm/finch_wrap.py --self-test` passes 10/10 (reproduces the shipped X-Wing wasm vector, deterministic HPKE vector, tamper/wrong-info rejects). No requests were sent to Anthropic; everything is from the extracted wrapper/worker code (E1) and inference (E2) — exact tables and open items are in `docs/09-finch-request/`. The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` (exact `a:1`/`a:3`/`a:2` bodies + hash chain; `--self-test` 11/11, `--dry-run`, opt-in own-session `--send`) are in `docs/11-host-call-and-client/`.
 
 **Both payload versions decode the same way** (`docs/01-payload/`): the older `19.39161.4` container (3 blocks, 191,337 B) authenticates on block 1 with the same published research key and runs through our host with the same baseline numbers as `20.3155.1` (4 blocks, 255,597 B): 146 asks, 439 host calls, v=50, e=78, 8,291 B, byte-identical `report.json`/`return-run.bin`, ask list differing only by the PID argument. Descriptor bytes are identical; wasm differs by 265 bytes (`d74a24a0…` vs `1efe5bdf…`). Both containers share a byte-identical first (non-authenticating) candidate block. Upstream's `20.3155.2` record says the payload was removed from the app (we did not re-run that check).
 
@@ -521,7 +521,7 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 ```
 README.md                      <- this report (the only doc you need to read)
 GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
-QA.md                          <- QA record: 46/46 VM checks, 59 proxy tests, reproduction receipts
+QA.md                          <- QA record: 47/47 VM checks, 59 proxy tests, reproduction receipts
 docs/                          <- technique map: how it was done (payload, tracing, seal, watchlist, cracking log, QA)
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
 figs.py                        <- regenerates figures/*.png (incl. the Hackthropic banner and layer diagram)
@@ -532,6 +532,7 @@ vm/
   watchlist.py                  <- watchlist config extractor, shapes gate, salted-hash/row format, candidate tester
   finch_wrap.py                 <- pure-Python ML-KEM-768 + X-Wing + HPKE Base wrap/unwrap for the final request (--self-test)
   field_ids_probe.py            <- where the 8-hex field IDs come from (checks|hash|sweep|patch)
+  finch_client.py               <- wire-accurate device_check_token client emulator (--self-test, --dry-run, opt-in --send)
   layers/                       <- committed layer dumps (container, plaintext, descriptor, wasm, memory, asks, index)
   run/                          <- created when you run the VM (git-ignored): 8,291 B output, report, crypto, memory
 BENCHMARKS.json                <- raw measured benchmark numbers

@@ -19,6 +19,7 @@ recipe to repeat it, what it gave us, and what is still open.
 | [`08-single-letter/`](08-single-letter/README.md) | What the 12 single-letter native asks do, per platform (controlled return pinning) | partial |
 | [`09-finch-request/`](09-finch-request/README.md) | The `device_check_token` request and the X-Wing HPKE seal | solved (E1/E2) |
 | [`10-collection-inventory/`](10-collection-inventory/README.md) | Every field and every ask in one joined dump (`data/field-inventory.tsv`, `data/ask-inventory.tsv`) | done |
+| [`11-host-call-and-client/`](11-host-call-and-client/README.md) | The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` | done (offline; send opt-in) |
 
 ## The one-paragraph version
 

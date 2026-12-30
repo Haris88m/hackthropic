@@ -434,6 +434,12 @@ def main():
         and len(ai.read_text().splitlines()) == 147,
         "",
     )
+    fc = run([sys.executable, "-B", str(HERE / "finch_client.py"), "--self-test"])
+    check(
+        "I7 device_check_token client self-test (bodies, schema, hash chain, VM output)",
+        fc.returncode == 0 and fc.stdout.count("[PASS]") >= 11,
+        fc.stdout[-200:],
+    )
 
     rf = run(
         [
@@ -443,6 +449,7 @@ def main():
             str(HERE / "verify_crypto.py"),
             str(HERE / "watchlist.py"),
             str(HERE / "finch_wrap.py"),
+            str(HERE / "finch_client.py"),
             str(HERE / "field_ids_probe.py"),
             str(ROOT / "tools" / "collection_inventory.py"),
             str(Path(__file__)),

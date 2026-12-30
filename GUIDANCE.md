@@ -68,7 +68,7 @@ the current payload.
 ## 5. QA the VM build
 
 ```sh
-python3 -B vm/qa_vm.py            # 46 checks, prints PASS/FAIL per check, exits non-zero on failure
+python3 -B vm/qa_vm.py            # 47 checks, prints PASS/FAIL per check, exits non-zero on failure
 ```
 
 Covers differential equivalence with `tools/harness.mjs`, determinism, every ask mode,
