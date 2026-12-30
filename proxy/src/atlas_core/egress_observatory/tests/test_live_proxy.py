@@ -93,6 +93,7 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
             str(extensions),
         ]
     )
+    _run(["openssl", "verify", "-CAfile", str(ca_pem), str(server_pem)])
     return ca_pem, server_pem, server_key
 
 
