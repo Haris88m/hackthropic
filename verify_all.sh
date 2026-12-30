@@ -16,7 +16,7 @@ print("offline repro pass:", d["pass"], "| asks_executed_146:", d["gates"].get("
 PY
 
 echo "[3/7] VM QA (47 checks)"
-python3 -B vm/qa_vm.py | tail -1
+python3 -B vm/qa_vm.py || { echo "QA failed"; exit 1; }
 
 echo "[4/7] crypto / watchlist / wrap / client self-tests"
 python3 -B vm/verify_crypto.py | tail -1
