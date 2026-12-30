@@ -6,7 +6,7 @@ one is a script you can re-run.
 
 ---
 
-## 1. Hackthropic VM — 44/44 checks pass
+## 1. Hackthropic VM — 46/46 checks pass
 
 Command: `PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py`  → exit code `0`
 
@@ -57,9 +57,11 @@ Command: `PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py`  → exit code `0`
 [PASS] shapes gate matches 8 traced ports
 [PASS] 7 cracked preimages reproduce their rows
 [PASS] I4 watchlist config re-extracts from a fresh VM memory dump
+[PASS] I5 X-Wing HPKE wrap self-test (vector + round-trip)
+[PASS] I6 collection inventory tables (158 fields / 146 asks)
 [PASS] H2 ruff clean on python files
 [PASS] H3 node --check on VM host
-44/44 checks passed
+46/46 checks passed
 ```
 
 What the groups cover:
@@ -74,7 +76,7 @@ What the groups cover:
 | F1–F3 | Missing payload fails loudly and names the file; default output path respected |
 | G1–G12 | Layer dumps match the payload manifest, the committed decode (97 tokens), the 153 Windows / 146 observed ask counts, and contain no absolute temp paths |
 | H1–H3 | gitleaks clean in `vm/`, ruff clean, `node --check` clean |
-| I1–I4 | Pure-Python re-derivation: `padKey`/tag on the published vector and fresh runs (stubbed + random crypto); watchlist hash format, shapes gate, 7 cracked preimages; watchlist table re-extracted from a fresh VM memory dump |
+| I1–I6 | Pure-Python re-derivation: `padKey`/tag on the published vector and fresh runs (stubbed + random crypto); watchlist hash format, shapes gate, 7 cracked preimages; watchlist table re-extracted from a fresh VM memory dump; X-Wing HPKE wrap self-test (vector + round-trip); collection inventory table row counts (158 fields / 146 asks) |
 
 ## 2. Proxy toolkit — 59 passed, 1 skipped
 

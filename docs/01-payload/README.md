@@ -54,6 +54,33 @@ python3 -B run_offline_repro.py          # run the VM offline and confirm baseli
   trustworthy source of truth for everything that follows.
 - A reproducible, hash-pinned pipeline: anyone can rebuild the exact same inputs.
 
+## Both published payload versions decoded (20.3155.1 and 19.39161.4)
+
+The upstream research repo also publishes the older `19.39161.4` payload. We decoded it with
+the same published container key (transiently, in a temp dir — never committed) and ran it
+through the same host VM:
+
+| | 19.39161.4 | 20.3155.1 |
+|---|---:|---:|
+| container bytes | 191,337 | 255,597 |
+| candidate blocks (lengths include 4-byte prefix) | 3 (53,730 / 62,293 / 75,302) | 4 (53,730 / 62,558 / 63,440 / 75,853) |
+| authenticating block (0-based) | 1 | 1 |
+| plaintext / descriptor / wasm | 62,265 / 814 / 61,447 | 62,530 / 814 / 61,712 |
+| descriptor sha256 | `382ddf09…9dd554` | `382ddf09…9dd554` (identical bytes) |
+| wasm sha256 | `d74a24a0…9c82ca8` | `1efe5bdf…9c7ae896` |
+| VM host (stub run) | 146 asks, 439 host calls, v=50, e=78, 8,291 B | same |
+
+- Both containers' first candidate block is **byte-identical** across versions (the shared non-authenticating block 0).
+- Running both wasms through `vm/hackthropic_vm.mjs` (same synthetic grant, same stub) gives
+  **byte-identical `report.json` and `return-run.bin`**, and the ask list differs only by the
+  PID argument. The 265-byte wasm delta changes no observable behaviour on the stub path
+  (host-call tally swaps `X_GET`↔`X_GET_B` counts 11↔35; everything else identical).
+- `20.3155.2` (upstream record) no longer ships `umber-finch.bin` at all — see the upstream
+  `20.3155.2/verification.json`; we did not re-run that check.
+
+The per-field / per-ask dump of everything both payloads collect is in
+[`docs/10-collection-inventory/`](../10-collection-inventory/README.md).
+
 ## Notes / trust boundaries
 
 - `key.hex` only decrypts the *container*; it is not a server credential and is not committed.

@@ -1,0 +1,147 @@
+ask_index	prefix	spec	arg	dependent_fields	n_dependent	error_cleared	n_error_cleared
+0	c	c|2147483650			0		0
+1	c	c|1		31e20a92 385a8c30 5971dbec	3	31e20a92 385a8c30 5971dbec 65ae4620 66be07c5 987d948a c5e65da8	7
+2	a	a|	~	2c12cf90	1	2c12cf90	1
+3	a	a|	/tmp	02f7efb5	1	02f7efb5	1
+4	E	E|XDG_SESSION_ID,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,USER,USERNAME,LANG,LC_ALL,LC_TIME,LC_MESSAGES		0ffc4a72 70bad6a0	2	0ffc4a72 70bad6a0	2
+5	f	f|iphlpapi|GetNetworkParams|b8,b0|2056|2048		b0b3de8d e1187106	2		0
+6	A	A|basic|ntdll|NtQueryInformationProcess|g,60,b0,65536,0	89168	e9a9114d	1	e9a9114d	1
+7	j	j			0		0
+8	b	b	~		0		0
+9	g	g|iphlpapi|GetIfTable2|b0|FreeMibTable|8|1352		5d54908e 5e833d80 6bb10416 99b70ae5 9b13ec55 b82b010d	6		0
+10	f	f|iphlpapi|GetIpAddrTable|b8,b0,0|2056|2048		5d54908e 5e833d80 6bb10416 b82b010d	4		0
+11	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentMajorVersionNumber		639c0510	1		0
+12	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentMinorVersionNumber		639c0510	1		0
+13	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|CurrentBuildNumber		639c0510	1		0
+14	f	f|kernel32|GetActiveProcessorCount|65535|0|		7de68095	1		0
+15	f	f|kernel32|GlobalMemoryStatusEx|b0|64|64		07216db7	1	07216db7	1
+16	n	n	89168		0		0
+17	h	h|kernel32|CheckRemoteDebuggerPresent|g,b0|4	89168		0		0
+18	v	v|SOFTWARE\Microsoft\Cryptography|MachineGuid			0		0
+19	f	f|ntdll|NtQuerySystemInformation|3,b0,48,0|48|48			0		0
+20	f	f|kernel32|GetSystemFirmwareTable|1381190978,0,b0,65536|65536|			0		0
+21	f	f|kernel32|GetLogicalProcessorInformationEx|0,b8,b0|65536|65528		fc150904	1	fc150904	1
+22	d	d|2954240		d41c150b	1	0ac409d4 2c4ff32f d41c150b	3
+23	s	s		ac03ec89	1	ac03ec89	1
+24	f	f|powrprof|GetPwrCapabilities|b0|128|		632aa6de da45651c	2	632aa6de da45651c	2
+25	m	m		275f79c4 47bb2f76 b1f9b890	3	275f79c4 47bb2f76 b1f9b890	3
+26	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|InstallDate		932830b3	1	932830b3	1
+27	v	v|SYSTEM\CurrentControlSet\Control\SecureBoot\State|UEFISecureBootEnabled		17e684f0	1		0
+28	f	f|user32|GetSystemMetrics|4096|0|		7ea8b77a	1		0
+29	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon|AutoAdminLogon			0		0
+30	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|EditionID			0		0
+31	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|InstallationType			0		0
+32	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|ProductId			0		0
+33	f	f|kernel32|EnumSystemFirmwareTables|1094930505,b0,1024|1024|			0		0
+34	f	f|kernel32|GetSystemFirmwareTable|1094930505,1346584902,b0,1024|1024|			0		0
+35	f	f|kernel32|GetFirmwareType|b0|4|		68a9fb7f	1	68a9fb7f	1
+36	f	f|tbs|Tbsi_GetDeviceInfo|16,b0|16|		fd20a411	1		0
+37	p	p|PCP_PLATFORM_TYPE			0	52898117 c03bc5fb	2
+38	p	p|PCP_EKPUB		9717e2b2	1	9717e2b2	1
+39	w	w|Windows.System.Profile.SystemIdentification		28ffb772 e18e6625	2	28ffb772 e18e6625	2
+40	u	u		de6219b6	1	de6219b6	1
+41	f	f|ntdll|NtQuerySystemInformation|103,b0,8,0|8|8			0		0
+42	f	f|ntdll|NtQuerySystemInformation|35,b0,2,0|2|2			0		0
+43	f	f|ntdll|NtQuerySystemInformation|165,b0,16,0|16|16			0		0
+44	f	f|user32|GetSystemMetrics|8193|0|		344b78d4	1		0
+45	g	g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,16,b0,b8|WTSFreeMemory|2|0			0		0
+46	g	g|netapi32|NetGetJoinInformation|0,b0,b8|NetApiBufferFree|0|0		ec9a049b	1		0
+47	g	g|netapi32|NetGetAadJoinInformation|0,b0|NetFreeAadJoinInformation|4|0			0		0
+48	f	f|mdmregistration|IsDeviceRegisteredWithManagement|b0,0,0|4|			0		0
+49	f	f|kernel32|GetPhysicallyInstalledSystemMemory|b0|8|			0		0
+50	f	f|powrprof|PowerDeterminePlatformRoleEx|2|0|		560e9e1c	1		0
+51	f	f|wscapi|WscGetSecurityProviderHealth|4,b0|4|		06376ba9	1		0
+52	f	f|wscapi|WscGetSecurityProviderHealth|1,b0|4|		06376ba9	1		0
+53	v	v|SYSTEM\CurrentControlSet\Control\CI\Policy|VerifiedAndReputablePolicyState		4cb07c43	1	4cb07c43	1
+54	v	v|SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock|AllowDevelopmentWithoutDevLicense		99a80c5c	1		0
+55	k	k|SYSTEM\HardwareConfig			0		0
+56	k	k|SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList			0		0
+57	v	v|SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters|BootId		a0a6a84b	1	a0a6a84b	1
+58	k	k|SOFTWARE\Microsoft\Virtual Machine\Guest\Parameters		176f9a08	1		0
+59	k	k|SYSTEM\CurrentControlSet\Services\VMTools			0		0
+60	k	k|SYSTEM\CurrentControlSet\Services\vm3dmp		176f9a08	1		0
+61	k	k|SYSTEM\CurrentControlSet\Services\VBoxGuest			0		0
+62	k	k|SYSTEM\CurrentControlSet\Services\QEMU-GA		176f9a08	1		0
+63	k	k|SYSTEM\CurrentControlSet\Services\viostor			0		0
+64	k	k|SYSTEM\CurrentControlSet\Services\netkvm		176f9a08	1		0
+65	k	k|SYSTEM\CurrentControlSet\Services\prl_tg			0		0
+66	k	k|SYSTEM\CurrentControlSet\Services\prl_fs		176f9a08	1		0
+67	k	k|SYSTEM\CurrentControlSet\Services\xenbus			0		0
+68	k	k|SYSTEM\CurrentControlSet\Services\xenevtchn		176f9a08	1		0
+69	k	k|SYSTEM\CurrentControlSet\Services\AWSNVMe			0		0
+70	k	k|SYSTEM\CurrentControlSet\Services\ena		176f9a08	1		0
+71	k	k|SYSTEM\CurrentControlSet\Services\GCEAgent			0		0
+72	k	k|SYSTEM\CurrentControlSet\Services\WindowsAzureGuestAgent		176f9a08	1		0
+73	k	k|SYSTEM\CurrentControlSet\Services\frxsvc			0		0
+74	k	k|SYSTEM\CurrentControlSet\Services\BrokerAgent		c8437475	1		0
+75	k	k|SYSTEM\CurrentControlSet\Services\ctxProfile			0		0
+76	k	k|SYSTEM\CurrentControlSet\Services\WSNM		c8437475	1		0
+77	k	k|SYSTEM\CurrentControlSet\Services\svservice			0		0
+78	e	e|ntdll|wine_get_version			0		0
+79	f	f|winmm|waveOutGetNumDevs||0|		08b4de53	1		0
+80	v	v|SYSTEM\CurrentControlSet\Control\Nls\Language|InstallLanguage			0		0
+81	v	v|HARDWARE\DESCRIPTION\System\CentralProcessor\0|Update Revision		2b7b59d6	1	2b7b59d6	1
+82	p	p|PCP_SRKPUB		d4d39952	1	d4d39952	1
+83	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|DigitalProductId4			0		0
+84	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion\SoftwareProtectionPlatform|KeyManagementServiceName			0		0
+85	f	f|slwga|SLIsGenuineLocal|b8,b0,0|128|x00000000000000003427c95582d6714d983ed6ec3f16059f		f6c061a4	1		0
+86	f	f|slc|SLGetWindowsInformationDWORD|b8,b0|128|x0000000000000000530065006300750072006900740079002d005300500050002d00410063007400690076006100740069006f006e005200650073006500740043006f0075006e007400		e037bc28	1		0
+87	v	v|SYSTEM\Setup|CloneTag			0		0
+88	k	k|SYSTEM\Setup			0		0
+89	v	v|SOFTWARE\Microsoft\Windows Defender\Signature Updates|SignaturesLastUpdated			0		0
+90	v	v|SOFTWARE\Microsoft\Windows Defender|IsServiceRunning		1d7b5c00	1		0
+91	v	v|SOFTWARE\Microsoft\Windows Defender|PassiveMode		1d7b5c00	1		0
+92	v	v|SOFTWARE\Microsoft\Windows Defender\Real-Time Protection|DisableRealtimeMonitoring		1d7b5c00	1		0
+93	v	v|SOFTWARE\Microsoft\Windows Defender\Features|TamperProtection			0		0
+94	v	v|SYSTEM\CurrentControlSet\Services\WinDefend|Start			0		0
+95	v	v|SYSTEM\CurrentControlSet\Control\BitlockerStatus|BootStatus		d1da266b	1		0
+96	v	v|SYSTEM\CurrentControlSet\Services\W32Time\Parameters|Type			0		0
+97	v	v|SYSTEM\CurrentControlSet\Services\W32Time\Parameters|NtpServer			0		0
+98	f	f|advapi32|CheckTokenMembership|0,b8,b0|128|x0000000000000000010100000000000502000000			0		0
+99	v	v|SOFTWARE\Microsoft\SQMClient|MachineId			0		0
+100	v	v|SYSTEM\CurrentControlSet\Control\IDConfigDB\Hardware Profiles\0001|HwProfileGuid			0		0
+101	k	k|SYSTEM\CurrentControlSet\Control\CloudDomainJoin\TenantInfo			0		0
+102	v	v|SOFTWARE\Microsoft\WindowsSelfHost\Applicability|BranchName		f4313b5a	1		0
+103	v	v|SOFTWARE\Microsoft\Windows\CurrentVersion\SharedPC|SharedPCMode		80763f2d	1		0
+104	v	v|SYSTEM\CurrentControlSet\Control|PortableOperatingSystem		80763f2d	1		0
+105	v	v|SYSTEM\CurrentControlSet\Control|SystemStartOptions			0		0
+106	f	f|ntdll|NtQuerySystemInformation|201,b0,8,0|8|8			0		0
+107	f	f|ntdll|NtQuerySystemInformation|196,b0,4,0|4|4			0		0
+108	f	f|kernel32|GetCurrentPackageFamilyName|b0,b8|300|128		b77bc7b5	1		0
+109	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|BuildLabEx		7ed5d8bf	1		0
+110	v	v|SOFTWARE\Microsoft\Windows NT\CurrentVersion|UBR		7ed5d8bf	1		0
+111	f	f|user32|EnumDisplayDevicesW|0,0,b0,0|840|840			0		0
+112	f	f|user32|EnumDisplayDevicesW|0,1,b0,0|840|840			0		0
+113	f	f|user32|EnumDisplayDevicesW|0,2,b0,0|840|840			0		0
+114	f	f|user32|EnumDisplayDevicesW|0,3,b0,0|840|840			0		0
+115	f	f|user32|EnumDisplayDevicesW|0,4,b0,0|840|840			0		0
+116	f	f|user32|EnumDisplayDevicesW|0,5,b0,0|840|840			0		0
+117	f	f|user32|EnumDisplayDevicesW|0,6,b0,0|840|840			0		0
+118	f	f|user32|EnumDisplayDevicesW|0,7,b0,0|840|840			0		0
+119	f	f|user32|EnumDisplayDevicesW|0,8,b0,0|840|840			0		0
+120	f	f|user32|EnumDisplayDevicesW|0,9,b0,0|840|840			0		0
+121	f	f|kernel32|GetTickCount64||0|		ca48d4d6	1		0
+122	f	f|user32|GetLastInputInfo|b0|8|8		65f85c4d	1	65f85c4d	1
+123	g	g|wtsapi32|WTSQuerySessionInformationW|0,4294967295,25,b0,b8|WTSFreeMemory|20|0		62f1c5de	1	62f1c5de	1
+124	f	f|kernel32|GetUserDefaultLocaleName|b0,85|170|		baa0854c	1	baa0854c	1
+125	f	f|kernel32|GetLocaleInfoEx|0,90,b0,9|18|		9bcfb38e	1	9bcfb38e	1
+126	U	U|Control Panel\International\User Profile|Languages		0b9559ed	1		0
+127	f	f|icu|ucal_getDefaultTimeZone|b8,64,b0|140|			0	54c9f9a2	1
+128	f	f|kernel32|GetSystemPowerStatus|b0|12|		9137d05d	1	9137d05d	1
+129	f	f|advapi32|GetTokenInformation|-4,20,b0,4,b8|16|		e895e027	1	e895e027	1
+130	r	r		7b00de5c	1	7b00de5c	1
+131	o	o		2d647c9f	1	2d647c9f	1
+132	y	y		0f62b19b	1	0f62b19b	1
+133	f	f|kernel32|IsProcessorFeaturePresent|21|0|		5971dbec	1	5971dbec	1
+134	t	t|cfgmgr32|CM_Get_Device_Interface_ListW|x541e6372a478d011bcf700aa00b7b32a|2703424|2703428|0			0		0
+135	k	k|SYSTEM\CurrentControlSet\Enum\BTH			0		0
+136	l	l|SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts		300d5d89	1		0
+137	i	i		0f8c09dc	1	0f8c09dc 2a73b002	2
+138	v	v|SYSTEM\CurrentControlSet\Control\Terminal Server|fDenyTSConnections		ec32c31b	1		0
+139	v	v|SYSTEM\CurrentControlSet\Services\sshd|Start			0		0
+140	M	M	89168	d0c98dcf	1	d0c98dcf	1
+141	f	f|iphlpapi|GetIpForwardTable|b8,b0,0|65536|65528			0		0
+142	f	f|iphlpapi|GetIpNetTable|b8,b0,0|65536|65528			0		0
+143	P	P		fa8592e5	1	fa8592e5	1
+144	K	K|SystemRoot/System32/drivers/etc/hosts|claude.ai,claude.com,anthropic.com,hcaptcha.com,challenges.cloudflare.com,sentry.io,datadoghq,statsig,stripe.com		8fa6928a	1	8fa6928a	1
+145	f	f|iphlpapi|GetExtendedTcpTable|b8,b0,0,2,0,0|16392|16384		fdcac51e	1		0

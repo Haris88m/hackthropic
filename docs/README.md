@@ -15,6 +15,10 @@ recipe to repeat it, what it gave us, and what is still open.
 | [`04-watchlist/`](04-watchlist/README.md) | The 183 stored hashes: what they are, the shapes gate, the hash formula, the XOR twist | solved |
 | [`05-cracking/`](05-cracking/README.md) | Recovering the hidden names (7 of 183 so far) and the running log of attempts | in progress |
 | [`06-repro-qa/`](06-repro-qa/README.md) | How everything is verified, re-run and kept honest (QA, checksums, receipts) | done |
+| [`07-field-ids/`](07-field-ids/README.md) | Where the 8-hex report field IDs come from (embedded init constants, no runtime hash) | solved (E0/E1) |
+| [`08-single-letter/`](08-single-letter/README.md) | What the 12 single-letter native asks do, per platform (controlled return pinning) | partial |
+| [`09-finch-request/`](09-finch-request/README.md) | The `device_check_token` request and the X-Wing HPKE seal | solved (E1/E2) |
+| [`10-collection-inventory/`](10-collection-inventory/README.md) | Every field and every ask in one joined dump (`data/field-inventory.tsv`, `data/ask-inventory.tsv`) | done |
 
 ## The one-paragraph version
 

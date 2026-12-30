@@ -35,7 +35,13 @@ def check(name, ok, detail=""):
 
 def run(args, cwd=None, env=None, timeout=180):
     return subprocess.run(
-        args, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout, check=False
+        args,
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
     )
 
 
@@ -112,8 +118,14 @@ def main():
         len(v_out) == 8291 and v_out[0] == 4,
         f"{len(v_out)} B header {v_out[:2].hex()}",
     )
-    norm = lambda lst: [[a, __import__("re").sub(r"^\d{3,}$", "<pid>", str(b))] for a, b in lst]
-    check("A4 ask list identical (pid argument normalised)", norm(v_asks) == norm(h_asks), f"{len(v_asks)} vs {len(h_asks)} asks")
+    norm = lambda lst: [
+        [a, __import__("re").sub(r"^\d{3,}$", "<pid>", str(b))] for a, b in lst
+    ]
+    check(
+        "A4 ask list identical (pid argument normalised)",
+        norm(v_asks) == norm(h_asks),
+        f"{len(v_asks)} vs {len(h_asks)} asks",
+    )
     check("A5 decrypted report identical", v_report == h_report)
     check(
         "A6 hostCalls identical",
@@ -192,7 +204,16 @@ def main():
         "C3 --zero runs (zeroed crypto) and still yields 8,291 B",
         vz.get("outputBytes") == 8291,
     )
-    p = run(["node", str(HERE / "hackthropic_vm.mjs"), "--out", str(tmp / "vmBogus"), "--ask-mode", "bogus"])
+    p = run(
+        [
+            "node",
+            str(HERE / "hackthropic_vm.mjs"),
+            "--out",
+            str(tmp / "vmBogus"),
+            "--ask-mode",
+            "bogus",
+        ]
+    )
     check(
         "C4 unknown ask-mode falls back to null-like behaviour without crash",
         p.returncode == 0,
@@ -378,8 +399,11 @@ def main():
         vc2.stdout[-200:],
     )
     wl = run([sys.executable, "-B", str(HERE / "watchlist.py"), "--self-test"])
-    check("I3 watchlist hash format + shapes gate + cracked preimages", wl.returncode == 0,
-          wl.stdout[-300:])
+    check(
+        "I3 watchlist hash format + shapes gate + cracked preimages",
+        wl.returncode == 0,
+        wl.stdout[-300:],
+    )
     wr = run(
         [
             sys.executable,
@@ -389,8 +413,27 @@ def main():
             str(tmp / "vmA/mem-after-run.bin"),
         ]
     )
-    check("I4 watchlist config re-extracts from a fresh VM memory dump", wr.returncode == 0,
-          wr.stdout[-200:])
+    check(
+        "I4 watchlist config re-extracts from a fresh VM memory dump",
+        wr.returncode == 0,
+        wr.stdout[-200:],
+    )
+    fw = run([sys.executable, "-B", str(HERE / "finch_wrap.py"), "--self-test"])
+    check(
+        "I5 X-Wing HPKE wrap self-test (vector + round-trip)",
+        fw.returncode == 0 and fw.stdout.count("[PASS]") >= 10,
+        fw.stdout[-200:],
+    )
+    fi = ROOT / "data" / "field-inventory.tsv"
+    ai = ROOT / "data" / "ask-inventory.tsv"
+    check(
+        "I6 collection inventory tables (158 fields / 146 asks)",
+        fi.exists()
+        and ai.exists()
+        and len(fi.read_text().splitlines()) == 159
+        and len(ai.read_text().splitlines()) == 147,
+        "",
+    )
 
     rf = run(
         [
@@ -399,6 +442,9 @@ def main():
             str(HERE / "re_layers.py"),
             str(HERE / "verify_crypto.py"),
             str(HERE / "watchlist.py"),
+            str(HERE / "finch_wrap.py"),
+            str(HERE / "field_ids_probe.py"),
+            str(ROOT / "tools" / "collection_inventory.py"),
             str(Path(__file__)),
         ]
     )

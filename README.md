@@ -125,7 +125,7 @@ node vm/hackthropic_vm.mjs --grant "$(node tools/make_grant.mjs 0101…01 1 <tai
 python3 -B vm/re_layers.py                      # run the VM, then decode EVERY layer into vm/layers/*.json
 ```
 
-A 44-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **44/44 passing**.
+A 46-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **46/46 passing**.
 
 ![Hackthropic layers](figures/10-hackthropic-layers.png)
 
@@ -323,7 +323,7 @@ When the program calls `ask(spec, arg)`, `spec` is a little **pipe-separated com
 | `h` (2) | Call a Windows function passing a process handle and buffer | `h\|kernel32\|CheckRemoteDebuggerPresent\|g,b0\|4` |
 | others (`A, E, K, V, d, e, l, t, w` — 1 each) | Process info (`NtQueryInformationProcess` command line), environment variables, `hosts` check, registry subkey walk (`Video` drivers), number constant, DLL export check (`wine_get_version`), Fonts registry values, device interface GUID enumeration, WinRT `SystemIdentification` | e.g. `E\|XDG_SESSION_ID,XDG_SESSION_TYPE,…` |
 
-**Single-letter commands:** `y i n m o r b j s M u P` take optional arguments (e.g. `M` got `89168`, which is process ID or flag-like number from context; `b` got `~`). We don't have their native parser code, so we know them only by what happens when their return values are mutated in our stub runs: `m` feeds **three list-valued fields**, `s` and `u` feed **64-hex (hash) fields**, `r`, `y` and `i` produce **numbers**, and `o` produces a **boolean**. Everything beyond that is explicitly unverified — we didn't guess their names.
+**Single-letter commands:** `b i j m n o r s u y M P` are platform-dispatched. Controlled return pinning (`docs/08-single-letter/`) maps each letter to the report fields it feeds: `u` → `de6219b6` = `sha256("app-report-id/v1:user_id:" + lowerhex(normalized bytes))` (high confidence); `s` → `ac03ec89` (likely `volume_id`, same hash shape, domain unverified); `m` → `275f79c4` + `47bb2f76` (+`b1f9b890` on Windows) look like display/monitor enumeration; `o` → `2d647c9f` boolean predicate; `j`/`r`/`y` parse decimal-digit strings into 32/64-bit packed fields; `M` → `d0c98dcf` per-PID module list (macOS sibling `M|_dyld_get_image_name`); `P` → `fa8592e5` list collector; `b`/`i`/`n` are lower-confidence (identifier/path probe, length metric, session-state enum). `app.system` 3/4/5 = darwin/Windows/Linux; Windows invokes all 12 bare, macOS only `j,b,m,P`, Linux only `j,b,M,P`. Native meanings for `b,i,j,n,r,y,P` remain partially unverified — see `docs/08-single-letter/`.
 
 **macOS / Linux question family (decoded from the same `program.wasm`):** because our harness told the VM `app.system = 4` (Windows), the VM only used the Windows specs. But the Mac specs are right there in the memory dump, which tells us Anthropic's Mac builds have (or can load) a matching native implementation. Table of prefixes and decoded examples:
 
@@ -362,7 +362,7 @@ The report that comes out looks like this JSON:
 ```
 
 - **`c`** is the server's challenge, echoed back verbatim.
-- **`v`** maps **8-hex-digit IDs** to values. Those IDs are opaque labels — we do **not** know the exact hash that turns a field's name into `1d7b5c00`, and we don't claim to. What we *do* know is what the labels are for, from two sources:
+- **`v`** maps **8-hex-digit IDs** to values. Those IDs are opaque labels: the program materialises all 157 real IDs into memory during initialisation — even when no fields are requested — and matches requested IDs against those embedded strings (patching a label breaks the match), so no hash is computed from a field name at run time. No common hash of the internal names yields the IDs (`docs/07-field-ids/`); whether the labels were derived offline is open. What we *do* know is what the labels are for, from two sources:
   1. **The human-readable internal names also kept in memory** (`data/strings-by-category.json` → `internal_field_name`, 103 strings). These include names for identity values: `board_id`, `boot_id`, `fonts_id`, `machine_id`, `smbios_id` (motherboard BIOS info), `sqm_id`, `tpm_ek_id`, `tpm_srk_id` (TPM keys), `volume_id`, `system_id`, `user_id`, `tenant_id` (Azure tenant), `profile_id`, `kept_id`, `serial_id`, `host_name`; and category/enum labels used as values: `clockKind` / `clockServer` (clock sync status), `nosync`, `msix`, `msix_store`, `squirrel` (Windows app install formats — Squirrel is Electron's updater), `workplace` (workplace join), `direct`, `ica` (Citrix ICA session), `rdp` (Remote Desktop), `ssh`, `lan`, `env`, `lab`, `mac`, `aws`, `gcp`, `uefi`, media/storage labels (`av1`, `hevc`, `h264`, `prores`, `nvme`, `sata`, `usb`, `iscsi`…), and network types (`lan`, `wifi`, `cellular`, `loopback`).
   2. **Proven causal connections to specific OS questions** (`map_asks.py` — we changed *one* question's answer and saw *which* report field changed). Concrete examples from `data/field-map.tsv`:
      - Field `1d7b5c00` comes from the three Defender registry questions (`IsServiceRunning`, `PassiveMode`, `DisableRealtimeMonitoring`). In our stub run its value is `["running","passive","unwatched"]` — on a real Windows box with Defender on, that's where `["running","passive","unwatched"]` or real states come from.
@@ -395,6 +395,7 @@ Memory holds a sorted list of SHA-256-looking hex strings (`data/decoded-sha256.
 - The shapes gate reproduces every traced port decision (8080/8001/4444/12345/53764 pass, 1234/8000/8081/9999 fail) and all seven cracked names pass the `tools` gate.
 - **7 of 183 preimages are cracked** (`data/watchlist-cracked.tsv`): `frida`, `clash`, `surge`, `charles`, `parsec`, `todesk`, `adb` (all in `tools`). Each reproduces its stored row exactly through the formula above.
 - Candidates that match nothing: every port number `0–65535` and `0x`/hex/padded forms, 2M integers, ~250k dictionary/Homebrew/Chocolatey names with case and extension variants, and ~370 curated proxy/remote-access/RE tool names — none of them hit the remaining `ports` (27) or `agents` (10) rows or the other 139 `tools` rows.
+- Attempt 3 (`docs/05-cracking/ATTEMPT-3.md`): ~37.7 million more candidate checks (repo-derived strings, local binary/launchd names, SecLists/top-PyPI/LOLRMM/brand spellings, generated launchd labels, port format variants, integers 0–10,000,000) → **0 new hits**; the ports rows also resist every format variant tried.
 
 **Still open:** the remaining **176 preimages**. Our best explanation for the naming so far is that `tools` holds interception/remote-access/instrumentation tools (the cracked seven fit that theme), and the `agents` field body calls the macOS ask `D|/Library/LaunchDaemons`, so it likely watches launch daemons/agents. We report the mechanism as solved and the preimage list as partial — nothing in this repo claims more than that.
 
@@ -422,7 +423,15 @@ The domain labels are the `ds4-seal` / `ds4-root` strings we had already seen in
 
 **Why it looked "custom" at first:** earlier approaches only tested flat concatenations and one-shot HKDF/HMAC guesses; the real construction is two-level (the marker, ephemeral key and peer key are hashed *inside* `h4`, not combined as separate KDF inputs). Once we traced the bytecode's `HMAC` inner/outer pad loops (`0x36`/`0x5c`) and patched the wasm SHA-256 primitive to log its inputs, all intermediate values (`h2`, `h4`, `padKey`, `Kmac`) matched the formula exactly.
 
-### 6.7 Why this matters — the rationale
+### 6.7 The last step (`device_check_token` + X-Wing HPKE), both payload versions, and the full collection dump
+
+**The network step** (`docs/09-finch-request/`): the wrapper `POST`s to `/api/organizations/{org}/device_check_token` with `sync` bodies (`a:1` request, optional `a:3` interaction, `a:2` final submission; `p:4`, `f:3010`, mode codes `sign_in:2 / launch:4 / grant:5`), parses a `{c,v,u,m,g,k}` response, and the worker seals the VM's wrapped output with **HPKE Base using X-Wing (`0x647a`) · HKDF-SHA256 · AES-256-GCM**, returning `base64url(c[0:2] || enc || ct || c[2:])`. `vm/finch_wrap.py` implements ML-KEM-768 + X-Wing + HKDF/AES-GCM wrap/unwrap in pure Python; `python3 -B vm/finch_wrap.py --self-test` passes 10/10 (reproduces the shipped X-Wing wasm vector, deterministic HPKE vector, tamper/wrong-info rejects). No requests were sent to Anthropic; everything is from the extracted wrapper/worker code (E1) and inference (E2) — exact tables and open items are in `docs/09-finch-request/`.
+
+**Both payload versions decode the same way** (`docs/01-payload/`): the older `19.39161.4` container (3 blocks, 191,337 B) authenticates on block 1 with the same published research key and runs through our host with the same baseline numbers as `20.3155.1` (4 blocks, 255,597 B): 146 asks, 439 host calls, v=50, e=78, 8,291 B, byte-identical `report.json`/`return-run.bin`, ask list differing only by the PID argument. Descriptor bytes are identical; wasm differs by 265 bytes (`d74a24a0…` vs `1efe5bdf…`). Both containers share a byte-identical first (non-authenticating) candidate block. Upstream's `20.3155.2` record says the payload was removed from the app (we did not re-run that check).
+
+**The full collection dump** (`docs/10-collection-inventory/`): `data/field-inventory.tsv` (all 158 field IDs: baseline value, causal asks, letter, internal name, status) and `data/ask-inventory.tsv` (all 146 observed asks: spec, argument, which fields they change, which error fields they clear), regenerated offline by `python3 -B tools/collection_inventory.py`. 50 of 158 fields hold a value in the stub baseline; 64 have only a causal ask, 27 have an internal name, 15 a letter, and 54 are `unknown` (no causal ask or name observed).
+
+### 6.8 Why this matters — the rationale
 
 Strip away the buzzwords and here is the whole argument in one paragraph:
 
@@ -459,7 +468,7 @@ Why one run of the VM takes ~55 ms while raw AES-CTR is 5 GB/s: almost all of th
 - **We never touched real secrets.** No real `grant` or account token is in this repository, no prompt contents or API tokens are printed, and `key.hex` (the container decryption key from the published research's grant) is intentionally **not** included. Offline reproduction uses our own synthetic grants.
 - **Local research only:** nothing was pushed, deployed or sent to Anthropic with modified data. The Windows native addon was never faked or disassembled by us; macOS runs used explicit stubs.
 - **Our evidence is the code and our own runs.** It comes from the published packages and analysis by LiteLoaderCC plus everything we executed ourselves. Where our results match theirs (8,291 B output, 153-ask shape on Windows), we cite their published Windows figures separately from our 146/50 macOS-stub figures.
-- **Known unsolved items (summary):** 176 of the 183 watchlist preimages (7 cracked — §6.5); exact 136-field ↔ 153-ask correspondence on Windows (we causally mapped 86 fields on Mac stubs); semantics of the single-letter asks beyond return types; exact string-derivation formula for the 8-hex field IDs. Solved this round: `padKey` KDF, 16-byte tag, watchlist hash format and shapes gate.
+- **Known unsolved items (summary):** 176 of the 183 watchlist preimages (7 cracked — §6.5, attempt 3 in `docs/05-cracking/ATTEMPT-3.md`); exact 136-field ↔ 153-ask correspondence on Windows (we causally mapped 86 fields on Mac stubs; the full 158-field / 146-ask dump is `docs/10-collection-inventory/`); native semantics of the single-letter asks `b,i,j,n,r,y,P` (`docs/08-single-letter/` — `u` etc. solved); the origin of the 8-hex field IDs (opaque init-time constants, no runtime hash — `docs/07-field-ids/`, offline derivation open); the exact HPKE request handshake against a live server (implemented and self-tested in `vm/finch_wrap.py`, never sent — `docs/09-finch-request/`). Solved this round: `padKey` KDF, 16-byte tag, watchlist hash format and shapes gate, single-letter `u`, X-Wing HPKE wrap layout, 19.39161.4 payload decode.
 - **Proxy cleanup:** the proxy setup in this repo cleans itself up with `proxy/proxy_ctl.sh teardown` (stops the proxy and any Claude process launched with our `--proxy-server` flag, and removes the `mitmproxy` CA from your login keychain). If you ran a capture yourself, see `GUIDANCE.md` for the short teardown checklist.
 
 ---
@@ -512,7 +521,7 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 ```
 README.md                      <- this report (the only doc you need to read)
 GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
-QA.md                          <- QA record: 44/44 VM checks, 59 proxy tests, reproduction receipts
+QA.md                          <- QA record: 46/46 VM checks, 59 proxy tests, reproduction receipts
 docs/                          <- technique map: how it was done (payload, tracing, seal, watchlist, cracking log, QA)
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
 figs.py                        <- regenerates figures/*.png (incl. the Hackthropic banner and layer diagram)
@@ -521,6 +530,8 @@ vm/
   re_layers.py                  <- runs the VM and decodes every layer L0–L6 into vm/layers/*.json
   verify_crypto.py              <- pure-Python re-derivation of padKey / Kmac / 16-byte tag (test vector + any run)
   watchlist.py                  <- watchlist config extractor, shapes gate, salted-hash/row format, candidate tester
+  finch_wrap.py                 <- pure-Python ML-KEM-768 + X-Wing + HPKE Base wrap/unwrap for the final request (--self-test)
+  field_ids_probe.py            <- where the 8-hex field IDs come from (checks|hash|sweep|patch)
   layers/                       <- committed layer dumps (container, plaintext, descriptor, wasm, memory, asks, index)
   run/                          <- created when you run the VM (git-ignored): 8,291 B output, report, crypto, memory
 BENCHMARKS.json                <- raw measured benchmark numbers
@@ -530,9 +541,11 @@ proxy/
   proxy_ctl.sh                 <- setup / trust-ca / start / launch-claude / status / stop / teardown
   src/atlas-egress             <- original CLI entrypoint
   src/atlas_core/egress_observatory/  <- capture addon, policy, capture store, CLI + tests (59 pass)
-tools/                         <- harness.mjs, decrypt.mjs, make_grant.mjs, decode_all.py, map_asks.py, benchmark.py
+tools/                         <- harness.mjs, decrypt.mjs, make_grant.mjs, decode_all.py, map_asks.py, benchmark.py,
+                                  collection_inventory.py (joined field/ask dump generator)
 payload/                       <- fetch_payload.py (downloads the upstream payload, verifies pinned hashes, decrypts locally)
                                   git-ignored generated files: 20.3155.1/, out-20/, SHA256SUMS, field-ids.txt
 data/                          <- all decoded tables (TSV/JSON), mapping results, baseline report JSON, watchlist
-                                  (watchlist-config.json = all 183 rows + salts + shapes; watchlist-cracked.tsv = 7 cracked preimages)
+                                  (watchlist-config.json = all 183 rows + salts + shapes; watchlist-cracked.tsv = 7 cracked preimages;
+                                   field-inventory.tsv = all 158 fields; ask-inventory.tsv = all 146 observed asks; ask-letters.tsv = 12 letters)
 ```

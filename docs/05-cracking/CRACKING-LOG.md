@@ -55,3 +55,8 @@ lowercased).
 - Ports as decimal integers 0 – 10,000,000 → **0 hits**.
 
 Status after attempt 2: still **7 / 183** (frida, clash, surge, charles, parsec, todesk, adb).
+
+## Attempt 3 — repo-derived + local + public corpora (~37.7M checks, 0 new hits)
+
+See [`ATTEMPT-3.md`](ATTEMPT-3.md) for the full record (candidate counts, commands, results).
+Status after attempt 3: still **7 / 183** (frida, clash, surge, charles, parsec, todesk, adb).
