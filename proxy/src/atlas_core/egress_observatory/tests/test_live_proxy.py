@@ -204,7 +204,11 @@ def test_live_https_bodies_are_decrypted_captured_and_chained(tmp_path) -> None:
         assert response.returncode == 0, (
             response.stderr.decode() + "\nproxy log: " + str(tmp_path / "proxy.log")
         )
-        assert json.loads(response.stdout) == {"reply": "live-decrypted-response"}
+        proxy_log.flush()
+        assert json.loads(response.stdout) == {"reply": "live-decrypted-response"}, (
+            f"response={response.stdout!r}\nproxy log:\n"
+            + (tmp_path / "proxy.log").read_text(errors="replace")
+        )
         assert received == [b'{"prompt":"live-decrypted-request"}']
 
         without_ca = subprocess.run(

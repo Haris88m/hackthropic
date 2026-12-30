@@ -56,6 +56,9 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           sudo install /tmp/gitleaks /usr/local/bin/gitleaks
           gitleaks version
+          python3 -c 'import cryptography; print("cryptography", cryptography.__version__)'
+          mitmdump --version
+          openssl version
       - name: Verify everything, including macOS-only proxy tests
         run: bash verify_all.sh
       - name: Show what changed (debug on failure)
