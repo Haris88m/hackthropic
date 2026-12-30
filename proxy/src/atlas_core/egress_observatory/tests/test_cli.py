@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import json
 import plistlib
-import pytest
 import socket
 import stat
 import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from atlas_core.egress_observatory.capture import CaptureStore
 from atlas_core.egress_observatory.cli import main
 from atlas_core.egress_observatory.policy import DestinationPolicy
@@ -60,7 +60,9 @@ def test_launch_agent_command_emits_valid_plist(tmp_path, capsys) -> None:
 
 
 def test_triage_command_enforces_explicit_size_bound(capsys) -> None:
-    result = main(["triage", "/bin/ls", "--max-bytes", "1"])
+    # Hosted Linux uses /bin -> /usr/bin; resolve so the size check, not the
+    # deliberate symlink rejection, is the behavior under test.
+    result = main(["triage", str(Path("/bin/ls").resolve()), "--max-bytes", "1"])
 
     assert result == 2
     assert "exceeds 1 byte" in capsys.readouterr().err

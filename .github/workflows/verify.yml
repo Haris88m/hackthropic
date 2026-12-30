@@ -45,7 +45,7 @@ jobs:
           python-version: "3.12"
       - name: Install lint/secret-scan tools (ruff, gitleaks)
         run: |
-          python3 -m pip install --quiet ruff pytest cryptography
+          python3 -m pip install --quiet ruff pytest cryptography mitmproxy
           case "$(uname -m)" in
             arm64) asset=gitleaks_8.30.1_darwin_arm64.tar.gz ;;
             x86_64) asset=gitleaks_8.30.1_darwin_x64.tar.gz ;;
