@@ -10,9 +10,11 @@ Everything in this repo is meant to be re-run, not believed.
 | `python3 -B run_offline_repro.py` | one-command offline proof: fetch → verify pinned hashes → run the VM → decode memory → `"pass": true` |
 | `python3 -B vm/verify_crypto.py` | pure-Python re-derivation of `padKey` and the 16-byte tag from a recorded run |
 | `python3 -B vm/watchlist.py --self-test` | the watchlist hash format, gate rule, and cracked preimages reproduce |
-| `./proxy/proxy_ctl.sh test` | runs the toolkit tests; macOS: 59 passed, 1 skipped; Ubuntu at `5cecd46`: 4 failed, 53 passed, 3 skipped (hosted); Ubuntu local VM with the macOS-only gates: 54 passed, 6 skipped, 0 failed |
+| `./proxy/proxy_ctl.sh test` | runs the proxy toolkit tests; platform-specific tests are skipped where unsupported. Merge assurance requires [CI](https://github.com/Haris88m/hackthropic/actions/runs/52738081181) to pass on Ubuntu and Intel macOS for the exact commit |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -I -B -m unittest discover -s tests -p 'test_verification_*.py' -v` | verification failure propagation, cleanup, and QA layer-regeneration regressions; `./verify_all.sh` runs these at stage 2 |
 | `PYTHONPATH=proxy/src python3 -B -m atlas_core.egress_observatory.cli doctor` | reports local setup health; a successful result is not assumed or established here |
 | `shasum -a 256 -c SHA256SUMS` | every committed file matches its recorded hash |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -I -B tests/test_figure_layout.py` | renders all 12 figures into a temp directory and checks text remains on-canvas; diagram labels must fit inside their boxes and must not overlap (requires `matplotlib`; `./verify_all.sh` runs this at stage 8) |
 
 ## Ground rules that keep it honest
 
@@ -27,12 +29,11 @@ Everything in this repo is meant to be re-run, not believed.
 ## Re-run everything from a clean checkout
 
 ```sh
-shasum -a 256 -c SHA256SUMS
-python3 -B payload/fetch_payload.py
-python3 -B run_offline_repro.py
-PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py
-./proxy/proxy_ctl.sh test
+./verify_all.sh
 ```
+
+To check a local checkout and the figures in one pass. `verify_all.sh` needs the
+tools documented in `GUIDANCE.md`; figure checks also need `matplotlib`.
 
 
 QA regenerates layers in a fresh temporary directory and stops if that subprocess

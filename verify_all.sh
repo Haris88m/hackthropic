@@ -38,16 +38,16 @@ run_logged() {
   fi
 }
 
-echo "[1/8] checksum verification of the pristine checkout"
+echo "[1/9] checksum verification of the pristine checkout"
 verify_checksums
 
-echo "[2/8] verification failure-handling regression tests"
+echo "[2/9] verification failure-handling regression tests"
 python3 -I -B -m unittest discover -s tests -p 'test_verification_*.py' -v
 
-echo "[3/8] fetch payload + verify pinned hashes + decrypt locally"
+echo "[3/9] fetch payload + verify pinned hashes + decrypt locally"
 python3 -B payload/fetch_payload.py
 
-echo "[4/8] offline VM reproduction"
+echo "[4/9] offline VM reproduction"
 python3 -B run_offline_repro.py > "$work_tmp/repro.json"
 python3 -I -B - "$work_tmp/repro.json" <<'PY'
 import json
@@ -59,22 +59,25 @@ if d.get("pass") is not True:
 print("offline repro pass:", d["pass"], "| asks_executed_146:", d["gates"].get("asks_executed_146"))
 PY
 
-echo "[5/8] VM QA (47 checks)"
+echo "[5/9] VM QA (47 checks)"
 python3 -B vm/qa_vm.py || { echo "QA failed"; exit 1; }
 
-echo "[6/8] crypto / watchlist / wrap / client self-tests"
+echo "[6/9] crypto / watchlist / wrap / client self-tests"
 run_logged crypto_verify python3 -B vm/verify_crypto.py
 run_logged watchlist_selftest python3 -B vm/watchlist.py --self-test
 run_logged finch_wrap_selftest python3 -B vm/finch_wrap.py --self-test
 run_logged finch_client_selftest python3 -B vm/finch_client.py --self-test
 
-echo "[7/8] field-id probe + collection inventory reproducibility"
+echo "[7/9] field-id probe + collection inventory reproducibility"
 run_logged field_ids_probe python3 -B vm/field_ids_probe.py checks
 python3 -B tools/collection_inventory.py > /dev/null
 git diff --quiet -- data/field-inventory.tsv data/ask-inventory.tsv || {
   echo "collection_inventory.py changed the committed TSVs"; exit 1; }
 
-echo "[8/8] proxy toolkit tests (explicit skips are listed in the output)"
+echo "[8/9] figure layout regression (text containment and overlap)"
+run_logged figure_layout python3 -I -B tests/test_figure_layout.py
+
+echo "[9/9] proxy toolkit tests (explicit skips are listed in the output)"
 if [ ! -x proxy/proxy_ctl.sh ]; then
   echo "Required proxy test controller is missing or not executable: proxy/proxy_ctl.sh" >&2
   exit 1

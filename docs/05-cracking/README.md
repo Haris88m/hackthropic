@@ -43,21 +43,10 @@ port number and the XOR mask is the label the VM reports. Full table: `data/watc
 
 See [`CRACKING-LOG.md`](CRACKING-LOG.md) for the full list. Ports are solved (folder 04 + `data/watchlist-ports-labels.tsv`). In short: every port number
 0–65535, two million integers, ~250k English/Homebrew/Chocolatey names with variants, and
-curated AI-agent and VM-agent lists all give zero additional matches so far. See the log for
-the details and what we will try next.
-
-## How to help / continue
-
-- The fastest path is better **candidate corpora** for the three categories:
-  - `tools`: remote-access / proxy / packet-capture / jailbreak / instrumentation tool names
-    (multiple spellings, lowercase; possibly launch-binary names).
-  - `ports`: candidates the VM builds look like decimal port numbers — but none of 0–65535
-    matched, so the preimages may be *names* (service names, tool default ports as text, etc.).
-  - `agents`: the field body calls `D|/Library/LaunchDaemons` on macOS — likely launchd labels
-    (`com.vendor.service`) or daemon binary names.
-- Test any candidate in microseconds: `python3 -B vm/watchlist.py tools NAME`.
-- Every match must be verifiable by re-running `vm/watchlist.py --self-test` after adding the
-  row to `data/watchlist-cracked.tsv`.
+curated AI-agent and VM-agent lists gave zero matches at the time of the log. Those attempts
+predate the separate port-label result in `docs/04-watchlist/`: all 27 port rows are now
+identified. The log is retained as a historical record; further preimage searching is out of
+scope, and the remaining 149 rows are unresolved.
 
 ## Honest statement
 
