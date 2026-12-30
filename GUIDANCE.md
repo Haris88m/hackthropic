@@ -74,7 +74,26 @@ python3 -B vm/qa_vm.py            # 47 checks, prints PASS/FAIL per check, exits
 Covers differential equivalence with `tools/harness.mjs`, determinism, every ask mode,
 trace completeness, cwd independence, failure handling, layer cross-checks, the pure-Python
 `padKey`/tag re-derivation (`vm/verify_crypto.py`), the watchlist format/gate/rows
-(`vm/watchlist.py`), plus gitleaks and ruff. See `QA.md` for the recorded receipt.
+(`vm/watchlist.py`), the X-Wing HPKE wrap self-test (`vm/finch_wrap.py`), the
+`device_check_token` client self-test (`vm/finch_client.py`), the collection inventory
+row counts, plus gitleaks and ruff. See `QA.md` for the recorded receipt.
+
+## 5b. Extra self-checks / tools you can run on your own
+
+```sh
+python3 -B vm/verify_crypto.py                 # re-derive padKey/Kmac/tag from crypto.json
+python3 -B vm/watchlist.py --self-test         # watchlist formula + 7 cracked preimages
+printf 'adb\n' | python3 -B vm/watchlist.py --stdin tools   # test any candidate name
+python3 -B vm/finch_wrap.py --self-test        # ML-KEM-768 + X-Wing + HPKE Base (10/10)
+python3 -B vm/finch_client.py --self-test      # device_check_token bodies + hash chain (11/11)
+python3 -B vm/finch_client.py --dry-run --account ACC --org ORG --mode sign_in
+python3 -B vm/field_ids_probe.py all           # field-ID provenance (17 PASS, ~11 s)
+python3 -B tools/collection_inventory.py       # regenerate field/ask inventory TSVs
+```
+
+`--send` on `finch_client.py` is the only network path (and needs your own session headers
+file + account/org uuids; it never ran by itself). `docs/12-live-endpoint/` and
+`docs/13-forged-grant-poc/` explain the live-endpoint results and the local forged-grant PoC.
 
 ## 6. Proxy tests (the bundled capture toolkit)
 

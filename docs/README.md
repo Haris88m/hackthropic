@@ -20,6 +20,8 @@ recipe to repeat it, what it gave us, and what is still open.
 | [`09-finch-request/`](09-finch-request/README.md) | The `device_check_token` request and the X-Wing HPKE seal | solved (E1/E2) |
 | [`10-collection-inventory/`](10-collection-inventory/README.md) | Every field and every ask in one joined dump (`data/field-inventory.tsv`, `data/ask-inventory.tsv`) | done |
 | [`11-host-call-and-client/`](11-host-call-and-client/README.md) | The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` | done (offline; send opt-in) |
+| [`12-live-endpoint/`](12-live-endpoint/README.md) | What the live `device_check_token` endpoint answers with our own session (Cloudflare/TLS notes, 204/403/404, flag state) | done (E1) |
+| [`13-forged-grant-poc/`](13-forged-grant-poc/README.md) | Local forged-grant + fake-payload PoC: MITM rewrites the response, the real worker runs our wasm | demonstrated on a copy |
 
 ## The one-paragraph version
 
