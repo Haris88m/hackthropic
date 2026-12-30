@@ -26,3 +26,9 @@ jobs:
           gitleaks version
       - name: Verify everything (same script as the README quickstart)
         run: bash verify_all.sh
+      - name: Show what changed (debug on failure)
+        if: failure()
+        run: |
+          git status --short | head -20
+          git diff --stat | head -20
+          git diff -- vm/layers/04-memory-strings.json | head -80
