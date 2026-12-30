@@ -93,7 +93,16 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
             str(extensions),
         ]
     )
-    _run(["openssl", "verify", "-CAfile", str(ca_pem), str(server_pem)])
+    verification = subprocess.run(
+        ["openssl", "verify", "-CAfile", str(ca_pem), str(server_pem)],
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    assert verification.returncode == 0, (
+        verification.stdout.decode(errors="replace")
+        + verification.stderr.decode(errors="replace")
+    )
     return ca_pem, server_pem, server_key
 
 
