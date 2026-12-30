@@ -179,6 +179,7 @@ def final_body(
 
 
 # ---- synthetic "mask" facts (requested d-fields of the outer wrapper collector) -------
+GIVEN_IDS = {"d10", "d25", "d28", "d31", "d130", "d222", "d223", "d224", "d225", "d226"}
 MASK_WINDOWS = {
     "d1": "10.0.26100",
     "d2": "15.1.0",
@@ -334,7 +335,8 @@ def main() -> int:
     if a.dry_run:
         with tempfile.TemporaryDirectory(prefix="finch-client-") as td:
             wout = worker_output_from_vm(None, a.challenge, Path(td))
-        hc = hash_chain(a.account, MODES[a.mode], a.challenge, MASK_WINDOWS, wout)
+        facts = {k: v for k, v in MASK_WINDOWS.items() if k not in GIVEN_IDS}
+        hc = hash_chain(a.account, MODES[a.mode], a.challenge, facts, wout)
         fb = final_body(
             MODES[a.mode], a.challenge, hc["H"], [0, 0], worker_out_b64=wout
         )
