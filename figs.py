@@ -982,7 +982,7 @@ def fig00_banner(H):
     for i, (y, a) in enumerate([(33.5, 0.9), (6.5, 0.9)]):
         ax.plot([3, 97], [y, y], color="#2dd4bf", lw=1.2, alpha=a)
     ax.text(50, 27.5, "HACKTHROPIC", ha="center", va="center", fontsize=54, fontweight="bold", color="#ffffff", family="DejaVu Sans")
-    ax.text(50, 21.0, "The undercover VM working without approvals", ha="center", va="center", fontsize=21, color="#2dd4bf", fontweight="bold")
+    ax.text(50, 21.0, "How the device-check VM works", ha="center", va="center", fontsize=21, color="#2dd4bf", fontweight="bold")
     ax.text(50, 15.3, "Reverse engineering umber-finch — Claude Desktop's encrypted device-check bytecode VM",
             ha="center", va="center", fontsize=12.5, color="#cbd5e1")
     chips = ["8,291-byte sealed report", "153 native questions", "+8 string cipher broken", "97 tokens decoded", "macOS + Windows ask families"]
@@ -999,7 +999,7 @@ def fig00_banner(H):
 def fig10_layers(H):
     fig, ax = plt.subplots(figsize=(14, 7.2))
     ax.set_xlim(0, 100); ax.set_ylim(0, 72); ax.axis("off")
-    ax.text(50, 68.5, "HACKTHROPIC — anatomy of the undercover VM (all layers decoded)", ha="center", fontsize=15, fontweight="bold", color="#16324f")
+    ax.text(50, 68.5, "HACKTHROPIC — anatomy of the device-check VM (all layers decoded)", ha="center", fontsize=15, fontweight="bold", color="#16324f")
     ax.text(50, 64.8, "Each layer is reproducible: see vm/re_layers.py and the JSON dumps in vm/layers/", ha="center", fontsize=10, color="#4a5866")
     layers = [
         ("L6  Output", "fixed 8,291 B = 04 marker · P-256 key 65 · IV 16 · AES-256-CTR 8,192 · tag 16 (unsolved)", "#1f4e79", "white"),
@@ -1035,10 +1035,10 @@ def fig11_social(H):
     ax.imshow(grad, extent=[0, 100, 0, 50], aspect="auto", cmap=plt.matplotlib.colors.LinearSegmentedColormap.from_list("hk2", ["#0b1220", "#16324f", "#0b1220"]), zorder=0)
     ax.add_patch(Rectangle((4, 4), 92, 42, fill=False, ec="#2dd4bf", lw=1.4, alpha=0.7, zorder=1))
     ax.text(8, 37.0, "HACKTHROPIC", ha="left", va="center", fontsize=40, fontweight="bold", color="#ffffff", zorder=2)
-    ax.text(8, 30.0, "The undercover VM working without approvals", ha="left", va="center", fontsize=15.5, color="#2dd4bf", fontweight="bold", zorder=2)
+    ax.text(8, 30.0, "How the device-check VM works", ha="left", va="center", fontsize=15.5, color="#2dd4bf", fontweight="bold", zorder=2)
     ax.text(8, 23.5, "umber-finch: Claude Desktop's encrypted device-check bytecode VM", ha="left", va="center", fontsize=10.5, color="#cbd5e1", zorder=2)
     ax.text(8, 18.6, "open-source VM host  ·  every layer decoded (L0–L6)  ·  live-capture proxy", ha="left", va="center", fontsize=9.5, color="#94a3b8", zorder=2)
-    for x, top, bot in [(8, "8,291 B", "sealed report"), (28, "153", "native asks"), (44, "97", "+8 tokens"), (58, "40/40", "VM QA"), (73, "59", "proxy tests")]:
+    for x, top, bot in [(8, "8,291 B", "sealed report"), (28, "153", "native asks"), (44, "97", "+8 tokens"), (58, "47/47", "VM QA"), (73, "59", "proxy tests")]:
         ax.text(x, 11.0, top, ha="left", va="center", fontsize=16, fontweight="bold", color="#2dd4bf", zorder=2)
         ax.text(x, 7.3, bot, ha="left", va="center", fontsize=8.5, color="#cbd5e1", zorder=2)
     fig.savefig(H / "figures" / "11-github-social.png", dpi=100, facecolor="#0b1220")

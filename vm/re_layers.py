@@ -462,7 +462,7 @@ def build_layers(run_dir, out):
     for name, data in layers.items():
         (out / name).write_text(json.dumps(data, indent=1, ensure_ascii=False))
     index = {
-        "project": "Hackthropic — the undercover VM working without approvals",
+        "project": "Hackthropic — how the device-check VM works",
         "vm_run": {
             k: summary[k]
             for k in (
