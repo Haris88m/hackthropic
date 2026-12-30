@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import plistlib
+import pytest
 import socket
 import stat
 import subprocess
@@ -95,6 +96,10 @@ def test_repo_entrypoint_executes_real_cli(tmp_path) -> None:
     assert json.loads(result.stdout)["valid"] is True
 
 
+@pytest.mark.skipif(
+    sys.platform != "darwin",
+    reason="runs a real sandbox-exec (Seatbelt) child; macOS only",
+)
 def test_run_command_executes_real_sandboxed_child(tmp_path, capsys) -> None:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))

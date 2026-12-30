@@ -7,7 +7,7 @@
 > **What "without approvals" means here, precisely.** Once Anthropic's server enables the feature for an account (feature gate `4002574122`) and hands the app a grant, the VM runs inside the Claude Desktop process and queries the operating system **without showing the user any consent dialog or permission prompt** — it uses only the permissions the app already has. It is *not* a bypass of server authorization: the grant is required to decrypt the payload at all, and we found no exploit. On our Mac build the feature was switched off and nothing ran.
 This repository contains **one report (this file)**, the **live-capture proxy and setup scripts**, the **hash-pinned fetch script for the published payload we decoded**, and **every decoded table**. Nothing here alters the original results: all numbers and data files are copied exactly as measured.
 
-> **Use it on your own (60 s):** `python3 -B payload/fetch_payload.py && python3 -B run_offline_repro.py && python3 -B vm/qa_vm.py` — fetches the pinned payload, reproduces the VM offline (8,291 B), runs QA 47/47. One-shot everything: `bash verify_all.sh`. Full walkthrough: `GUIDANCE.md`; technique map: `docs/README.md`. License: MIT (`LICENSE`).
+> **Verification status:** [Ubuntu run 52678225942](https://github.com/Haris88m/hackthropic/actions/runs/52678225942), at commit `5cecd46`, reported **4 failed, 53 passed, 3 skipped** in the proxy tests despite a successful job status. That status was a false positive caused by ignored test failures. Historical pass counts below are not clean-clone guarantees. See `GUIDANCE.md` for prerequisites and platform limitations. License: MIT (`LICENSE`).
 
 ---
 
@@ -24,7 +24,7 @@ Here is what is **true**, without hype in either direction:
 3. **A different device check *is* active on our machine.** Claude also signs requests to `/v1/code/sessions/watch` with a device key. We independently verified its P-256 signature. Don't confuse that with `umber-finch` — they are two separate things.
 4. **We decrypted and ran the real payload offline.** It produced the same fixed 8,291-byte encrypted output as the published Windows run. On our Mac we had to fake the OS's answers (we don't have Anthropic's native helper library), so we got **146 questions and 50 answered fields** versus the **153 questions and 136 fields** reported on real Windows.
 5. **We decoded far more of it than had been public** — most importantly a hidden **+8 character cipher** over sensitive strings and a second, **macOS/Linux version of the question battery** that was sitting inside the same program unexecuted.
-6. **We also recovered the sealing math — and most of the watchlist.** The `padKey` key derivation and the 16-byte integrity tag turned out to be short chains of HMAC-SHA256 over the domain labels `ds4-seal`, `ds4-root`, `pad` and `mac`; we re-derive both from any run's recorded inputs (`vm/verify_crypto.py`). For the watchlist we found how the VM checks the stored hashes (`sha256(salt + "^name$")` with the name XOR-ed into the digest bytes) and decoded **34 of the 183** rows — 7 tool names (frida, clash, surge, charles, parsec, todesk, adb) and **all 27 port labels** (ssh, socks, rdp, vnc, clash, webdriver, adb, v2ray, devtools, api_relay, adspower, bitbrowser, …); the remaining 149 (139 tool names + 10 agents) are still open, and we say so openly.
+6. **The watchlist remains mostly unresolved.** The committed inventory identifies **34 of 183** rows: 7 tool names and 27 port labels. The remaining **149 rows** (139 tools and 10 agents) are unresolved. These are historical research results; the release-health work does not establish any additional recovered entries.
 
 ---
 
@@ -73,7 +73,7 @@ Think of `umber-finch` as a **sealed questionnaire kit** that only opens if the 
 
 | Tool / source | What it is and why we used it |
 |---|---|
-| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. Its bundled tests pass (**59 passed, 1 skipped** — run `proxy/proxy_ctl.sh test`). |
+| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. A historical local macOS run reported **59 passed, 1 skipped**; the hosted Ubuntu run above did not pass every test. |
 | **Claude Desktop 19.56994.1 on this Mac** | Launched with the command-line flag `--proxy-server=http://127.0.0.1:18084 --proxy-bypass-list=` so only this app (not the whole system) goes through our proxy. |
 | **Published research from LiteLoaderCC** (`LiteLoaderCC/claude-risk-control-report` and `LiteLoaderCC/LiteloaderCC`) | They captured a real Windows `device_check_token` response (getting a real `grant`), published the `umber-finch.bin` payloads for `20.3155.1` and `19.39161.4`, and ran the payload on Windows with the real native binding (`153` asks, `136` fields). **All payload files we decoded came from there.** We never captured or owned a real Anthropic grant. |
 | **Our Node offline re-host** (`tools/harness.mjs`) | Re-implements the wrapper's loading/host side in plain Node so we can run `program.wasm` with no Electron and no native addon. Every OS question is answered by a **stub** (returning `null`, numbers, strings, or small buffers depending on the question). |
@@ -85,9 +85,9 @@ We did **not** use: a real Anthropic account token, the Windows native addon (`c
 
 ---
 
-## 3. Try it yourself — Part A: the offline decode (no risk, ~1 minute)
+## 3. Try it yourself — Part A: local analysis
 
-This does **not** touch your network, keychain, or Claude app. Everything runs offline from downloaded files in this repo's own `payload/` folder.
+Local analysis requires downloaded inputs in this repo's `payload/` folder. Fetching uses the network, and reproduction can automatically fetch missing inputs; do not treat a fresh checkout as an offline run. These commands do not require changing Keychain trust or launching Claude.
 
 > **We do not redistribute Anthropic's binaries.** `umber-finch.bin`, `program.wasm`, `program.wat`, `descriptor.json` and `asks.txt` are **not committed here**. `payload/fetch_payload.py` downloads them from the public LiteLoaderCC research repo (`evidence/umber-finch/20.3155.1/`), checks every file against the **exact SHA-256 hashes we analysed** (pinned in the script), decrypts the container locally with the upstream-published research key (used transiently, never stored), and rebuilds `container.plain.bin`. If a single byte differs, the script refuses to continue.
 
@@ -127,7 +127,7 @@ node vm/hackthropic_vm.mjs --grant "$(node tools/make_grant.mjs 0101…01 1 <tai
 python3 -B vm/re_layers.py                      # run the VM, then decode EVERY layer into vm/layers/*.json
 ```
 
-A 47-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **47/47 passing**.
+The QA suite's recorded log at commit `5cecd46` reports **47/47 checks passed**. This is a historical observation, not a guarantee for another checkout or platform, and not evidence that every subprocess failure was handled correctly. The separate proxy-stage failures are recorded above.
 
 ![Hackthropic layers](figures/10-hackthropic-layers.png)
 
@@ -157,7 +157,7 @@ We attached the actual proxy toolkit and setup scripts so you can reproduce our 
 ```sh
 chmod +x proxy/proxy_ctl.sh
 
-# 0. (optional) verify the bundled proxy toolkit: 59 tests should pass
+# 0. (optional) run the toolkit tests; inspect failures and skips for your platform
 ./proxy/proxy_ctl.sh test
 
 # 1. generate a dedicated local CA for this capture

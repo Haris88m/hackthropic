@@ -6,6 +6,12 @@ __pycache__/
 key.hex
 vm/run/
 .ruff_cache/
+/.venv/
+/venv/
+/.env
+/.env.*
+!/.env.example
+/.atlas_egress/
 payload/20.3155.1/
 payload/out-20/
 payload/SHA256SUMS

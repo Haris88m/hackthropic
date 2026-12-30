@@ -1,10 +1,22 @@
 # GUIDANCE — how to run everything in this repo
 
-Short, copy-pasteable instructions. Everything runs **offline** except step 1, which
-downloads the upstream-published payload and verifies it against pinned SHA-256 hashes.
+Task-specific instructions. Fetching uses the network, and reproduction may fetch
+missing inputs automatically. Local analysis is not an offline guarantee for a fresh checkout.
 
-Requirements: `python3` (3.9+), `node` (18+), `git`. Optional: `mitmdump`, `matplotlib`,
-`pytest` (for the proxy live tests and figure regeneration).
+Configured CI environment: Ubuntu, Python 3.12, Node 24 and Git. Minimum versions below
+that configuration have not been established by CI.
+
+- Verification additionally requires `pytest`, `ruff`, `cryptography` and the separate
+  `gitleaks` executable. The workflow selects gitleaks 8.30.1; its Python dependencies
+  are currently unpinned.
+- `pytest` is required for the proxy unit tests, not just live integration tests.
+- `mitmdump` is optional for live integration tests; `matplotlib` is optional for figures.
+- Three proxy tests need macOS (`sandbox-exec` Seatbelt, and a Mach-O system binary). They
+  skip on Linux with an explicit reason, so only a macOS run validates them. No macOS CI job
+  exists yet.
+
+The hosted run at commit `5cecd46` reported **4 failed, 53 passed, 3 skipped** in the
+proxy stage. Its successful job status was a false positive, not a passing suite.
 
 ---
 
@@ -98,12 +110,13 @@ file + account/org uuids; it never ran by itself). `docs/12-live-endpoint/` and
 ## 6. Proxy tests (the bundled capture toolkit)
 
 ```sh
-./proxy/proxy_ctl.sh test         # 59 passed, 1 skipped
+./proxy/proxy_ctl.sh test         # inspect the actual failures and skips
 ```
 
-The live integration tests skip cleanly when `mitmdump` is not installed. The proxy
-package itself is `proxy/src/atlas_core/egress_observatory/` (mitmproxy addon, hash-chained
-event log, sandbox runner, CLI and tests).
+Some live integration tests explicitly skip when `mitmdump` is unavailable; this
+does not make every other test portable or successful. A historical local macOS run
+reported 59 passed and 1 skipped, while the hosted Ubuntu receipt above recorded failures.
+The package is `proxy/src/atlas_core/egress_observatory/`.
 
 ## 7. Live capture on your own machine (optional — not needed for the offline decode)
 

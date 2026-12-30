@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
 
 import pytest
@@ -29,6 +30,10 @@ def test_indicator_extraction_finds_urls_ips_and_security_relevant_terms() -> No
     assert "umber-finch" in indicators["terms"]
 
 
+@pytest.mark.skipif(
+    sys.platform != "darwin",
+    reason="expects a Mach-O system binary (/bin/ls); macOS only",
+)
 def test_macho_triage_hashes_and_inspects_without_executing() -> None:
     target = Path("/bin/ls")
 

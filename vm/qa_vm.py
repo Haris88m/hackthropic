@@ -33,16 +33,32 @@ def check(name, ok, detail=""):
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  -- {detail}" if detail else ""))
 
 
+def _as_text(data):
+    if data is None:
+        return ""
+    if isinstance(data, bytes):
+        return data.decode("utf-8", errors="replace")
+    return data
+
+
 def run(args, cwd=None, env=None, timeout=180):
-    return subprocess.run(
-        args,
-        cwd=cwd,
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        check=False,
-    )
+    try:
+        return subprocess.run(
+            args,
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        # Keep the partial output of a hung child visible; a timeout is a failure (124).
+        stdout, stderr = _as_text(exc.stdout), _as_text(exc.stderr)
+        print(stdout, end="")
+        print(f"TIMEOUT after {timeout}s: {' '.join(map(str, args))}", file=sys.stderr)
+        print(stderr, end="", file=sys.stderr)
+        return subprocess.CompletedProcess(args, 124, stdout, stderr)
 
 
 def vm(out, *extra, cwd=None):
@@ -57,7 +73,12 @@ def sha(b):
 
 
 def main():
-    tmp = Path(tempfile.mkdtemp(prefix="hackthropic-qa-"))
+    # The owned scratch directory is removed on every exit path, including exceptions.
+    with tempfile.TemporaryDirectory(prefix="hackthropic-qa-") as tmp:
+        run_checks(Path(tmp))
+
+
+def run_checks(tmp):
     fids = "".join(
         l.strip()
         for l in (ROOT / "payload/field-ids.txt").read_text().splitlines()
@@ -281,11 +302,20 @@ def main():
     )
 
     # ---- G. layer dumps vs ground truth
-    run(
-        [sys.executable, "-B", str(HERE / "re_layers.py")],
+    L = tmp / "layers"
+    layers_process = run(
+        [sys.executable, "-I", "-B", str(HERE / "re_layers.py"), "--out", str(L)],
         env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
     )
-    L = HERE / "layers"
+    if layers_process.returncode != 0:
+        check(
+            "G0 layer regeneration completed",
+            False,
+            f"exit {layers_process.returncode}",
+        )
+        print(layers_process.stdout, end="")
+        print(layers_process.stderr, end="", file=sys.stderr)
+        sys.exit(1)
     l0, l1, l2, l3, l4, l5 = (
         json.loads((L / f).read_text())
         for f in (
@@ -461,7 +491,6 @@ def main():
 
     failed = [r for r in RESULTS if not r[1]]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
-    shutil.rmtree(tmp, ignore_errors=True)
     sys.exit(1 if failed else 0)
 
 
