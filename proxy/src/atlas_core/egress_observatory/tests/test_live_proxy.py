@@ -34,9 +34,15 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
     server_key = root / "server.key"
     server_csr = root / "server.csr"
     server_pem = root / "server.pem"
-    extensions = root / "server.ext"
+    extensions = root / "fixture.cnf"
     extensions.write_text(
+        "[req]\ndistinguished_name=dn\n[dn]\n"
+        "[ca_profile]\nbasicConstraints=critical,CA:TRUE,pathlen:0\n"
+        "keyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\n"
+        "[server_profile]\nbasicConstraints=critical,CA:FALSE\n"
+        "keyUsage=critical,digitalSignature,keyEncipherment\n"
         "subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n"
+        "subjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid:always\n"
     )
     _run(
         [
@@ -54,8 +60,10 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
             str(ca_pem),
             "-subj",
             "/CN=Atlas Disposable Test CA",
-            "-addext",
-            "basicConstraints=critical,CA:TRUE",
+            "-config",
+            str(extensions),
+            "-extensions",
+            "ca_profile",
         ]
     )
     _run(
@@ -71,6 +79,8 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
             str(server_csr),
             "-subj",
             "/CN=localhost",
+            "-config",
+            str(extensions),
         ]
     )
     _run(
@@ -91,6 +101,8 @@ def _certificates(root: Path) -> tuple[Path, Path, Path]:
             str(server_pem),
             "-extfile",
             str(extensions),
+            "-extensions",
+            "server_profile",
         ]
     )
     verification = subprocess.run(
