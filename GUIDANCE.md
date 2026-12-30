@@ -82,7 +82,7 @@ row counts, plus gitleaks and ruff. See `QA.md` for the recorded receipt.
 
 ```sh
 python3 -B vm/verify_crypto.py                 # re-derive padKey/Kmac/tag from crypto.json
-python3 -B vm/watchlist.py --self-test         # watchlist formula + 7 cracked preimages
+python3 -B vm/watchlist.py --self-test         # watchlist formula + 7 cracked tools + 27 port labels
 printf 'adb\n' | python3 -B vm/watchlist.py --stdin tools   # test any candidate name
 python3 -B vm/finch_wrap.py --self-test        # ML-KEM-768 + X-Wing + HPKE Base (10/10)
 python3 -B vm/finch_client.py --self-test      # device_check_token bodies + hash chain (11/11)
@@ -155,6 +155,7 @@ dump, using `tools/decrypt.mjs` with your own `key.hex`), see **§9 of `README.m
   P-256 grants.
 - **No personal data.** No usernames, local paths, tokens, captures or keychain state.
 - **Solved:** the `padKey` KDF and 16-byte tag (`vm/verify_crypto.py`), the watchlist
-  hash format and shapes gate, and 7 of 183 watchlist preimages (`data/watchlist-cracked.tsv`).
-- **Still open:** the remaining 176 watchlist preimages, and the non-crypto open items
+  hash format and shapes gate, 7 cracked tools names (`data/watchlist-cracked.tsv`) and all 27
+port labels (`data/watchlist-ports-labels.tsv`).
+- **Still open:** the remaining 149 watchlist rows (139 tools names + 10 agents), and the non-crypto open items
   listed in §8 of `README.md`.

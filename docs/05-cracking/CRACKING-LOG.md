@@ -60,3 +60,14 @@ Status after attempt 2: still **7 / 183** (frida, clash, surge, charles, parsec,
 
 See [`ATTEMPT-3.md`](ATTEMPT-3.md) for the full record (candidate counts, commands, results).
 Status after attempt 3: still **7 / 183** (frida, clash, surge, charles, parsec, todesk, adb).
+
+## Attempt 4 — ports solved by structure, not guessing (27/27)
+
+Rather than brute-forcing more integers, compared the 27 `ports` rows with digests of decimal
+strings: for each row there is an n whose `sha256(ports_salt + "^n$")` matches the row's first 8
+bytes. The remaining bytes XOR the digest to a printable **label** (`22→ssh`, `7890→clash`,
+`9222→devtools`, …). All 27 rows = digest(port) with mask = label. No guessing involved.
+- Result: **27 rows decoded** (`data/watchlist-ports-labels.tsv`); verified in
+  `vm/watchlist.py --self-test` ("27 ports rows decode to their labels").
+- Status after this: **34 / 183 decoded** (7 tool names + 27 port labels); 149 open
+  (139 tools names + 10 agents).

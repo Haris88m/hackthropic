@@ -78,3 +78,15 @@ worker (with the OS-ask bridge attached).
   `u:[]`, `v:["d1","d3"]` were chosen to keep the path minimal.
 - All PoC artifacts (`ClaudePoC.app`, the mitm addon, forged grant, `a:1/a:2` body log) live only
   in the session temp dir and are not part of this repository.
+
+## Round-trip validation with a saved decryption key
+
+Re-running the PoC with a saved P-256 private key (new forged grant / new container) and then
+decrypting the `a:2` blob gave a further check of the chain and of the real macOS native binding:
+
+- `n` → 8,291-byte blob (`04 02`), `tag` verified with the known HMAC-SHA256 chain
+  (`h2/h4/padKey/Kmac`), AES-256-CTR plaintext = a valid report JSON.
+- That report was produced by the real macOS `umberFinchAsk` bridge (not stubs): 2 filled fields
+  and 65 error entries (the 20.3155.1 payload targets Windows ask specs, so only a couple of
+  generic fields resolve on macOS). The raw decrypted report stays in the session temp dir
+  (it contains machine values); it is not committed.

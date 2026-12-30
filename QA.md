@@ -56,6 +56,7 @@ Command: `PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py`  → exit code `0`
 [PASS] I3 watchlist hash format + shapes gate + cracked preimages
 [PASS] shapes gate matches 8 traced ports
 [PASS] 7 cracked preimages reproduce their rows
+[PASS] 27 ports rows decode to their labels
 [PASS] I4 watchlist config re-extracts from a fresh VM memory dump
 [PASS] I5 X-Wing HPKE wrap self-test (vector + round-trip)
 [PASS] I6 collection inventory tables (158 fields / 146 asks)
@@ -77,7 +78,7 @@ What the groups cover:
 | F1–F3 | Missing payload fails loudly and names the file; default output path respected |
 | G1–G12 | Layer dumps match the payload manifest, the committed decode (97 tokens), the 153 Windows / 146 observed ask counts, and contain no absolute temp paths |
 | H1–H3 | gitleaks clean in `vm/`, ruff clean, `node --check` clean |
-| I1–I6 | Pure-Python re-derivation: `padKey`/tag on the published vector and fresh runs (stubbed + random crypto); watchlist hash format, shapes gate, 7 cracked preimages; watchlist table re-extracted from a fresh VM memory dump; X-Wing HPKE wrap self-test (vector + round-trip); collection inventory table row counts (158 fields / 146 asks); `device_check_token` client self-test (wire bodies, response schema, hash chain, VM output) |
+| I1–I6 | Pure-Python re-derivation: `padKey`/tag on the published vector and fresh runs (stubbed + random crypto); watchlist hash format, shapes gate, 7 cracked preimages, 27 port labels; watchlist table re-extracted from a fresh VM memory dump; X-Wing HPKE wrap self-test (vector + round-trip); collection inventory table row counts (158 fields / 146 asks); `device_check_token` client self-test (wire bodies, response schema, hash chain, VM output) |
 
 ## 2. Proxy toolkit — 59 passed, 1 skipped
 

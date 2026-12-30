@@ -37,6 +37,35 @@ For a candidate string `c` (e.g. a tool name, or a port number rendered in decim
 5. **Lookup.** The VM decodes rows to 32-byte arrays into 256 buckets keyed by byte 0, computes
    the transformed digest and compares.
 
+
+## Ports decoded: the mask is the *label*, not the candidate (27/27 solved)
+
+While trying to understand why no decimal integer 0–10,000,000 matched the 27 `ports` rows, one
+observation cracked them: for every row there is an integer whose `SHA-256(salt + "^" + n + "$")`
+shares the row's **first 8 digest bytes** (`row[:16]` in hex). The XOR mask in bytes 8.. of those
+rows then spells a **label**, not the number:
+
+```
+row = digest(n)[:8] || (digest(n)[8:8+len(label)] XOR label) || digest(n)[8+len(label):]
+           where digest(n) = SHA-256("01002652dfa8fb6d^" + decimal n + "$")
+```
+
+So the VM's lookup is: hash the candidate (`"22"`) → find the row with the same 8-byte digest
+prefix → recover the label by XOR-ing bytes 8.. with the digest → the recovered label is what the
+report shows (`22 → ssh`, `7890 → clash`, `9222 → devtools`, …). For `tools` the label equals the
+candidate name, which is why the simpler `row = digest(candidate) XOR candidate` rule looked
+universal. `vm/watchlist.py` implements this as `lookup_label()` and the self-test verifies all 27
+pairs; the full table is `data/watchlist-ports-labels.tsv` (port, label, row).
+
+All 27 label values: `ssh` (22) · `socks` (1080, 1086) · `squid` (3128) · `rdp` (3389) ·
+`webdriver` (4444, 4723, 9515) · `adb` (5037) · `vnc` (5900, 5901, 6080) ·
+`clash` (7890, 7891, 7897, 17890, 17891) · `api_relay` (8317, 19198, 47810) · `devtools` (9222) ·
+`v2ray` (10808, 10809) · `other` (18960, 18965) · `adspower` (50325) · `bitbrowser` (54345).
+
+(The earlier "ports rows resist every decimal" observation in folder 05 is explained by this:
+the digest matched but the stored row was masked with the label, so the plain `stored_row()`
+formula — which assumes mask == candidate — could never hit.)
+
 ## Evidence
 
 - With a fake TCP table entry for port 8080 the VM hashed exactly `01002652dfa8fb6d^8080$`
@@ -45,6 +74,8 @@ For a candidate string `c` (e.g. a tool name, or a port number rendered in decim
 - The shapes gate reproduces all 8 traced port decisions.
 - Seven names reproduce their stored rows exactly under the formula above
   (`data/watchlist-cracked.tsv`).
+- All 27 `ports` rows decode to their labels (digest prefix from the port number, XOR mask =
+  label; `data/watchlist-ports-labels.tsv`).
 
 ## Tools
 

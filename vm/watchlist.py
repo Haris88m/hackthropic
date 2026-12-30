@@ -90,6 +90,24 @@ def is_watchlisted(category, candidate, config=None):
     return stored_row(category, candidate, config) in set(config[category]["rows"])
 
 
+def lookup_label(category, candidate, config=None):
+    """The VM lookup: find the row whose first 8 digest bytes match, then read the label
+    (the mask the row carries in bytes 8.., XORed back with the digest, up to a NUL).
+
+    For `tools` the label equals the candidate (so stored_row(candidate) matches the row);
+    for `ports` the candidate is the decimal port and the label is the service/tool tag
+    (`22` -> `ssh`, `7890` -> `clash`, ...). Returns the label, or None if no row matches.
+    """
+    config = config or load_config()
+    d = bytes.fromhex(watchlist_hash(category, candidate, config))
+    key = d[:8].hex()
+    for row in config[category]["rows"]:
+        if row[:16] == key:
+            mask = bytes(a ^ b for a, b in zip(d[8:], bytes.fromhex(row)[8:]))
+            return mask.split(b"\x00", 1)[0].decode("ascii", "replace")
+    return None
+
+
 # ---- extraction from a VM memory dump (the bytes are XOR-masked in place; same mask the
 # interpreter itself applies when it materialises a string constant)
 def _mask(addr):
@@ -214,8 +232,27 @@ def self_test():
     for line in lines:
         cat, cand, row = line.split("\t")
         crack_ok &= stored_row(cat, cand, cfg) == row and row in set(cfg[cat]["rows"])
-    print(f"[{'PASS' if crack_ok else 'FAIL'}] {len(lines)} cracked preimages reproduce their rows")
-    return ok and gate_ok and crack_ok
+    print(
+        f"[{'PASS' if crack_ok else 'FAIL'}] {len(lines)} cracked preimages reproduce their rows"
+    )
+    ports_file = (
+        Path(__file__).resolve().parent.parent / "data/watchlist-ports-labels.tsv"
+    )
+    port_rows = ports_file.read_text().splitlines()[1:]
+    ports_ok = bool(port_rows)
+    for line in port_rows:
+        port, label, row = line.split("\t")
+        # row == digest(port)[:8] || (digest(port)[8:8+len(label)] XOR label) || rest
+        db = bytearray(bytes.fromhex(watchlist_hash("ports", port, cfg)))
+        lb = label.encode()
+        for i, ch in enumerate(lb):
+            db[8 + i] ^= ch
+        ports_ok &= bytes(db).hex() == row and row in set(cfg["ports"]["rows"])
+        ports_ok &= lookup_label("ports", port, cfg) == label
+    print(
+        f"[{'PASS' if ports_ok else 'FAIL'}] {len(port_rows)} ports rows decode to their labels"
+    )
+    return ok and gate_ok and crack_ok and ports_ok
 
 
 def main():

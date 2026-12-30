@@ -1,4 +1,4 @@
-# 05 — Cracking the names: 7 of 183 so far
+# 05 — Cracking the names: 7 tools names + all 27 ports decoded (34 of 183)
 
 Nothing here is a "decode" of a hash — SHA-256 is one-way. Cracking means: guess a candidate
 name, run it through the recipe from folder 04, and see if the result is one of the 183 rows.
@@ -17,6 +17,10 @@ name, run it through the recipe from folder 04, and see if the result is one of 
 
 (Reproduce with `python3 -B vm/watchlist.py --self-test` — it checks all seven.)
 Machine-readable copy: `data/watchlist-cracked.tsv`.
+
+**Ports (27/27):** every `ports` row decodes without guessing — the digest prefix comes from the
+port number and the XOR mask is the label the VM reports. Full table: `data/watchlist-ports-labels.tsv`
+(see folder 04, "Ports decoded").
 
 ## What the seven gave us ("what we gained")
 
@@ -37,7 +41,7 @@ Machine-readable copy: `data/watchlist-cracked.tsv`.
 
 ## What still doesn't match (summary of the log)
 
-See [`CRACKING-LOG.md`](CRACKING-LOG.md) for the full list. In short: every port number
+See [`CRACKING-LOG.md`](CRACKING-LOG.md) for the full list. Ports are solved (folder 04 + `data/watchlist-ports-labels.tsv`). In short: every port number
 0–65535, two million integers, ~250k English/Homebrew/Chocolatey names with variants, and
 curated AI-agent and VM-agent lists all give zero additional matches so far. See the log for
 the details and what we will try next.
@@ -57,5 +61,5 @@ the details and what we will try next.
 
 ## Honest statement
 
-The watchlist *mechanism* is solved. The list of names is **partially** recovered (7/183). No
+The watchlist *mechanism* is solved. The list is **partially** recovered: 7 tools names + all 27 port labels = 34/183 (149 open: 139 tools + 10 agents). No
 claim here should be read as "all cracked".
