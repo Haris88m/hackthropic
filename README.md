@@ -7,6 +7,8 @@
 > **What "without approvals" means here, precisely.** Once Anthropic's server enables the feature for an account (feature gate `4002574122`) and hands the app a grant, the VM runs inside the Claude Desktop process and queries the operating system **without showing the user any consent dialog or permission prompt** — it uses only the permissions the app already has. It is *not* a bypass of server authorization: the grant is required to decrypt the payload at all, and we found no exploit. On our Mac build the feature was switched off and nothing ran.
 This repository contains **one report (this file)**, the **live-capture proxy and setup scripts**, the **hash-pinned fetch script for the published payload we decoded**, and **every decoded table**. Nothing here alters the original results: all numbers and data files are copied exactly as measured.
 
+> **Use it on your own (60 s):** `python3 -B payload/fetch_payload.py && python3 -B run_offline_repro.py && python3 -B vm/qa_vm.py` — fetches the pinned payload, reproduces the VM offline (8,291 B), runs QA 47/47. One-shot everything: `bash verify_all.sh`. Full walkthrough: `GUIDANCE.md`; technique map: `docs/README.md`. License: MIT (`LICENSE`).
+
 ---
 
 ## The short version, in plain language
