@@ -26,15 +26,14 @@ recipe to repeat it, what it gave us, and what is still open.
 ## The one-paragraph version
 
 Anthropic's Claude Desktop package for Windows ships a small encrypted blob (`umber-finch.bin`).
-Decrypted, it contains a JSON descriptor and a wasm module that is really a tiny JavaScript-like
-stack VM: it asks the operating system ~150 questions, compares some answers to a hidden
-watchlist, builds a JSON report, encrypts it with a key derived from an ECDH handshake, and
-tacks on a 16-byte tag. We rebuilt the host side of that VM from scratch (`vm/hackthropic_vm.mjs`),
-so the real `program.wasm` now runs offline on any machine with no Claude app and no network.
-Then we pulled the machine open further: patched the wasm to trace every bytecode step and every
-SHA-256 input, decoded the instruction set, recovered the key-derivation and tag formulas, and
-recovered how the watchlist hashes are computed and checked — and with that, seven of the hidden
-names fell out.
+Decrypted, it contains a JSON descriptor and a Wasm interpreter whose bytecode is a small
+JavaScript-like stack VM. It asks the operating system ~150 questions, compares some answers
+to a hidden watchlist, builds a JSON report, encrypts it, and appends a 16-byte tag. We rebuilt
+the host side from scratch (`vm/hackthropic_vm.mjs`), so the real `program.wasm` runs offline
+without Claude Desktop or a network. We traced bytecode and SHA-256 inputs, decoded the
+instruction set, and recovered the seal, watchlist row format and the cipher in string storage.
+Of 183 watchlist rows, **34 are identified** (7 tool names and 27 port labels) and **149 remain
+unresolved**; the recovery attempts are retained as history, not a current search plan.
 
 ## What the pieces are for ("what can this be used for")
 

@@ -2,12 +2,14 @@
 
 # Hackthropic — How the device-check VM in Claude Desktop works
 
+**Start here:** [setup and commands](GUIDANCE.md) · [research chapter index](docs/README.md) · [latest verification run](https://github.com/Haris88m/hackthropic/actions/runs/52738081181)
+
 *Independent reverse engineering of `umber-finch`, the encrypted device-check bytecode VM inside Claude Desktop — with the open-source VM host, the live-capture proxy and every decoded layer.*
 
 > **What the VM does, precisely.** When Anthropic's server enables feature gate `4002574122` for an account and sends the app a grant, the VM runs inside the Claude Desktop process and asks the operating system questions **without showing the user a consent dialog**. It uses only permissions the app already has. The grant is required to decrypt the payload at all. We found no server-side bypass: the live endpoint never issued a grant to our account. A modified local copy of the app did accept a forged grant (§6.8). That shows the client trusts its server response. It is a client-side finding, not a server compromise. On our Mac build the feature was switched off and nothing ran.
 This repository contains **the write-up (this file)**, the **offline VM host and its QA**, the **live-capture proxy and setup scripts**, the **hash-pinned fetch script** for the published payload, the **offline-only client emulator** `vm/finch_client.py`, the **archived forged-grant receipt** (`docs/13`), and **every decoded table**. `tools/make_grant.mjs` generates synthetic grants for offline QA and reproduction; it does not contact a server. Data files are copied exactly as measured.
 
-> **Verification status:** [Ubuntu run 52678225942](https://github.com/Haris88m/hackthropic/actions/runs/52678225942), at commit `5cecd46`, reported **4 failed, 53 passed, 3 skipped** in the proxy tests despite a successful job status. That status was a false positive caused by ignored test failures. Historical pass counts below are not clean-clone guarantees. The current branch includes the fail-closed verification path and a macOS CI job; hosted assurance applies only to the workflow run for the exact commit being reviewed. See `GUIDANCE.md` for prerequisites and platform limitations. License: MIT (`LICENSE`).
+> **Verification status:** [run 52738081181](https://github.com/Haris88m/hackthropic/actions/runs/52738081181) passed **both Ubuntu and Intel macOS** at commit `019886a`, which was merged into `main` as `54d6f2e`. Run [`./verify_all.sh`](verify_all.sh) to check a local checkout; [CI](.github/workflows/verify.yml) runs the same verifier on every PR. For history, [run 52678225942](https://github.com/Haris88m/hackthropic/actions/runs/52678225942) at `5cecd46` showed **4 failed, 53 passed, 3 skipped** proxy tests under a successful job status. That false green was fixed. Older pass counts describe local runs, not clean-clone guarantees. See [GUIDANCE.md](GUIDANCE.md) for prerequisites and platform limits. License: MIT (`LICENSE`).
 
 ---
 
@@ -73,7 +75,7 @@ Think of `umber-finch` as a **sealed questionnaire kit** that only opens if the 
 
 | Tool / source | What it is and why we used it |
 |---|---|
-| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. A historical local macOS run reported **59 passed, 1 skipped**; the hosted Ubuntu run above did not pass every test. |
+| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. Local and hosted proxy results are recorded in the [reproduction chapter](docs/06-repro-qa/README.md). |
 | **Claude Desktop 19.56994.1 on this Mac** | Launched with the command-line flag `--proxy-server=http://127.0.0.1:18084 --proxy-bypass-list=` so only this app (not the whole system) goes through our proxy. |
 | **Published research from LiteLoaderCC** (`LiteLoaderCC/claude-risk-control-report` and `LiteLoaderCC/LiteloaderCC`) | They captured a real Windows `device_check_token` response (getting a real `grant`), published the `umber-finch.bin` payloads for `20.3155.1` and `19.39161.4`, and ran the payload on Windows with the real native binding (`153` asks, `136` fields). **All payload files we decoded came from there.** We never captured or owned a real Anthropic grant. |
 | **Our Node offline re-host** (`tools/harness.mjs`) | Re-implements the wrapper's loading/host side in plain Node so we can run `program.wasm` with no Electron and no native addon. Every OS question is answered by a **stub** (returning `null`, numbers, strings, or small buffers depending on the question). |
@@ -89,7 +91,7 @@ We did **not** use: a real Anthropic account token, the Windows native addon (`c
 
 Local analysis requires downloaded inputs in this repo's `payload/` folder. Fetching uses the network, and reproduction can automatically fetch missing inputs; do not treat a fresh checkout as an offline run. These commands do not require changing Keychain trust or launching Claude.
 
-> **We do not redistribute Anthropic's binaries.** `umber-finch.bin`, `program.wasm`, `program.wat`, `descriptor.json` and `asks.txt` are **not committed here**. `payload/fetch_payload.py` downloads them from the public LiteLoaderCC research repo (`evidence/umber-finch/20.3155.1/`), checks every file against the **exact SHA-256 hashes we analysed** (pinned in the script), decrypts the container locally with the upstream-published research key (used transiently, never stored), and rebuilds `container.plain.bin`. If a single byte differs, the script refuses to continue.
+> **We do not redistribute Anthropic's binaries.** `umber-finch.bin`, `program.wasm`, `program.wat`, `descriptor.json` and the fetched `payload/20.3155.1/asks.txt` are **not committed here**. The separately collected `data/20.3155.1/asks.txt` observation is tracked. `payload/fetch_payload.py` downloads them from the public LiteLoaderCC research repo (`evidence/umber-finch/20.3155.1/`), checks every file against the **exact SHA-256 hashes we analysed** (pinned in the script), decrypts the container locally with the upstream-published research key (used transiently, never stored), and rebuilds `container.plain.bin`. If a single byte differs, the script refuses to continue.
 
 ```sh
 # 1. fetch the published payload from upstream + verify pinned SHA-256 hashes
@@ -111,6 +113,7 @@ To regenerate all twelve PNG figures (the 9 report figures + Hackthropic banner,
 
 ```sh
 python3 -B figs.py
+python3 -I -B tests/test_figure_layout.py   # text containment and overlap regression
 ```
 
 ---
@@ -378,7 +381,7 @@ The report that comes out looks like this JSON:
 
 ![String categories](figures/04-string-categories.png)
 
-### 6.5 The watchlist: 183 salted hashes, how they are checked — 7 tools + all 27 ports decoded
+### 6.5 The watchlist: 183 salted hashes — 34 rows identified, 149 unresolved
 
 Memory holds a sorted list of SHA-256-looking hex strings (`data/decoded-sha256.txt`, 182 found by the string scan). They are not one list: the bytecode builds a table of three categories — `tools` (146 rows), `ports` (27 rows) and `agents` (10 rows) = **183 rows** (one of them, `1801d692…7cc9`, was missed by the memory string scan and only shows up when reading the constant table directly; `data/watchlist-config.json` has all 183 with their category, salt and shapes).
 
@@ -397,8 +400,7 @@ Memory holds a sorted list of SHA-256-looking hex strings (`data/decoded-sha256.
 - The shapes gate reproduces every traced port decision (8080/8001/4444/12345/53764 pass, 1234/8000/8081/9999 fail) and all seven cracked names pass the `tools` gate.
 - **7 of 183 preimages are cracked** (`data/watchlist-cracked.tsv`): `frida`, `clash`, `surge`, `charles`, `parsec`, `todesk`, `adb` (all in `tools`). Each reproduces its stored row exactly through the formula above.
 - **All 27 `ports` rows are decoded** (`data/watchlist-ports-labels.tsv`): the row's first 8 digest bytes come from the **decimal port** (`SHA-256(salt + "^22$")`) and the XOR mask in bytes 8.. is the **label** the VM reports, not the candidate — e.g. `22 → ssh`, `1080/1086 → socks`, `3389 → rdp`, `4444/4723/9515 → webdriver`, `5037 → adb`, `5900/5901/6080 → vnc`, `7890/7891/7897/17890/17891 → clash`, `8317/19198/47810 → api_relay`, `9222 → devtools`, `10808/10809 → v2ray`, `18960/18965 → other`, `50325 → adspower`, `54345 → bitbrowser`. `vm/watchlist.py` now has `lookup_label()` implementing the VM's lookup (digest prefix → row → recovered label) and verifies all 27 in `--self-test`.
-- Candidates that match nothing: every port number `0–65535` and `0x`/hex/padded forms, 2M integers, ~250k dictionary/Homebrew/Chocolatey names with case and extension variants, and ~370 curated proxy/remote-access/RE tool names — none of them hit the remaining `ports` (27) or `agents` (10) rows or the other 139 `tools` rows.
-- Attempt 3 (`docs/05-cracking/ATTEMPT-3.md`): ~37.7 million more candidate checks (repo-derived strings, local binary/launchd names, SecLists/top-PyPI/LOLRMM/brand spellings, generated launchd labels, port format variants, integers 0–10,000,000) → **0 new hits**; the ports rows also resist every format variant tried.
+- **Historical search results:** earlier attempts matched none of the then-unresolved rows; the port-label decoding above subsequently resolved all 27 port rows. Attempt 3 (`docs/05-cracking/ATTEMPT-3.md`) found **0 new hits**. The remaining **149 rows** (139 tools and 10 agents) stay unresolved; no further preimage searching is planned.
 
 **Still open:** the remaining **149 rows** (139 `tools` preimages + 10 `agents` preimages). We do not know what these names are, and this README does not guess. The mechanism is solved; the preimage list is partial.
 
@@ -528,13 +530,15 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 ## 10. Folder map
 
 ```
-README.md                      <- this report (the only doc you need to read)
-GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
-QA.md                          <- historical QA receipts (point-in-time; run verify_all.sh for the current state)
+README.md                      <- main report; start with the navigation links above
+GUIDANCE.md                    <- setup and commands: offline decode, VM, layers, proxy capture, cleanup
+QA.md                          <- historical QA receipts (run verify_all.sh for current local verification)
+verify_all.sh                  <- local verifier: integrity, regressions, offline repro, QA and proxy checks
+.github/workflows/verify.yml   <- Ubuntu and macOS hosted verification workflow
 LICENSE                        <- MIT (use on your own machine/account; no Anthropic binaries redistributed)
 docs/                          <- technique map: how it was done (01-payload … 13-forged-grant-poc; see docs/README.md)
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
-figs.py                        <- regenerates figures/*.png (incl. the Hackthropic banner and layer diagram)
+figs.py                        <- regenerates all 12 figures/*.png from local data and measurements
 vm/
   hackthropic_vm.mjs            <- open-source Hackthropic VM host (runs program.wasm offline, pluggable ask stub)
   re_layers.py                  <- runs the VM and decodes every layer L0–L6 into vm/layers/*.json
@@ -547,12 +551,12 @@ vm/
   run/                          <- created when you run the VM (git-ignored): 8,291 B output, report, crypto, memory
 BENCHMARKS.json                <- raw measured benchmark numbers
 SHA256SUMS                     <- hashes of all repo files (shasum -a 256 -c SHA256SUMS)
-tests/                         <- verification regression tests run by verify_all.sh (stage 2)
-figures/                       <- 8 figures referenced in this README (+ 09 folder build diagram)
+tests/                         <- verification regression tests and figure layout checks
+figures/                       <- 12 rendered PNGs; sources are defined in figs.py
 proxy/
   proxy_ctl.sh                 <- setup / trust-ca / start / launch-claude / status / stop / teardown
   src/atlas-egress             <- original CLI entrypoint
-  src/atlas_core/egress_observatory/  <- capture addon, policy, capture store, CLI + tests (59 pass on macOS; 3 macOS-only tests skip on Linux)
+  src/atlas_core/egress_observatory/  <- capture addon, policy, capture store, CLI and tests
 tools/                         <- harness.mjs, decrypt.mjs, make_grant.mjs, decode_all.py, map_asks.py, benchmark.py,
                                   collection_inventory.py (joined field/ask dump generator)
 payload/                       <- fetch_payload.py (downloads the upstream payload, verifies pinned hashes, decrypts locally)
