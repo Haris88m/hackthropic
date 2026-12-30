@@ -1,3 +1,8 @@
+> **Archived historical record.** This note preserves a completed local experiment as a
+> receipt, not an active recipe or a supported live-testing workflow. The offline synthetic
+> grant generator `tools/make_grant.mjs` remains in use by the VM QA and offline reproduction;
+> it does not contact a server.
+
 # 13 — Forged-grant + fake-payload proof of concept (local copy of the app)
 
 This note records a **client-side** proof of concept: the umber-finch wrapper trusts whatever the

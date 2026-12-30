@@ -32,3 +32,35 @@ jobs:
           git status --short | head -20
           git diff --stat | head -20
           git diff -- vm/layers/04-memory-strings.json | head -80
+
+  verify-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint/secret-scan tools (ruff, gitleaks)
+        run: |
+          python3 -m pip install --quiet ruff pytest cryptography
+          case "$(uname -m)" in
+            arm64) asset=gitleaks_8.30.1_darwin_arm64.tar.gz ;;
+            x86_64) asset=gitleaks_8.30.1_darwin_x64.tar.gz ;;
+            *) echo "unsupported macOS architecture" >&2; exit 1 ;;
+          esac
+          curl -sSL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$asset"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Verify everything, including macOS-only proxy tests
+        run: bash verify_all.sh
+      - name: Show what changed (debug on failure)
+        if: failure()
+        run: |
+          git status --short | head -20
+          git diff --stat | head -20
+          git diff -- vm/layers/04-memory-strings.json | head -80

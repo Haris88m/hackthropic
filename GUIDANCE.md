@@ -12,8 +12,8 @@ that configuration have not been established by CI.
 - `pytest` is required for the proxy unit tests, not just live integration tests.
 - `mitmdump` is optional for live integration tests; `matplotlib` is optional for figures.
 - Three proxy tests need macOS (`sandbox-exec` Seatbelt, and a Mach-O system binary). They
-  skip on Linux with an explicit reason, so only a macOS run validates them. No macOS CI job
-  exists yet.
+  skip on Linux with an explicit reason. The workflow has an Ubuntu job and a macOS job so
+  those tests are exercised on macOS. Only a hosted run at the same commit is a receipt.
 
 The hosted run at commit `5cecd46` reported **4 failed, 53 passed, 3 skipped** in the
 proxy stage. Its successful job status was a false positive, not a passing suite.
@@ -94,8 +94,7 @@ row counts, plus gitleaks and ruff. See `QA.md` for the recorded receipt.
 
 ```sh
 python3 -B vm/verify_crypto.py                 # re-derive padKey/Kmac/tag from crypto.json
-python3 -B vm/watchlist.py --self-test         # watchlist formula + 7 cracked tools + 27 port labels
-printf 'adb\n' | python3 -B vm/watchlist.py --stdin tools   # test any candidate name
+python3 -B vm/watchlist.py --self-test         # watchlist formula + recovered rows
 python3 -B vm/finch_wrap.py --self-test        # ML-KEM-768 + X-Wing + HPKE Base (10/10)
 python3 -B vm/finch_client.py --self-test      # device_check_token bodies + hash chain (11/11)
 python3 -B vm/finch_client.py --dry-run --account ACC --org ORG --mode sign_in
@@ -103,9 +102,10 @@ python3 -B vm/field_ids_probe.py all           # field-ID provenance (17 PASS, ~
 python3 -B tools/collection_inventory.py       # regenerate field/ask inventory TSVs
 ```
 
-`--send` on `finch_client.py` is the only network path (and needs your own session headers
-file + account/org uuids; it never ran by itself). `docs/12-live-endpoint/` and
-`docs/13-forged-grant-poc/` explain the live-endpoint results and the local forged-grant PoC.
+`finch_client.py` is offline-only; its current checkout has no network-send mode.
+`tools/make_grant.mjs` remains the offline synthetic-grant generator used by QA and
+reproduction. `docs/12-live-endpoint/` records the live-endpoint results, and
+`docs/13-forged-grant-poc/` is an archived local PoC receipt, not an active recipe.
 
 ## 6. Proxy tests (the bundled capture toolkit)
 

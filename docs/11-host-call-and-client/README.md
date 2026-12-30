@@ -1,8 +1,8 @@
 # 11 — The host call, and a wire-accurate `device_check_token` client
 
 This folder locates the exact call surface Claude Desktop uses to operate the umber-finch
-VM, and ships `vm/finch_client.py`, which reproduces the wrapper's wire calls offline
-(with an explicit, opt-in send path that uses *your own* session only).
+VM, and ships `vm/finch_client.py`, which reproduces the wrapper's wire calls offline.
+The current checkout deliberately has no network-send mode.
 
 ## The host call surface (from the 20.3155.1 wrapper/worker extracts, E1)
 
@@ -32,9 +32,8 @@ same call shape executed locally.
   8,291-byte blob into the worker-output string (`base64url(c)` when `wrap` was not called).
 - `--dry-run` prints the `a:1` body and the `a:2` body built from the VM's own output,
   using a synthetic Windows mask profile for the outer `d*` facts (no network).
-- `--send` is the only code path that opens a socket: `urllib` POST to
-  `--base-url` with `--headers <file.json>` (your own session headers) — never run by
-  the QA suite, never attempted here.
+- The current checkout has no send mode and no socket-opening code. The live endpoint
+  results are historical notes in `docs/12-live-endpoint/`; no live request is run by QA.
 
 ### Commands (all local, exit 0)
 
@@ -49,8 +48,8 @@ python3 -B vm/finch_client.py --dry-run --account ACC --org ORG --mode sign_in
 (`d1` OS version, `d3` arch, `d5` CPU, `d6` cores, `d7` RAM, `d8` GPU ids, `d11` displays,
 `d18`/`d19`/`d20`/`d21` locale/timezone, `d45`/`d46` SMBIOS product/manufacturer, …).
 The real wrapper computes them from the local machine (`wrapper.js` `y`/`b` tables) and
-requests only the ids the server lists in `v`; the mask exists so a dry run and a
-synthetic-device send have concrete, typed values.
+requests only the ids the server lists in `v`; the mask exists so a dry run has concrete,
+typed values.
 
 Still **unwired / unverified** (honest list):
 
@@ -66,11 +65,8 @@ Still **unwired / unverified** (honest list):
   becomes `base64url(c[0:2] || enc || ct || c[2:])`. The primitives are in
   `vm/finch_wrap.py`; the host's `next`-token wiring is not done.
 
-## Guardrails for a real send (own account only)
+## Why there is no live-send recipe
 
-1. Export your own `claude.ai` session headers (cookie) to a file *outside* the repo,
-   e.g. `headers.json` with `{"cookie": "..."}` — never commit it.
-2. Use your own account UUID and organization UUID.
-3. Run `--send` only after reading the dry-run output, one request at a time (a:1 then
-   a:2), with the 15 s timeout the wrapper uses.
-4. Do not fuzz, replay or point this at any host other than the one you are signed in to.
+Live sending was removed from the current checkout. The wrapper bodies remain testable
+offline, and the live endpoint and forged-grant results are preserved as historical records.
+This repository does not provide a workflow for sending account traffic or replaying requests.

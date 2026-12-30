@@ -13,15 +13,15 @@ recipe to repeat it, what it gave us, and what is still open.
 | [`02-tracing/`](02-tracing/README.md) | Seeing inside the wasm "VM": tracing, patching a sentinel, decoding the bytecode | done |
 | [`03-seal/`](03-seal/README.md) | The encryption key and the 16-byte integrity tag (solved — HMAC-SHA256 chain) | solved |
 | [`04-watchlist/`](04-watchlist/README.md) | The 183 stored hashes: what they are, the shapes gate, the hash formula, the XOR twist | solved |
-| [`05-cracking/`](05-cracking/README.md) | Recovering the hidden names (7 of 183 so far) and the running log of attempts | in progress |
+| [`05-cracking/`](05-cracking/README.md) | Historical recovery attempts (34 of 183 rows identified); further preimage searching is out of scope | historical |
 | [`06-repro-qa/`](06-repro-qa/README.md) | How everything is verified, re-run and kept honest (QA, checksums, receipts) | done |
 | [`07-field-ids/`](07-field-ids/README.md) | Where the 8-hex report field IDs come from (embedded init constants, no runtime hash) | solved (E0/E1) |
 | [`08-single-letter/`](08-single-letter/README.md) | What the 12 single-letter native asks do, per platform (controlled return pinning) | partial |
 | [`09-finch-request/`](09-finch-request/README.md) | The `device_check_token` request and the X-Wing HPKE seal | solved (E1/E2) |
 | [`10-collection-inventory/`](10-collection-inventory/README.md) | Every field and every ask in one joined dump (`data/field-inventory.tsv`, `data/ask-inventory.tsv`) | done |
-| [`11-host-call-and-client/`](11-host-call-and-client/README.md) | The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` | done (offline; send opt-in) |
+| [`11-host-call-and-client/`](11-host-call-and-client/README.md) | The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` | done (offline-only) |
 | [`12-live-endpoint/`](12-live-endpoint/README.md) | What the live `device_check_token` endpoint answers with our own session (Cloudflare/TLS notes, 204/403/404, flag state) | done (E1) |
-| [`13-forged-grant-poc/`](13-forged-grant-poc/README.md) | Local forged-grant + fake-payload PoC: MITM rewrites the response, the real worker runs our wasm | demonstrated on a copy |
+| [`13-forged-grant-poc/`](13-forged-grant-poc/README.md) | Archived local forged-grant + fake-payload receipt: MITM rewrote the response, the real worker ran our wasm | archived (demonstrated on a copy) |
 
 ## The one-paragraph version
 
@@ -42,9 +42,8 @@ names fell out.
 - **Verification** — the seal formulas and the watchlist format can be re-derived in pure Python
   (`vm/verify_crypto.py`, `vm/watchlist.py`) and cross-checked against recorded runs.
 - **Research** — a compact, fully readable example of a wasm-hosted, obfuscated stack VM, plus
-  the exact instrumentation recipe we used to read it.
-- **Continuing the job** — the watchlist format is published, so the remaining 176 names are a
-  search problem anyone can pick up (see `05-cracking/`).
+  the exact instrumentation recipe we used to read it. The watchlist attempts are retained as
+  historical results; further preimage searching is out of scope for this repository.
 
 ## Ground rules we kept
 

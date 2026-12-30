@@ -78,6 +78,25 @@ def main():
         run_checks(Path(tmp))
 
 
+def regenerate_layers(tmp):
+    """Regenerate layers into fresh temp storage; never fall back to committed dumps."""
+    L = tmp / "layers"
+    layers_process = run(
+        [sys.executable, "-I", "-B", str(HERE / "re_layers.py"), "--out", str(L)],
+        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+    )
+    if layers_process.returncode != 0:
+        check(
+            "G0 layer regeneration completed",
+            False,
+            f"exit {layers_process.returncode}",
+        )
+        print(layers_process.stdout, end="")
+        print(layers_process.stderr, end="", file=sys.stderr)
+        sys.exit(1)
+    return L
+
+
 def run_checks(tmp):
     fids = "".join(
         l.strip()
@@ -302,20 +321,7 @@ def run_checks(tmp):
     )
 
     # ---- G. layer dumps vs ground truth
-    L = tmp / "layers"
-    layers_process = run(
-        [sys.executable, "-I", "-B", str(HERE / "re_layers.py"), "--out", str(L)],
-        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
-    )
-    if layers_process.returncode != 0:
-        check(
-            "G0 layer regeneration completed",
-            False,
-            f"exit {layers_process.returncode}",
-        )
-        print(layers_process.stdout, end="")
-        print(layers_process.stderr, end="", file=sys.stderr)
-        sys.exit(1)
+    L = regenerate_layers(tmp)
     l0, l1, l2, l3, l4, l5 = (
         json.loads((L / f).read_text())
         for f in (
