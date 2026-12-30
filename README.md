@@ -1,13 +1,13 @@
 ![Hackthropic](figures/00-hackthropic-banner.png)
 
-# Hackthropic — The Undercover VM Working Without Approvals
+# Hackthropic — How the device-check VM in Claude Desktop works
 
 *Independent reverse engineering of `umber-finch`, the encrypted device-check bytecode VM inside Claude Desktop — with the open-source VM host, the live-capture proxy and every decoded layer.*
 
-> **What "without approvals" means here, precisely.** Once Anthropic's server enables the feature for an account (feature gate `4002574122`) and hands the app a grant, the VM runs inside the Claude Desktop process and queries the operating system **without showing the user any consent dialog or permission prompt** — it uses only the permissions the app already has. It is *not* a bypass of server authorization: the grant is required to decrypt the payload at all, and we found no exploit. On our Mac build the feature was switched off and nothing ran.
-This repository contains **one report (this file)**, the **live-capture proxy and setup scripts**, the **hash-pinned fetch script for the published payload we decoded**, and **every decoded table**. Nothing here alters the original results: all numbers and data files are copied exactly as measured.
+> **What the VM does, precisely.** When Anthropic's server enables feature gate `4002574122` for an account and sends the app a grant, the VM runs inside the Claude Desktop process and asks the operating system questions **without showing the user a consent dialog**. It uses only permissions the app already has. The grant is required to decrypt the payload at all. We found no server-side bypass: the live endpoint never issued a grant to our account. A modified local copy of the app did accept a forged grant (§6.8). That shows the client trusts its server response. It is a client-side finding, not a server compromise. On our Mac build the feature was switched off and nothing ran.
+This repository contains **the write-up (this file)**, the **offline VM host and its QA**, the **live-capture proxy and setup scripts**, the **hash-pinned fetch script** for the published payload, the **offline-only client emulator** `vm/finch_client.py`, the **archived forged-grant receipt** (`docs/13`), and **every decoded table**. `tools/make_grant.mjs` generates synthetic grants for offline QA and reproduction; it does not contact a server. Data files are copied exactly as measured.
 
-> **Use it on your own (60 s):** `python3 -B payload/fetch_payload.py && python3 -B run_offline_repro.py && python3 -B vm/qa_vm.py` — fetches the pinned payload, reproduces the VM offline (8,291 B), runs QA 47/47. One-shot everything: `bash verify_all.sh`. Full walkthrough: `GUIDANCE.md`; technique map: `docs/README.md`. License: MIT (`LICENSE`).
+> **Verification status:** [Ubuntu run 52678225942](https://github.com/Haris88m/hackthropic/actions/runs/52678225942), at commit `5cecd46`, reported **4 failed, 53 passed, 3 skipped** in the proxy tests despite a successful job status. That status was a false positive caused by ignored test failures. Historical pass counts below are not clean-clone guarantees. The current branch includes the fail-closed verification path and a macOS CI job; hosted assurance applies only to the workflow run for the exact commit being reviewed. See `GUIDANCE.md` for prerequisites and platform limitations. License: MIT (`LICENSE`).
 
 ---
 
@@ -19,12 +19,12 @@ When it runs, that program asks your computer **about 150–153 questions** thro
 
 Here is what is **true**, without hype in either direction:
 
-1. **This is real capability, not a hoax — but it is not an exploit.** It does not break into your computer or use a bug. It is a **risk / anti-abuse fingerprinting system**: software you already installed, running with the same permissions as your app, asking the operating system a lot of questions and sending the answers home. The privacy concern is real (the list of questions is much broader than normal analytics); the "hacking" framing is not what the code does.
+1. **This is real capability, not a hoax, and not a remote exploit.** In our analysis the payload does not break into your computer or use a bug. Our reading of the decoded question list is that it is a **risk / anti-abuse fingerprinting system**: software you already installed, running with the same permissions as your app, asking the operating system a lot of questions and sending the answers home. The privacy concern is real (the list of questions is much broader than normal analytics); the "hacking" framing is not what the code does.
 2. **On our Mac's Claude Desktop (version 19.56994.1), it never ran at all.** We intercepted 3,642 live network events through our local proxy: the feature flag `4002574122` came back **false**, `device_check_token` was called **0 times**, and `umber-finch.bin` **isn't even bundled** in that macOS build. The analysis below comes from the **published Windows packages**, run **offline**.
 3. **A different device check *is* active on our machine.** Claude also signs requests to `/v1/code/sessions/watch` with a device key. We independently verified its P-256 signature. Don't confuse that with `umber-finch` — they are two separate things.
 4. **We decrypted and ran the real payload offline.** It produced the same fixed 8,291-byte encrypted output as the published Windows run. On our Mac we had to fake the OS's answers (we don't have Anthropic's native helper library), so we got **146 questions and 50 answered fields** versus the **153 questions and 136 fields** reported on real Windows.
 5. **We decoded far more of it than had been public** — most importantly a hidden **+8 character cipher** over sensitive strings and a second, **macOS/Linux version of the question battery** that was sitting inside the same program unexecuted.
-6. **We also recovered the sealing math — and most of the watchlist.** The `padKey` key derivation and the 16-byte integrity tag turned out to be short chains of HMAC-SHA256 over the domain labels `ds4-seal`, `ds4-root`, `pad` and `mac`; we re-derive both from any run's recorded inputs (`vm/verify_crypto.py`). For the watchlist we found how the VM checks the stored hashes (`sha256(salt + "^name$")` with the name XOR-ed into the digest bytes) and decoded **34 of the 183** rows — 7 tool names (frida, clash, surge, charles, parsec, todesk, adb) and **all 27 port labels** (ssh, socks, rdp, vnc, clash, webdriver, adb, v2ray, devtools, api_relay, adspower, bitbrowser, …); the remaining 149 (139 tool names + 10 agents) are still open, and we say so openly.
+6. **The watchlist remains mostly unresolved.** The committed inventory identifies **34 of 183** rows: 7 tool names and 27 port labels. The remaining **149 rows** (139 tools and 10 agents) are unresolved. Later cracking attempts (`docs/05-cracking`) recovered no further entries.
 
 ---
 
@@ -73,7 +73,7 @@ Think of `umber-finch` as a **sealed questionnaire kit** that only opens if the 
 
 | Tool / source | What it is and why we used it |
 |---|---|
-| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. Its bundled tests pass (**59 passed, 1 skipped** — run `proxy/proxy_ctl.sh test`). |
+| **Our live capture proxy** (`proxy/` in this repo) | Our Python package `atlas_core.egress_observatory` loaded as a mitmproxy addon. It records HTTP requests, responses and WebSocket frames with hash-chained logs. A historical local macOS run reported **59 passed, 1 skipped**; the hosted Ubuntu run above did not pass every test. |
 | **Claude Desktop 19.56994.1 on this Mac** | Launched with the command-line flag `--proxy-server=http://127.0.0.1:18084 --proxy-bypass-list=` so only this app (not the whole system) goes through our proxy. |
 | **Published research from LiteLoaderCC** (`LiteLoaderCC/claude-risk-control-report` and `LiteLoaderCC/LiteloaderCC`) | They captured a real Windows `device_check_token` response (getting a real `grant`), published the `umber-finch.bin` payloads for `20.3155.1` and `19.39161.4`, and ran the payload on Windows with the real native binding (`153` asks, `136` fields). **All payload files we decoded came from there.** We never captured or owned a real Anthropic grant. |
 | **Our Node offline re-host** (`tools/harness.mjs`) | Re-implements the wrapper's loading/host side in plain Node so we can run `program.wasm` with no Electron and no native addon. Every OS question is answered by a **stub** (returning `null`, numbers, strings, or small buffers depending on the question). |
@@ -85,9 +85,9 @@ We did **not** use: a real Anthropic account token, the Windows native addon (`c
 
 ---
 
-## 3. Try it yourself — Part A: the offline decode (no risk, ~1 minute)
+## 3. Try it yourself — Part A: local analysis
 
-This does **not** touch your network, keychain, or Claude app. Everything runs offline from downloaded files in this repo's own `payload/` folder.
+Local analysis requires downloaded inputs in this repo's `payload/` folder. Fetching uses the network, and reproduction can automatically fetch missing inputs; do not treat a fresh checkout as an offline run. These commands do not require changing Keychain trust or launching Claude.
 
 > **We do not redistribute Anthropic's binaries.** `umber-finch.bin`, `program.wasm`, `program.wat`, `descriptor.json` and `asks.txt` are **not committed here**. `payload/fetch_payload.py` downloads them from the public LiteLoaderCC research repo (`evidence/umber-finch/20.3155.1/`), checks every file against the **exact SHA-256 hashes we analysed** (pinned in the script), decrypts the container locally with the upstream-published research key (used transiently, never stored), and rebuilds `container.plain.bin`. If a single byte differs, the script refuses to continue.
 
@@ -127,7 +127,7 @@ node vm/hackthropic_vm.mjs --grant "$(node tools/make_grant.mjs 0101…01 1 <tai
 python3 -B vm/re_layers.py                      # run the VM, then decode EVERY layer into vm/layers/*.json
 ```
 
-A 47-check QA suite (`python3 -B vm/qa_vm.py`) verifies the VM build: byte-identical output to the original harness under identical stubbed inputs, determinism, every mode, trace completeness, cwd independence, failure handling, layer-dump cross-checks against payload hashes, pure-Python re-derivation of the `padKey`/tag formulas, the watchlist config and hash format, secret scanning and lint — currently **47/47 passing**.
+The QA suite's recorded log at commit `5cecd46` reports **47/47 checks passed**. This is a historical observation, not a guarantee for another checkout or platform, and not evidence that every subprocess failure was handled correctly. The separate proxy-stage failures are recorded above.
 
 ![Hackthropic layers](figures/10-hackthropic-layers.png)
 
@@ -150,14 +150,14 @@ We attached the actual proxy toolkit and setup scripts so you can reproduce our 
 **What to know before doing this:**
 - A MITM proxy works by placing a **local root certificate** in your keychain so your browser/app will accept the proxy's re-signed HTTPS certificates. This is normal for debugging tools (mitmproxy, Charles, Proxyman) — but **you should remove the certificate when you are done**, because any site certificate signed by a trusted CA can be read while it's installed.
 - Nothing here changes macOS system-wide proxy settings or firewall rules. Only an app explicitly started with `--proxy-server` uses it.
-- Do this on your own test account/machine if you can. Do not share the resulting `events.jsonl` publicly without scrubbing it — it contains your own API requests.
+- Do this on your own test account/machine if you can. Do not share the resulting `events.jsonl` publicly without scrubbing it. It contains your own API requests, and captured bodies can include session tokens and cookies. Keep the capture folder private and delete it when you are done.
 
 **Setup and run (from this repo's root):**
 
 ```sh
 chmod +x proxy/proxy_ctl.sh
 
-# 0. (optional) verify the bundled proxy toolkit: 59 tests should pass
+# 0. (optional) run the toolkit tests; inspect failures and skips for your platform
 ./proxy/proxy_ctl.sh test
 
 # 1. generate a dedicated local CA for this capture
@@ -400,9 +400,9 @@ Memory holds a sorted list of SHA-256-looking hex strings (`data/decoded-sha256.
 - Candidates that match nothing: every port number `0–65535` and `0x`/hex/padded forms, 2M integers, ~250k dictionary/Homebrew/Chocolatey names with case and extension variants, and ~370 curated proxy/remote-access/RE tool names — none of them hit the remaining `ports` (27) or `agents` (10) rows or the other 139 `tools` rows.
 - Attempt 3 (`docs/05-cracking/ATTEMPT-3.md`): ~37.7 million more candidate checks (repo-derived strings, local binary/launchd names, SecLists/top-PyPI/LOLRMM/brand spellings, generated launchd labels, port format variants, integers 0–10,000,000) → **0 new hits**; the ports rows also resist every format variant tried.
 
-**Still open:** the remaining **149 rows** (139 `tools` preimages + 10 `agents` preimages). Our best explanation for the naming so far is that `tools` holds interception/remote-access/instrumentation tools (the cracked seven fit that theme), and the `agents` field body calls the macOS ask `D|/Library/LaunchDaemons`, so it likely watches launch daemons/agents. We report the mechanism as solved and the preimage list as partial — nothing in this repo claims more than that.
+**Still open:** the remaining **149 rows** (139 `tools` preimages + 10 `agents` preimages). We do not know what these names are, and this README does not guess. The mechanism is solved; the preimage list is partial.
 
-Tools for anyone who wants to continue: `python3 -B vm/watchlist.py --self-test` (checks the format, gate, cracked rows) and `python3 -B vm/watchlist.py tools NAME` (or `--stdin tools`) to test candidates; `--check-rows MEM.bin` re-extracts the table from a fresh VM memory dump.
+Verification: `python3 -B vm/watchlist.py --self-test` checks the row format, the gate and the recovered rows. `--check-rows MEM.bin` re-extracts the table from a fresh VM memory dump. Further preimage searching is out of scope for this repository.
 
 ### 6.6 Crypto: the seal is a four-step HMAC-SHA256 chain (solved)
 
@@ -428,24 +428,24 @@ The domain labels are the `ds4-seal` / `ds4-root` strings we had already seen in
 
 ### 6.7 The last step (`device_check_token` + X-Wing HPKE), both payload versions, and the full collection dump
 
-**The network step** (`docs/09-finch-request/`): the wrapper `POST`s to `/api/organizations/{org}/device_check_token` with `sync` bodies (`a:1` request, optional `a:3` interaction, `a:2` final submission; `p:4`, `f:3010`, mode codes `sign_in:2 / launch:4 / grant:5`), parses a `{c,v,u,m,g,k}` response, and the worker seals the VM's wrapped output with **HPKE Base using X-Wing (`0x647a`) · HKDF-SHA256 · AES-256-GCM**, returning `base64url(c[0:2] || enc || ct || c[2:])`. `vm/finch_wrap.py` implements ML-KEM-768 + X-Wing + HKDF/AES-GCM wrap/unwrap in pure Python; `python3 -B vm/finch_wrap.py --self-test` passes 10/10 (reproduces the shipped X-Wing wasm vector, deterministic HPKE vector, tamper/wrong-info rejects). No requests were sent to Anthropic; everything is from the extracted wrapper/worker code (E1) and inference (E2) — exact tables and open items are in `docs/09-finch-request/`. The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` (exact `a:1`/`a:3`/`a:2` bodies + hash chain; `--self-test` 11/11, `--dry-run`, opt-in own-session `--send`) are in `docs/11-host-call-and-client/`.
+**The network step** (`docs/09-finch-request/`): the wrapper `POST`s to `/api/organizations/{org}/device_check_token` with `sync` bodies (`a:1` request, optional `a:3` interaction, `a:2` final submission; `p:4`, `f:3010`, mode codes `sign_in:2 / launch:4 / grant:5`), parses a `{c,v,u,m,g,k}` response, and the worker seals the VM's wrapped output with **HPKE Base using X-Wing (`0x647a`) · HKDF-SHA256 · AES-256-GCM**, returning `base64url(c[0:2] || enc || ct || c[2:])`. `vm/finch_wrap.py` implements ML-KEM-768 + X-Wing + HKDF/AES-GCM wrap/unwrap in pure Python; `python3 -B vm/finch_wrap.py --self-test` passes 10/10 (reproduces the shipped X-Wing wasm vector, deterministic HPKE vector, tamper/wrong-info rejects). No requests were sent to Anthropic; everything is from the extracted wrapper/worker code (E1) and inference (E2) — exact tables and open items are in `docs/09-finch-request/`. The host call surface (`sendUmberFinch`, `W3.request("umberFinch")`, `umberFinchAsk`, `umberFinchStep`) and the wire-accurate client emulator `vm/finch_client.py` (exact `a:1`/`a:3`/`a:2` bodies + hash chain; `--self-test` 11/11, `--dry-run`, offline-only) are in `docs/11-host-call-and-client/`.
 
 **Both payload versions decode the same way** (`docs/01-payload/`): the older `19.39161.4` container (3 blocks, 191,337 B) authenticates on block 1 with the same published research key and runs through our host with the same baseline numbers as `20.3155.1` (4 blocks, 255,597 B): 146 asks, 439 host calls, v=50, e=78, 8,291 B, byte-identical `report.json`/`return-run.bin`, ask list differing only by the PID argument. Descriptor bytes are identical; wasm differs by 265 bytes (`d74a24a0…` vs `1efe5bdf…`). Both containers share a byte-identical first (non-authenticating) candidate block. Upstream's `20.3155.2` record says the payload was removed from the app (we did not re-run that check).
 
 **The full collection dump** (`docs/10-collection-inventory/`): `data/field-inventory.tsv` (all 158 field IDs: baseline value, causal asks, letter, internal name, status) and `data/ask-inventory.tsv` (all 146 observed asks: spec, argument, which fields they change, which error fields they clear), regenerated offline by `python3 -B tools/collection_inventory.py`. 50 of 158 fields hold a value in the stub baseline; 64 have only a causal ask, 27 have an internal name, 15 a letter, and 54 are `unknown` (no causal ask or name observed).
 
-### 6.8 Live endpoint status and the forged-grant PoC (`docs/12`, `docs/13`)
+### 6.8 Live endpoint status and the archived forged-grant PoC (`docs/12`, `docs/13`)
 
-- **Live endpoint (`docs/12-live-endpoint/`):** with our own session cookie (from a captured own-account run) we reached the real endpoint. Plain curl/urllib hits Cloudflare's `403 Just a moment...`; Chrome-impersonating TLS (`curl_cffi`, run in the local Ubuntu VM) passes. The endpoint **refuses OAuth bearer tokens** (`403 "This endpoint does not accept OAuth access tokens."`) and requires the web session cookie. On our account it then answers `{"sync":{"p":4,"f":3010,"a":1}}` with **204 No Content** — "no task for this account": flag `4002574122` is `false / defaultValue`, org `is_internal_org: false`, `active_flags: []`. Individual org → 403 `permission_denied`; unknown org → 404. `/api/desktop/features?organization_uuid=<existing-org>` accepts an org override; no write/flag endpoint exists in the captured 62 API paths. The macOS 19.56994.1 app carries the wrapper code but no bundled `umber-finch.bin`; during tests it auto-updated to **20.10192.1** which removed the umber-finch code (consistent with upstream's 20.3155.2 note).
-- **Forged-grant PoC (`docs/13-forged-grant-poc/`):** on a **copy** of the app (old asar restored, 3-layer ASAR integrity updated, ad-hoc re-signed) with a local MITM that flips flag `4002574122` in responses and answers `a:1` with a **forged grant** (`key32 ‖ 0x02 ‖ our P-256 point ‖ field-ID hex`) + our own `umber-finch.bin` (descriptor + 20.3155.1 wasm encrypted with our key) placed at `app.getAppPath()/resources/umber-finch.bin`: the app's real `heavyWorkWorker` decrypted **our** payload, ran **our** wasm with the real native `umberFinchAsk` bridge, and posted `a:2` with `n` = 11,055 chars → **8,291 B, header `04 02`**, `h = sha256(n)` ✓. Scope: client-side trust of the `device_check_token` response; requires local MITM CA trust or bundle write; not a server exploit.
+- **Live endpoint (`docs/12-live-endpoint/`):** with our own session cookie (from a captured own-account run; the cookie is not stored in this repository) we reached the real endpoint. Plain curl/urllib hits Cloudflare's `403 Just a moment...`; Chrome-impersonating TLS (`curl_cffi`, run in the local Ubuntu VM) passes. The endpoint **refuses OAuth bearer tokens** (`403 "This endpoint does not accept OAuth access tokens."`) and requires the web session cookie. On our account it then answers `{"sync":{"p":4,"f":3010,"a":1}}` with **204 No Content** — "no task for this account": flag `4002574122` is `false / defaultValue`, org `is_internal_org: false`, `active_flags: []`. Individual org → 403 `permission_denied`; unknown org → 404. `/api/desktop/features?organization_uuid=<existing-org>` accepts an org override; no write/flag endpoint exists in the captured 62 API paths. The macOS 19.56994.1 app carries the wrapper code but no bundled `umber-finch.bin`; during tests it auto-updated to **20.10192.1** which removed the umber-finch code (consistent with upstream's 20.3155.2 note).
+- **Archived forged-grant PoC (`docs/13-forged-grant-poc/`):** on a **copy** of the app (old asar restored, 3-layer ASAR integrity updated, ad-hoc re-signed) with a local MITM that flips flag `4002574122` in responses and answers `a:1` with a **forged grant** (`key32 ‖ 0x02 ‖ our P-256 point ‖ field-ID hex`) + our own `umber-finch.bin` (descriptor + 20.3155.1 wasm encrypted with our key) placed at `app.getAppPath()/resources/umber-finch.bin`: the app's real `heavyWorkWorker` decrypted **our** payload, ran **our** wasm with the real native `umberFinchAsk` bridge, and posted `a:2` with `n` = 11,055 chars → **8,291 B, header `04 02`**, `h = sha256(n)` ✓. Scope: client-side trust of the `device_check_token` response; requires local MITM CA trust or bundle write; not a server exploit. Archived as a historical receipt, not an active recipe.
 
 ### 6.9 Why this matters — the rationale
 
 Strip away the buzzwords and here is the whole argument in one paragraph:
 
-A company shipped an **encrypted, self-updating, custom-VM program** inside a desktop app that **interrogates the operating system about who you are** — machine IDs, serial numbers, security settings, TPM keys, installed tampering tools, even what other apps are running — and sends the answers home, **without ever showing the user a permission dialog or asking for consent**. The feature is gated only by a server-side switch, so it can be turned on for any account at any time, and its actual behaviour is hidden behind an encryption layer that requires a server-supplied key to inspect.
+Anthropic shipped an **encrypted, custom-VM program** inside a desktop app. Its payload asks the operating system about the machine: machine IDs, serial numbers, security settings, TPM keys, debugging and hooking tools it can see loaded, and the Claude process's own command line. The decoded code shows the sealed answers being posted back to the server; that is from code analysis, and the live upload path was not observed. **No consent dialog is shown.** The feature is gated by a server-side switch, and its behaviour is hidden behind an encryption layer that needs a server-supplied key to inspect.
 
-We are not calling this a backdoor or an exploit, because it is not one. We are saying that **a company should not silently implant an OS-fingerprinting device in software people trust, and call it "approvals-free" by design**. Privacy that depends on a server flag nobody can see is not privacy. The honest response is not to shout "hacking" — it is to **open the box, decode every layer, publish the receipts, and let anyone reproduce the result**. That is what this repository is: the box, opened, with every number measured and every claim testable.
+We do not call this a backdoor. The forged-grant demonstration (§6.8) is a client-side trust result on a modified local copy, not a server exploit. Our opinion, labelled as opinion: software people trust should not collect this much about the machine without a visible consent step, and privacy that users cannot check is weak privacy. The response this repository aims for is to **open the box, decode every layer, publish the receipts, and let anyone reproduce the result**, with each claim tied to a measured run.
 
 ---
 
@@ -473,8 +473,8 @@ Why one run of the VM takes ~55 ms while raw AES-CTR is 5 GB/s: almost all of th
 
 ## 8. Boundaries, honesty and cleanup state
 
-- **We never touched real secrets.** No real `grant` or account token is in this repository, no prompt contents or API tokens are printed, and `key.hex` (the container decryption key from the published research's grant) is intentionally **not** included. Offline reproduction uses our own synthetic grants.
-- **Local research only:** nothing was deployed or sent to Anthropic with modified data. During the live check we made authenticated read requests and `device_check_token` POSTs with our own session (all answered `204`, never accepted), and the forged-grant PoC ran on a **local copy** of the app with a local MITM proxy — the server never saw it. The Windows native addon was never faked or disassembled by us; macOS runs used explicit stubs (plus the local PoC copy, `docs/13`).
+- **Secrets in this repository.** No grant, account token, session cookie or prompt contents are committed, and `key.hex` (the container decryption key from the published research's grant) is intentionally **not** included. Offline reproduction uses our own synthetic grants. Some research steps used our own account session (§6.8). Temporary copies of session material were made during research outside this repository, and their removal has not been independently verified.
+- **Live contact with the service was limited.** The live check sent read requests and `device_check_token` requests from our own account session, without modified data. Those requests returned `204` and no grant was issued. The forged-grant demonstration ran only on a **local copy** of the app behind a local MITM proxy, and the server never received it. The Windows native addon was not faked or disassembled by us; macOS runs used explicit stubs (plus the local copy, `docs/13`).
 - **License:** MIT (`LICENSE`). Use it on your own machine / your own account; payload binaries are fetched upstream under pinned hashes, never redistributed.
 - **Our evidence is the code and our own runs.** It comes from the published packages and analysis by LiteLoaderCC plus everything we executed ourselves. Where our results match theirs (8,291 B output, 153-ask shape on Windows), we cite their published Windows figures separately from our 146/50 macOS-stub figures.
 - **Known unsolved items (summary):** 149 of the 183 watchlist rows still open — 34 decoded: 7 tools names + 27 port labels (§6.5; attempts in `docs/05-cracking/`); exact 136-field ↔ 153-ask correspondence on Windows (we causally mapped 86 fields on Mac stubs; the full 158-field / 146-ask dump is `docs/10-collection-inventory/`); native semantics of the single-letter asks `b,i,j,n,r,y,P` (`docs/08-single-letter/` — `u` etc. solved); the origin of the 8-hex field IDs (opaque init-time constants, no runtime hash — `docs/07-field-ids/`, offline derivation open); a **live server grant** (endpoint reached with our own session; returns 204 because flag `4002574122` is `false/defaultValue` for the account — `docs/12-live-endpoint/`); the hardware-key `d39`/`a:3` interaction and `d129` path (documented, not wired); server-side scoring (not in the binary). Demonstrated locally: forged-grant + fake-payload PoC on a copy of the app (`docs/13-forged-grant-poc/`). Solved earlier: `padKey` KDF, 16-byte tag, watchlist hash format and shapes gate, single-letter `u`, X-Wing HPKE wrap layout, 19.39161.4 payload decode.
@@ -530,7 +530,7 @@ To decrypt the raw `umber-finch.bin` container yourself you need a `key.hex` fil
 ```
 README.md                      <- this report (the only doc you need to read)
 GUIDANCE.md                    <- short how-to: offline decode, Hackthropic VM, layers, proxy capture, cleanup
-QA.md                          <- QA record: 47/47 VM checks, 59 proxy tests, reproduction receipts
+QA.md                          <- historical QA receipts (point-in-time; run verify_all.sh for the current state)
 LICENSE                        <- MIT (use on your own machine/account; no Anthropic binaries redistributed)
 docs/                          <- technique map: how it was done (01-payload … 13-forged-grant-poc; see docs/README.md)
 run_offline_repro.py           <- one-command offline proof (runs VM + decode, checks results)
@@ -542,16 +542,17 @@ vm/
   watchlist.py                  <- watchlist config extractor, shapes gate, salted-hash/row format, candidate tester
   finch_wrap.py                 <- pure-Python ML-KEM-768 + X-Wing + HPKE Base wrap/unwrap for the final request (--self-test)
   field_ids_probe.py            <- where the 8-hex field IDs come from (checks|hash|sweep|patch)
-  finch_client.py               <- wire-accurate device_check_token client emulator (--self-test, --dry-run, opt-in --send)
+  finch_client.py               <- wire-accurate device_check_token client emulator (offline-only: --self-test, --dry-run)
   layers/                       <- committed layer dumps (container, plaintext, descriptor, wasm, memory, asks, index)
   run/                          <- created when you run the VM (git-ignored): 8,291 B output, report, crypto, memory
 BENCHMARKS.json                <- raw measured benchmark numbers
 SHA256SUMS                     <- hashes of all repo files (shasum -a 256 -c SHA256SUMS)
+tests/                         <- verification regression tests run by verify_all.sh (stage 2)
 figures/                       <- 8 figures referenced in this README (+ 09 folder build diagram)
 proxy/
   proxy_ctl.sh                 <- setup / trust-ca / start / launch-claude / status / stop / teardown
   src/atlas-egress             <- original CLI entrypoint
-  src/atlas_core/egress_observatory/  <- capture addon, policy, capture store, CLI + tests (59 pass)
+  src/atlas_core/egress_observatory/  <- capture addon, policy, capture store, CLI + tests (59 pass on macOS; 3 macOS-only tests skip on Linux)
 tools/                         <- harness.mjs, decrypt.mjs, make_grant.mjs, decode_all.py, map_asks.py, benchmark.py,
                                   collection_inventory.py (joined field/ask dump generator)
 payload/                       <- fetch_payload.py (downloads the upstream payload, verifies pinned hashes, decrypts locally)

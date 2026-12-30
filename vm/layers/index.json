@@ -1,5 +1,5 @@
 {
- "project": "Hackthropic \u2014 the undercover VM working without approvals",
+ "project": "Hackthropic \u2014 how the device-check VM works",
  "vm_run": {
   "unpackAddr": 444984,
   "unpackIters": 2,

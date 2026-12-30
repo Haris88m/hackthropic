@@ -68,6 +68,10 @@ def test_sandbox_command_is_exec_vector_not_shell(tmp_path) -> None:
         build_sandbox_command(proxy_port=18080, argv=[])
 
 
+@pytest.mark.skipif(
+    sys.platform != "darwin",
+    reason="requires macOS sandbox-exec (Seatbelt); profile-string tests still run everywhere",
+)
 def test_real_seatbelt_denies_alternate_port_and_allows_proxy_port() -> None:
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self) -> None:

@@ -268,15 +268,35 @@ def l3_wasm():
     }
 
 
+def _as_text(data):
+    if data is None:
+        return ""
+    if isinstance(data, bytes):
+        return data.decode("utf-8", errors="replace")
+    return data
+
+
+def _echo_child(stdout, stderr):
+    sys.stdout.write(_as_text(stdout))
+    sys.stderr.write(_as_text(stderr))
+
+
 def run_vm(keep):
     out = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="hackthropic-run-"))
-    p = subprocess.run(
-        ["node", str(HERE / "hackthropic_vm.mjs"), "--out", str(out)],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=180,
-    )
+    try:
+        p = subprocess.run(
+            ["node", str(HERE / "hackthropic_vm.mjs"), "--out", str(out)],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=180,
+        )
+    except subprocess.CalledProcessError as exc:
+        _echo_child(exc.stdout, exc.stderr)
+        raise SystemExit(f"nested VM run failed with exit {exc.returncode}") from None
+    except subprocess.TimeoutExpired as exc:
+        _echo_child(exc.stdout, exc.stderr)
+        raise SystemExit("nested VM run timed out after 180 s") from None
     return out, json.loads(p.stdout.strip().splitlines()[-1])
 
 
@@ -409,13 +429,28 @@ def l5_asks(run_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
+        "--out",
+        type=Path,
+        default=OUT,
+        help="directory for generated JSON (default: vm/layers)",
+    )
+    ap.add_argument(
         "--keep-run",
         default=None,
         help="reuse a previous vm run directory (must contain mem-after-run.bin, asks-observed.json)",
     )
     args = ap.parse_args()
-    run_dir, summary = run_vm(args.keep_run)
-    OUT.mkdir(exist_ok=True)
+    if args.keep_run:
+        build_layers(Path(args.keep_run), args.out)
+    else:
+        # The default run directory is removed on every exit path, including write errors.
+        with tempfile.TemporaryDirectory(prefix="hackthropic-run-") as run_dir:
+            build_layers(Path(run_dir), args.out)
+
+
+def build_layers(run_dir, out):
+    _, summary = run_vm(run_dir)
+    out.mkdir(parents=True, exist_ok=True)
     layers = {
         "00-container.json": l0_container(),
         "01-plaintext.json": l1_plaintext(),
@@ -425,9 +460,9 @@ def main():
         "05-asks.json": l5_asks(run_dir),
     }
     for name, data in layers.items():
-        (OUT / name).write_text(json.dumps(data, indent=1, ensure_ascii=False))
+        (out / name).write_text(json.dumps(data, indent=1, ensure_ascii=False))
     index = {
-        "project": "Hackthropic — the undercover VM working without approvals",
+        "project": "Hackthropic — how the device-check VM works",
         "vm_run": {
             k: summary[k]
             for k in (
@@ -478,8 +513,8 @@ def main():
             },
         ],
     }
-    (OUT / "index.json").write_text(json.dumps(index, indent=1))
-    print(json.dumps(index["vm_run"]), "->", OUT)
+    (out / "index.json").write_text(json.dumps(index, indent=1))
+    print(json.dumps(index["vm_run"]), "->", out)
 
 
 if __name__ == "__main__":

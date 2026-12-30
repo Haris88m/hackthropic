@@ -78,7 +78,10 @@ def test_supervised_runner_captures_real_sandboxed_https(tmp_path) -> None:
     assert receipt["child_returncode"] == 0, receipt
     assert receipt["capture"]["valid"] is True, receipt
     assert receipt["agent"] == "test-curl"
-    assert received == [b'{"prompt":"supervised-request"}']
+    assert received == [b'{"prompt":"supervised-request"}'], (
+        f"receipt={receipt}\nproxy log:\n"
+        + (state / "proxy.log").read_text(errors="replace")
+    )
     events = [
         json.loads(line) for line in (state / "events.jsonl").read_text().splitlines()
     ]

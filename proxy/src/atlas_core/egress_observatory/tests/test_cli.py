@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from atlas_core.egress_observatory.capture import CaptureStore
 from atlas_core.egress_observatory.cli import main
 from atlas_core.egress_observatory.policy import DestinationPolicy
@@ -59,7 +60,9 @@ def test_launch_agent_command_emits_valid_plist(tmp_path, capsys) -> None:
 
 
 def test_triage_command_enforces_explicit_size_bound(capsys) -> None:
-    result = main(["triage", "/bin/ls", "--max-bytes", "1"])
+    # Hosted Linux uses /bin -> /usr/bin; resolve so the size check, not the
+    # deliberate symlink rejection, is the behavior under test.
+    result = main(["triage", str(Path("/bin/ls").resolve()), "--max-bytes", "1"])
 
     assert result == 2
     assert "exceeds 1 byte" in capsys.readouterr().err
@@ -95,6 +98,10 @@ def test_repo_entrypoint_executes_real_cli(tmp_path) -> None:
     assert json.loads(result.stdout)["valid"] is True
 
 
+@pytest.mark.skipif(
+    sys.platform != "darwin",
+    reason="runs a real sandbox-exec (Seatbelt) child; macOS only",
+)
 def test_run_command_executes_real_sandboxed_child(tmp_path, capsys) -> None:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))

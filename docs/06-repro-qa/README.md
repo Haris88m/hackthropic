@@ -10,8 +10,8 @@ Everything in this repo is meant to be re-run, not believed.
 | `python3 -B run_offline_repro.py` | one-command offline proof: fetch → verify pinned hashes → run the VM → decode memory → `"pass": true` |
 | `python3 -B vm/verify_crypto.py` | pure-Python re-derivation of `padKey` and the 16-byte tag from a recorded run |
 | `python3 -B vm/watchlist.py --self-test` | the watchlist hash format, gate rule, and cracked preimages reproduce |
-| `./proxy/proxy_ctl.sh test` | the bundled capture proxy toolkit (59 passed, 1 pre-existing skip) |
-| `PYTHONPATH=proxy/src python3 -B -m atlas_core.egress_observatory.cli doctor` | the local capture stack is healthy (exit 0) |
+| `./proxy/proxy_ctl.sh test` | runs the toolkit tests; macOS: 59 passed, 1 skipped; Ubuntu at `5cecd46`: 4 failed, 53 passed, 3 skipped (hosted); Ubuntu local VM with the macOS-only gates: 54 passed, 6 skipped, 0 failed |
+| `PYTHONPATH=proxy/src python3 -B -m atlas_core.egress_observatory.cli doctor` | reports local setup health; a successful result is not assumed or established here |
 | `shasum -a 256 -c SHA256SUMS` | every committed file matches its recorded hash |
 
 ## Ground rules that keep it honest
@@ -27,12 +27,16 @@ Everything in this repo is meant to be re-run, not believed.
 ## Re-run everything from a clean checkout
 
 ```sh
+shasum -a 256 -c SHA256SUMS
 python3 -B payload/fetch_payload.py
 python3 -B run_offline_repro.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B vm/qa_vm.py
 ./proxy/proxy_ctl.sh test
-shasum -a 256 -c SHA256SUMS
 ```
 
 
-Note: `vm/re_layers.py` (run by the QA layer checks) regenerates `vm/layers/*.json` from a fresh VM run; the memory offsets in `04-memory-strings.json` follow the Node build's heap layout, so on another platform/Node version the regenerated file can show small offset deltas. `verify_all.sh` therefore checks `SHA256SUMS` on the pristine checkout **before** any regeneration.
+QA regenerates layers in a fresh temporary directory and stops if that subprocess
+fails; committed JSON is not a fallback for missing or failed generation.
+`verify_all.sh` checks `SHA256SUMS` both before and after verification. This establishes
+checkout integrity, not byte-identical generated memory layouts across platforms.
+The layer checks remain semantic checks of the fresh output.

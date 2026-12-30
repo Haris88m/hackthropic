@@ -23,11 +23,9 @@ This module reproduces those exact wire bodies and the hash chain from the decod
 Usage
   python3 -B vm/finch_client.py --self-test
   python3 -B vm/finch_client.py --dry-run --account ACC --org ORG --mode sign_in
-  # live send is explicit and uses your own session headers file (never committed):
-  python3 -B vm/finch_client.py --send --base-url https://claude.ai --account ACC --org ORG \
-      --mode launch --headers headers.json
 
-No network is touched unless --send is given. Guard: own-account traffic only.
+This checkout is offline-only: it constructs the wire bodies and runs the local VM,
+but has no network-send mode. The live endpoint results are historical notes in docs/.
 """
 
 from __future__ import annotations
@@ -40,8 +38,6 @@ import re
 import subprocess
 import sys
 import tempfile
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -215,17 +211,6 @@ MASK_WINDOWS = {
 }
 
 
-def post_json(url: str, headers: dict, body: str, timeout: int = 15):
-    req = urllib.request.Request(
-        url, data=body.encode(), headers=headers, method="POST"
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, resp.read()
-    except urllib.error.HTTPError as e:
-        return e.code, e.read()
-
-
 def self_test() -> int:
     ok = 0
     fails = 0
@@ -305,27 +290,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--send", action="store_true")
-    ap.add_argument("--base-url", default="https://claude.ai")
     ap.add_argument("--account", default="ACCOUNT-UUID")
     ap.add_argument("--org", default="ORG-UUID")
     ap.add_argument("--mode", default="sign_in", choices=sorted(MODES))
     ap.add_argument("--challenge", default="testchal")
-    ap.add_argument(
-        "--headers",
-        default="",
-        help="JSON file of extra headers (your own session cookie)",
-    )
     a = ap.parse_args()
     if a.self_test:
         return self_test()
-    if not (a.dry_run or a.send):
+    if not a.dry_run:
         ap.print_help()
         return 0
 
     headers = {"content-type": "application/json", "X-Expected-Account": a.account}
-    if a.headers:
-        headers.update(json.loads(Path(a.headers).read_text()))
 
     body1 = first_body(a.mode)
     print("POST /api/organizations/{org}/device_check_token  a:1")
@@ -349,39 +325,6 @@ def main() -> int:
         print("a:2 final body (mask=windows synthetic facts):")
         print(" ", fb[:400] + ("..." if len(fb) > 400 else ""))
         return 0
-
-    url = f"{a.base_url.rstrip('/')}/api/organizations/{a.org}/device_check_token"
-    st, raw = post_json(url, headers, body1)
-    print("a:1 ->", st)
-    if st != 200:
-        print(raw[:300])
-        return 1
-    resp = parse_first_response(json.loads(raw))
-    print(
-        "  challenge:",
-        resp["c"],
-        "mode:",
-        resp["m"],
-        "flags:",
-        resp["u"],
-        "v#:",
-        len(resp["v"]),
-    )
-    grant = resp["g"]
-    print("  grant:", "yes" if grant else "no", "next:", bool(resp["k"]))
-    if not grant:
-        return 1
-    with tempfile.TemporaryDirectory(prefix="finch-client-") as td:
-        wout = worker_output_from_vm(grant, resp["c"], Path(td))
-    hc = hash_chain(
-        a.account, resp["m"] or MODES[a.mode], resp["c"], MASK_WINDOWS, wout
-    )
-    fb = final_body(
-        resp["m"] or MODES[a.mode], resp["c"], hc["H"], [0, 0], worker_out_b64=wout
-    )
-    st2, _raw2 = post_json(url, headers, fb)
-    print("a:2 ->", st2)
-    return 0 if 200 <= st2 < 300 else 1
 
 
 if __name__ == "__main__":
