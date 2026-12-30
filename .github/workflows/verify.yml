@@ -34,7 +34,7 @@ jobs:
           git diff -- vm/layers/04-memory-strings.json | head -80
 
   verify-macos:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
