@@ -32,9 +32,15 @@ git diff --quiet -- data/field-inventory.tsv data/ask-inventory.tsv || {
 
 echo "[6/7] checksum verification"
 if command -v sha256sum >/dev/null 2>&1; then
-  sha256sum -c SHA256SUMS >/dev/null
+  if ! sha256sum -c SHA256SUMS > /tmp/sha_check.log 2>&1; then
+    grep -v ": OK$" /tmp/sha_check.log | head -20
+    exit 1
+  fi
 else
-  shasum -a 256 -c SHA256SUMS >/dev/null
+  if ! shasum -a 256 -c SHA256SUMS > /tmp/sha_check.log 2>&1; then
+    grep -v ": OK$" /tmp/sha_check.log | head -20
+    exit 1
+  fi
 fi
 echo "SHA256SUMS OK"
 
